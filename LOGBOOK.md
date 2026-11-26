@@ -206,7 +206,7 @@ Seluruh skenario diuji nyata memakai data dummy untuk memverifikasi efektivitas 
   - Lonjakan `+12 C` dalam `33 ms` ditolak `400` dan dicatat `rejected`; banjir 120 permintaan menghasilkan 58 `429`.
   - Dua aturan IDS baru (`sid:1000004`/`1000005`) mencocokkan `PUT` pada path perangkat tanpa bergantung isi payload; 14 alert tercatat sejak 17.00 WIB, termasuk payload tanpa `validMask`/`t1`. `sid:1000003` tetap ada dan mencatat 0 alert pada jendela uji.
   - Access log Nginx versi pertama merekam token di query string; format diubah ke `$request_method $uri`, log dipotong, dan diuji ulang (`grep -c "auth="` = 0).
-  - Cadangan sebelum perubahan: `/root/backup-phase3-<stempel>` (root, `700`). Uji unit pada replika 13 uji `OK`; kode remediasi ada di `scripts/smartcow-lab/`. Reboot Target Node tidak dilakukan; persistensi dibuktikan lewat berkas dan status `enabled`.
+  - Cadangan sebelum perubahan: `/root/backup-phase3-<stempel>` (root, `700`). 13 uji berjalan pada replika; repositori berisi `test_app_fresh_start.py` (7) dan `test_broker_antireplay.py` (8). Kode remediasi ada di `scripts/smartcow-lab/`. Reboot Target Node tidak dilakukan; persistensi dibuktikan lewat berkas dan status `enabled`.
   - Bukti: `docs/blueteam/evidence/remediasi/`, ringkasan `docs/blueteam/remediasi.md`.
 
 ## Minggu 14 (Persiapan Video Demo & Gladi Bersih)

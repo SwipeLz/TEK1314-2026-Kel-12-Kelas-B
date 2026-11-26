@@ -22,6 +22,7 @@ Folder ini dapat dipakai ulang di lab baru selama tiga hal dijaga: token disimpa
 | `mqtt_pub.py` | Klien publish MQTT sisi penyerang, dipakai skenario RT-03 |
 | `ssh_try.py` | Klien percobaan login SSH berbasis pty, pengganti NSE ssh-brute yang membutuhkan `sshpass` |
 | `nginx-smartcow.conf` | Server block Nginx untuk dashboard dan proxy `/api` |
+| `nginx.conf` | File `nginx.conf` penuh Fase 3: access log `smartcow-access.log` dan `limit_req` (180r/m, `429`) |
 | `patch-nginx.py` | Menambal `nginx.conf` dengan blok proxy; opsi `tokens` menambahkan `server_tokens off` |
 | `patch-app-secrets.py` | Menghapus literal token dari `app.py` dan memindahkannya ke environment |
 | `patch-redact-log.py` | Menambal `app.py` agar parameter `auth` pada log akses ditulis `auth=REDACTED` |

@@ -196,7 +196,7 @@ def slide6(c):
         "IDS `sid:1000004`/`1000005` tidak bergantung payload; 14 alert.",
         "Penghapusan backdoor `index.html`/`js/firebase.js` tidak ada buktinya; klaim dicabut.",
     ], body_size=14.5, lead=20.5, gap=14)
-    note(c, "Status diambil dari artefak 03/04/05, log 18-22, log remediasi 01-09, dan kode app.py serta nginx-smartcow.conf, bukan dari klaim dokumen.")
+    note(c, "Status diambil dari artefak 03/04/05, log 18-22, log remediasi 01-09, dan kode app.py serta nginx.conf, bukan dari klaim dokumen.")
     footer(c, 6, "03/04, 21-kontainmen.log, remediation_log.md")
 
 def slide7(c):

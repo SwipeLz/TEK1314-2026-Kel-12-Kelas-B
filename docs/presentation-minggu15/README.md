@@ -14,7 +14,7 @@ Kelompok 12 Kelas B.
 14.22-14.30 WIB dan remediasi 17.12-17.30 WIB). Presentasi formal Minggu 15
 belum dilaksanakan; video demo belum ada.
 
-Hash terbaru: `slides.pdf` `338ee136...a0b6` (8 halaman, 1280x720 pt).
+Hash terbaru: `slides.pdf` `3020477e...cd9a` (8 halaman, 1280x720 pt).
 Manifest lengkap (PDF, sumber, naskah, 8 pratinjau) ada di
 [00-daftar-hash.txt](00-daftar-hash.txt).
 
@@ -86,7 +86,7 @@ python build_slides.py slides.pdf
 ```
 
 - Hasil: 8 halaman, 1280 x 720 pt, judul PDF "verifikasi ulang".
-- SHA-256 `slides.pdf` saat ini: `338ee136aa8633dc0bd0b0d1476dd42cf15a97482b617cfc21f501480690a0b6`. ReportLab menulis `CreationDate`, jadi render ulang menghasilkan hash berbeda; yang wajib sama adalah jumlah halaman, ukuran, dan isi teks.
+- SHA-256 `slides.pdf` saat ini: `3020477e8eef8a03651d351377d6542710bb2af59d7d3c27b360803185cacd9a`. ReportLab menulis `CreationDate`, jadi render ulang menghasilkan hash berbeda; yang wajib sama adalah jumlah halaman, ukuran, dan isi teks.
 - Pratinjau `preview/slide-01.png` sampai `slide-08.png` dihasilkan dari PDF yang sama dengan PyMuPDF (72 dpi).
 - Salinan identik ada di folder kerja lokal sebagai `SmartCow-Kel12-Minggu15-Final.pdf` (hash sama); berkas itu bukan bagian paket unggah.
 

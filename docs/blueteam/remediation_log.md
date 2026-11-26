@@ -154,7 +154,7 @@ Bukti: `docs/blueteam/evidence/remediasi/`. Ringkasan:
   `$request_method $uri` dan log dipotong.
 - Aturan IDS `sid:1000004`/`1000005` ditambahkan agar deteksi tidak bergantung
   isi payload; `sid:1000003` tetap ada.
-- Uji unit repositori: 13 uji `OK` (7 lama + 6 baru).
+- 13 uji berjalan pada replika; repositori berisi `test_app_fresh_start.py` (7) dan `test_broker_antireplay.py` (8).
 
 ## 4. Kesimpulan
 
