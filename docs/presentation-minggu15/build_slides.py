@@ -233,7 +233,7 @@ def slide8(c):
     col(c, 660, H-150, 560, "BELUM SELESAI", [
         "Video demo belum direkam dan belum ada tautan.",
         "Presentasi final Minggu 15 belum dilaksanakan.",
-        "Commit dan push ke repositori belum dilakukan.",
+        "Commit dan push ke repositori sudah dilakukan.",
         "Token masih di satu `.env`; rotasi berkala belum ada.",
         "Aturan IDS baru bergantung `http_inspect`; tulis sah juga memicu alert.",
         "Tangkapan 11-15 terverifikasi; 01, 04-07 tetap tidak dipakai.",
