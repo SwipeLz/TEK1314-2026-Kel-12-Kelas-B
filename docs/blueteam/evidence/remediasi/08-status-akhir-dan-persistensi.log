@@ -1,0 +1,40 @@
+== 1. Status dan enable unit ==
+active
+active
+active
+enabled
+enabled
+enabled
+
+== 2. Uji sintaks/konfigurasi ==
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+app.py compile-ok
+simulator.py compile-ok
+
+== 3. Fungsi layanan ==
+dashboard=200
+health=200
+baris telemetri simulator sejak 17.20 = 201
+penolakan laju hari ini = 1
+penolakan peran hari ini = 5
+
+== 4. Keadaan kontrol dan telemetri sekarang ==
+    "mode": "auto",
+    "updatedBy": "operator-uji-log-12nov"
+      "t1": 31.21,
+      "ts": 1794479200033,
+
+== 5. Hash berkas aktif (persistensi di disk) ==
+a86773df05efe5e6690ff319be8b74c37dbca1b0c2c4088bf03475c2f3291a53  /etc/nginx/nginx.conf
+20fe0277dfa5af837078c0f6eb9b61e02bf94723e469edd7f3cc2832f0b222d2  /home/smartcow-lab/app.py
+c01063cd24f6b0123b20c656203c1dc0f20a5de0311f99cd36fc7c8e95da4e47  /home/smartcow-lab/simulator.py
+
+== 6. Simulator menulis setelah remediasi (contoh 3 baris terakhir) ==
+2026-11-12T17:26:36+07:00 write telemetry ditulis
+2026-11-12T17:26:38+07:00 write telemetry ditulis
+2026-11-12T17:26:40+07:00 write telemetry ditulis
+
+== 7. Tidak ada galat unit sejak deploy ==
+-- Journal begins at Wed 2018-03-21 02:28:45 WIB, ends at Thu 2026-11-12 17:26:41 WIB. --
+-- No entries --
+(akhir log)

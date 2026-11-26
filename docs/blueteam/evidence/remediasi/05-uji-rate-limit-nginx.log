@@ -1,0 +1,15 @@
+# Uji pembatas laju nginx (limit_req 180r/m, burst 60) dari 192.168.12.100
+# Dijalankan 12 November 2026, 17.20.57 WIB.
+
+[A9] banjir 120 GET ke /devices/... dari 192.168.12.100 (limit 180r/m burst 60)
+     62 401
+     58 429
+waktu=2026-11-12T17:20:57+07:00
+192.168.12.100 - - [12/Nov/2026:17:20:55 +0700] "GET /devices/cow-sprinkler-01/telemetry/latest HTTP/1.1" 429 162 "-" "curl/7.81.0"
+192.168.12.100 - - [12/Nov/2026:17:20:55 +0700] "GET /devices/cow-sprinkler-01/telemetry/latest HTTP/1.1" 429 162 "-" "curl/7.81.0"
+192.168.12.100 - - [12/Nov/2026:17:20:55 +0700] "GET /devices/cow-sprinkler-01/telemetry/latest HTTP/1.1" 429 162 "-" "curl/7.81.0"
+
+jumlah baris 429 pada snapshot 17=20-17=22=
+58
+jumlah baris 401 pada snapshot=
+66

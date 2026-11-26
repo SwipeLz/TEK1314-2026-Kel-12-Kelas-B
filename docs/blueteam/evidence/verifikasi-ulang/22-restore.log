@@ -1,0 +1,35 @@
+# Uji pemulihan state dan integritas hash - 12 November 2026
+
+== 1. Hash state.json sebelum uji ==
+543bc21db1d4747d805c61c4a2e637a781bfc804eb5d0b4d3ebf6faf8bfc340c  /home/smartcow-lab/data/state.json
+
+== 2. Tulis kontrol lewat token sah dengan penanda penyerang (simulasi perubahan tidak sah) ==
+   HTTP 200
+7588fb69b7b34716d87c5879b3e0a2021372cbe6ca190d1d94fe68d991b86337  /home/smartcow-lab/data/state.json
+    "manualSsr": "on",
+    "mode": "manual",
+    "updatedBy": "attacker-uji-12nov"
+
+== 3. Restore dari cadangan 12 Nov 11:15 ==
+528b6194283541af7ecaf59017e94960fdcb46bc8f35a88f43b0df429341488d  /home/smartcow-lab/data.prev-20261112-111559/state.json
+528b6194283541af7ecaf59017e94960fdcb46bc8f35a88f43b0df429341488d  /home/smartcow-lab/data/state.json
+
+== 4. Isi state setelah restore ==
+    "manualSsr": "off",
+    "mode": "manual",
+    "updatedBy": "admin_kel12"
+
+== 5. Baca lewat API (kontrol) ==
+{
+  "detail": "token tidak valid atau tidak ada",
+  "error": "Permission denied"
+}
+## Lampiran: pembandingan blok kontrol (stabil) vs berkas utuh
+## Telemetri ditulis simulator tiap 2 detik, sehingga hash berkas utuh berubah; blok control harus identik dengan cadangan.
+control state aktif :
+739eedf39b381840326f36cda608aa1534655edfc90b24489a172505c0f58b55 {"manualSsr": "off", "mode": "manual", "updatedAt": 1792996371960, "updatedBy": "admin_kel12"}
+control cadangan    :
+739eedf39b381840326f36cda608aa1534655edfc90b24489a172505c0f58b55 {"manualSsr": "off", "mode": "manual", "updatedAt": 1792996371960, "updatedBy": "admin_kel12"}
+
+hash seluruh berkas (berubah tiap 2 detik karena simulator menulis telemetri):
+70b54c0042c8f1a197aa8bf1a4f26b52ec8d3ee12319bdd053629656dd00481a  /home/smartcow-lab/data/state.json

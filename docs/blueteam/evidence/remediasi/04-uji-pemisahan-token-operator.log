@@ -1,0 +1,31 @@
+# Uji dari Workstation operator (Windows host 192.168.12.1) melalui nginx 192.168.12.5:80
+# Dijalankan 12 November 2026, 17.21 WIB. Nilai token tidak dicetak.
+
+host=DESKTOP-M94RJ55 sumber=192.168.12.1 (Workstation operator) waktu=2026-11-12T17:21:05+07:00
+panjang token operator=48 karakter (nilai tidak dicetak)
+
+[B1] GET /api/health -> harap 200
+   HTTP 200
+
+[B2] PUT control dengan TOKEN OPERATOR -> harap 200 (jalur sah)
+   HTTP 200
+head: cannot open '/tmp/b2' for reading: The system cannot find the file specified. (os error 2)
+
+
+[B3] PUT telemetri dengan TOKEN OPERATOR -> harap 403
+   HTTP 403
+head: cannot open '/tmp/b3' for reading: The system cannot find the file specified. (os error 2)
+
+
+[B4] PUT control TANPA token -> harap 401
+   HTTP 401
+
+[B5] GET dashboard -> harap 200
+   HTTP 200
+
+[B3b] Isi respons 403 untuk token operator pada telemetri (diulang 17.22 WIB)
+   HTTP 403
+{
+  "detail": "token operator tidak boleh menulis telemetri",
+  "error": "Forbidden"
+}

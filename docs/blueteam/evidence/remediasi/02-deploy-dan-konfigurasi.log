@@ -1,0 +1,28 @@
+== Uji konfigurasi nginx ==
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+== Status unit setelah deploy ==
+active
+active
+active
+ActiveEnterTimestamp=Thu 2026-11-12 17:17:53 WIB
+
+ActiveEnterTimestamp=Thu 2026-11-12 17:17:55 WIB
+
+ActiveEnterTimestamp=Thu 2026-11-12 13:31:48 WIB
+
+== Kesehatan aplikasi (loopback) ==
+health=200
+{
+  "bind": "127.0.0.1",
+  "service": "smartcow-lab",
+  "status": "ok",
+  "validate": true
+}
+== Telemetri terakhir dari simulator ==
+
+== Log galat unit (kosong = tidak ada galat) ==
+-- Journal begins at Wed 2018-03-21 02:28:45 WIB, ends at Thu 2026-11-12 17:24:05 WIB. --
+-- No entries --
+(selesai)

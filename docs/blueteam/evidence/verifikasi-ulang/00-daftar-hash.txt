@@ -1,0 +1,51 @@
+# Manifest SHA-256 - bukti verifikasi ulang
+# Format: <sha256>  <ukuran byte>  <berkas>
+# Berkas log 01-15 identik byte-per-byte dengan blob `origin/main` repositori pada HEAD e9e74a66b68aa01cd47bdfc99b670d1f9e8bae68.
+# Berkas 16-22, skrip/, tangkapan/, dan README.md adalah bagian Fase 3 pada verifikasi ulang.
+# Tidak ada nilai token, kata sandi, atau kredensial di dalam berkas ini.
+
+43b2323f643b71429074673a90b62c0485136f70d06a94f60f67b07e95dbd830  1158  01-c1-live-verification.log
+75b440e85d3e5bf38c3ac5003b0b62a7478ebcc6ee1e5fdefd58964d0fdf6bba  635  02-c3-backup-restore.log
+b44142c0076dd6431aea7acf9764cf536c96b38ac4b2576f3c07def690a42220  672  03-topology-reachability.log
+d3ea2c91234b2385bcbd00fee27fcc477aa751dcd363b67582ce6cbd9da4dec1  403  04-onion-state.log
+f2d4519b3558aac9ee8a234526de9b0a33bf0ae34f933bc57a8e0b0fc6252d70  1288  05-onion-ids-state.log
+895456a2ee9b82a709a600b04d099ab1a4bd38dd04d0a19c7b2eeb4e1a868f73  3446  06-target-state-recon.log
+33ec58ee09dee267b04eb10f5b465776877e9abc040c792e2d7cfd992d3f19aa  446  07-backup-units-after.log
+e1ffbce13a68e55274bc30b6986aee0b913686bab9f7110fcad1c5d5a296768c  754  08-password-login-rejected.log
+30faa77f4c3507e11496cda56318d370bd792bcb0af5f670d65e09da92c645d1  1047  09-sguil-alerts.log
+dafb467bfea34cf841a97f350d28fbf98144e5d2370edbe02401bb57233de156  419  10-mqtt-credential-rotation.log
+12fe5d620a79a7c0d64b1883d77361abd604d8e8595a9f2643e2b648339b00c4  258  11-external-port-check.log
+7120e9a5ceccd4e5340a987682d720f2afac874341f147e20fb2f843f1cbcf56  692  12-target-redaction-and-env.log
+de11d6a6f555a1a7185c4f00c583e5f9094cad9f9f37072621b5d2b574cf1f1b  2299  13-backup-relocation-and-deploy.log
+f3c9dc3f117f3f8bc68d4f877196ad375c4ebf45125eb1607e9ac6e0b630ec03  2313  14-c1-credential-and-liveness-recheck.log
+259a717bd7a2406a3750059673938316cf574b496839ead9a32c5781298402b6  1492  15-ssh-password-auth-disabled.log
+
+# --- Berkas tambahan pada verifikasi ulang ---
+45eda6939c1d5f28678dde0b6d486975cea219cb17c912c83441e6e4ecd2f402  7019  README.md
+6262e49e1dff57e81974948299bb0875d18bd367ea6e9c028895983dec3a45af  4536  16-jaringan-dan-persistensi.log
+71fbc170229f7742746aab2db571dd5435c1a5ee9a51b7263e6a0231a38a9a4d  1622  17-status-ssh.log
+aa44203a43b5384ce93faebbd94a8567a2dbe653a7877bee8f0e428e2fad72c4  1377  18-serangan-token-lama.log
+a5b5bd92d0242ad6b5258a30216477526d252b65add122591f019a1f74a64bc8  756  19-validasi-api.log
+16cb1eea6bdae2336a9301f1fe324e6db72ce04c528903517a4c1832ebb52765  1372  20-deteksi-sguil.log
+3286680e6129a804be0b332918a29c39508ce84405d8277927e166e4dbe689c2  1271  21-kontainmen.log
+df51c79b3733c2780d9b51c6ab9023c345f22bfa28050634abb45605bf8c08a0  1723  22-restore.log
+17de4382baada6b2a1b0dbf533b25d7264881753aa47e6cc22fd509b700f1861  518  skrip/bandingkan-control.sh
+41f4b84a4afcbbfd3a6e049460c2df22410323064b280770adb0ea7b26950ff1  75  skrip/blokir-100.sh
+14dad2f0c7219adfb5d54bdb490cf8223cf2f976b97f5bac6a3bcc1097f310d4  1149  skrip/mqtt-tanpa-kredensial.py
+90576326e3194071aceb3158f10d900bd5c38fdb4ad8fafac6385756abeefaef  802  skrip/query-sguil-alert.sh
+165736f9b1af93c694062c4daf4ee792c12beeabec585239d8b55dae006a0da5  1000  skrip/restore-state.sh
+ad28b01d25391d686c5cbe19e773bb2af0366086465881a9897fe5549cfbbeb3  970  skrip/serangan-live.sh
+2d8a4d436a5c3dacc039cddd5d9d34e617a5eca8678c7ceb04c21d748e98e2dc  1412  skrip/uji-validasi-api.sh
+
+# --- Tangkapan konsol terverifikasi pada verifikasi ulang (14:22-14:30 WIB) ---
+# Salinan byte-per-byte dari dokumentasi-screenshot/ (lokal). Tidak memuat token atau kata sandi.
+b6c575d8676997a9cac4489d8a1ac861e4083e8e006f8ed7d3c04dd67bbedf62  664880  tangkapan/11-serangan-live-dan-mqtt-attacker.png
+7ca692e8a682d60ca440dd51dae7eb4a4c74117dc7e0d429e85f70316a653f8a  99809  tangkapan/12-sguil-alert-live-security-onion.png
+f03af7943bf797441b595bd6fc47c9167c1440f8d22b552d25a8d5e7717f3ead  109899  tangkapan/13-uji-validasi-api-target.png
+5a5bd30823a6b7d405bb57d1b8cc3781717439ec030b33e0bb79ac4a9712ff39  118225  tangkapan/14-integritas-kontrol-setelah-restore.png
+1ed87164c4dd06c5d33cf752780eaad4b691461224d140d8cc08105ee9179eca  663760  tangkapan/15-penahanan-sementara-dan-blokir.png
+9a73bb0c38634d1c1196cb0dc91fb2480a1b839da6191520e6582ed8b4cf17fc  1803  tangkapan/README.md
+
+# Catatan: skrip/serangan-live.sh di paket ini berbeda dari aslinya karena
+# nilai token diganti `sc-[DISAMARKAN]` (990 -> 970 byte). Nilai asli hanya ada
+# pada salinan mentah lokal di bukti/verifikasi-ulang/skrip/.

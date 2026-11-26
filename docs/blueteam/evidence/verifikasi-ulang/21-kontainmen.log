@@ -1,0 +1,38 @@
+# Uji penahanan (containment) 12 November 2026 - blokir sementara .100
+
+## Sebelum: aturan INPUT
+-P INPUT DROP
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-A INPUT -s 192.168.12.100/32 -p tcp -m tcp --dport 22 -m conntrack --ctstate NEW -m hashlimit --hashlimit-above 3/sec --hashlimit-burst 6 --hashlimit-mode srcip --hashlimit-name sshlimit -j REJECT --reject-with tcp-reset
+-A INPUT -i lo -j ACCEPT
+-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A INPUT -s 192.168.12.0/24 -p icmp -m icmp --icmp-type 8 -j ACCEPT
+-A INPUT -s 192.168.12.0/24 -p tcp -m tcp --dport 22 -j ACCEPT
+-A INPUT -s 192.168.12.0/24 -p tcp -m tcp --dport 80 -j ACCEPT
+-A INPUT -s 192.168.12.0/24 -p tcp -m tcp --dport 1883 -j ACCEPT
+
+## Terapkan blokir .100 (aturan sementara, dihapus setelah uji)
++ iptables -I INPUT 1 -s 192.168.12.100 -j DROP
++ head -4
++ iptables -S
+-P INPUT DROP
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-A INPUT -s 192.168.12.100/32 -j DROP
+
+## Uji dari Attacker Node: HTTP dan ping harus gagal
+HTTP 000 (0 = gagal konek)
+2 packets transmitted, 0 received, 100% packet loss, time 1012ms
+
+
+## Akses admin dari host tetap jalan
+SSH_ADMIN_OK
+SRV-IOT-KEL12-B
+
+## Hapus aturan uji dan verifikasi pulih
+-P INPUT DROP
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+
+setelah rollback: HTTP 200

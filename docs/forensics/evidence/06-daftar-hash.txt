@@ -1,0 +1,14 @@
+# Manifest hash SHA256 - salinan bukti tersanitasi (siap unggah)
+# Format: <sha256 salinan>  <ukuran>  <nama berkas>  <sha256 asli>
+# Kolom terakhir = hash berkas mentah di bukti/ (lokal, tidak diunggah).
+# 01-05 dikonversi UTF-16LE -> UTF-8; token penuh maupun potongan diredaksi.
+# incident-target.pcap: token di payload diganti placeholder 35 karakter; checksum TCP dihitung ulang.
+
+eda9539aeced8e5cb5828a0ac08fcaa41604fbd83606d0e34dfc1cda41897c74   1607 byte  00-pre-incident-state.txt  12cce566c2722bd4208779b03343e7681f36a9b0ffb29277c66d2b359bb6cb56
+37a44b0623e8306d2b5024ed67fd633686d7ab39b1887026e6b601ffbfd613da   1310 byte  01-attack-output.txt  b0614961f3e1318b83a8b7d0f4c96d2a7af3abbb0775eed8a7285d651cf795f5
+c8a071d7d24529b61b229bcf2248499b355ef35aa7771e6ca9cbadb2bce23fef    745 byte  02-detection-output.txt  c8e77633d7b2f579c225778d07021294345ee804e6f2335567c98660c7d5d458
+c8510c138dd69390476f05b79c2cf57b1ede042edcac1c518fed2f37e0db7889   1187 byte  03-response-output.txt  566d7445f3d62ce3697c2cb1d2f7a20faeb1c22b91621efb2ab7ba8dfa56bf44
+f28a962e1ee94c5d8c80d1e1d43a65c0a76d8d876c6be6584642d0434d2f08d2    609 byte  04-verification-output.txt  71d6ee9c4ff1904c894b136c90753cbff8ebccb90a2d72fea329cf26628dc6e7
+1333034d3328bacf67ca5c50743195ea8cf39f0008d257799c7a548101c61a10   1822 byte  05-post-incident-state.txt  a01c3fbfc8c0bfb22752be7e7f4becf3c54da8767719e90dfc88076622fcab9c
+5c55b1b91696b51f6ceb8a0912b7cdae95361e8b7412478c32baa068cf31f5eb   2722 byte  incident-target.pcap  1d789bbeeafcf5f72eacdc5c484add02d42e6991dc1de348ad437453366bc810
+654c97db767f1619012aa7a9d7e8e0eed620a66fc0bd70458b718534a39beeb4   2964 byte  pcap-analysis-summary.txt  654c97db767f1619012aa7a9d7e8e0eed620a66fc0bd70458b718534a39beeb4

@@ -1,0 +1,45 @@
+== Aturan lokal IDS (berkas aktif) ==
+27192:alert icmp any any -> any any (msg:"LOCAL-TEST-ICMP"; sid:1000001; rev:1;)
+27193:alert tcp any any -> 192.168.12.5 1883 (msg:"SMARTCOW-MQTT Unauthorized Control Topic Access"; content:"cow-sprinkler-01/control"; nocase; sid:1000002; rev:1;)
+27194:alert tcp any any -> 192.168.12.5 80 (msg:"SMARTCOW-HTTP Telemetry Attack Injection"; content:"validMask"; content:"t1"; nocase; sid:1000003; rev:1;)
+27195:alert tcp any any -> 192.168.12.5 80 (msg:"SMARTCOW-HTTP API Write Attempt - device path (payload agnostic)"; flow:to_server,established; content:"PUT"; http_method; content:"/devices/cow-sprinkler-01/"; http_uri; sid:1000004; rev:1;)
+27196:alert tcp any any -> 192.168.12.5 80 (msg:"SMARTCOW-HTTP API Write Attempt - api devices path (payload agnostic)"; flow:to_server,established; content:"PUT"; http_method; content:"/api/devices/"; http_uri; sid:1000005; rev:1;)
+
+== Peta pesan sid-msg.map ==
+1000001 || LOCAL-TEST-ICMP
+1000002 || SMARTCOW-MQTT Unauthorized Control Topic Access
+1000003 || SMARTCOW-HTTP Telemetry Attack Injection
+1000004 || SMARTCOW-HTTP API Write Attempt - device path (payload agnostic)
+1000005 || SMARTCOW-HTTP API Write Attempt - api devices path (payload agnostic)
+
+== Perubahan bersih pada konfigurasi snort (cadangan vs aktif) ==
+snort.conf beda baris= 0
+downloaded.rules beda baris= 2
+
+== Alert SMARTCOW 12 Nov 2026 10=00 UTC (17=00 WIB) ke atas ==
+sid	cid	signature_id	signature	src	dst	dst_port	timestamp
+5	6657	1000004	Snort Alert [1:1000004:1]	192.168.12.1	192.168.12.5	80	2026-11-12 10:19:41
+5	6663	1000004	Snort Alert [1:1000004:1]	192.168.12.100	192.168.12.5	80	2026-11-12 10:20:23
+5	6665	1000004	Snort Alert [1:1000004:1]	192.168.12.100	192.168.12.5	80	2026-11-12 10:20:23
+5	6669	1000004	Snort Alert [1:1000004:1]	192.168.12.100	192.168.12.5	80	2026-11-12 10:20:23
+5	6671	1000004	Snort Alert [1:1000004:1]	192.168.12.100	192.168.12.5	80	2026-11-12 10:20:23
+5	6673	1000004	Snort Alert [1:1000004:1]	192.168.12.100	192.168.12.5	80	2026-11-12 10:20:23
+5	6675	1000004	Snort Alert [1:1000004:1]	192.168.12.100	192.168.12.5	80	2026-11-12 10:20:23
+5	6802	1000004	Snort Alert [1:1000004:1]	192.168.12.1	192.168.12.5	80	2026-11-12 10:21:03
+5	6804	1000004	Snort Alert [1:1000004:1]	192.168.12.1	192.168.12.5	80	2026-11-12 10:21:04
+5	6807	1000004	Snort Alert [1:1000004:1]	192.168.12.1	192.168.12.5	80	2026-11-12 10:21:04
+5	6810	1000004	Snort Alert [1:1000004:1]	192.168.12.1	192.168.12.5	80	2026-11-12 10:21:49
+5	6815	1000004	SMARTCOW-HTTP API Write Attempt - device path (payload agnostic)	192.168.12.100	192.168.12.5	80	2026-11-12 10:22:51
+
+== Bukti titik buta lama masih ada ==
+alert_1000003_sejak_1000utc
+0
+
+== Jumlah per aturan ==
+signature_id	n
+2013028	138
+1000004	12
+2003068	11
+2001219	7
+2101201	4
+1000001	4

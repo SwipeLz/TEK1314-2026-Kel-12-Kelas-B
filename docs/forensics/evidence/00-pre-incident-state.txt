@@ -1,0 +1,30 @@
+=== TOKEN API (disimulasikan bocor ke penyerang) ===
+SMARTCOW_TOKEN=sc-[REDACTED]
+=== PERMISSION BERKAS KREDENSIAL ===
+-rw------- 1 smartcow smartcow 200 Oct 20 02:41 /home/smartcow-lab/.env
+-rw------- 1 smartcow smartcow 207 Oct 20 02:34 /home/smartcow-lab/mqtt.env
+-rw------- 1 smartcow smartcow  44 Oct 20 02:41 /home/smartcow-lab/secrets/mqtt_users.json
+=== HASH BERKAS ===
+ecfb577cebebd41e26418a6643a1e57150a9d40fa28328024b008002eb8fc415  /home/smartcow-lab/app.py
+3aec25847a07d5bd8fb2735981b485004e5dd8e996e88cf1ae62809a7d32094a  /home/smartcow-lab/broker.py
+d075ae06e05ab7916cfd974e5042372659830aa885fe0f11689ef7d37795e2da  /home/smartcow-lab/.env
+e89c171325aafc5ff12c88bd23ed06339af67c7f7a689af68fbac13527be3341  /home/smartcow-lab/data/state.json
+=== JUMLAH BARIS LOG SEBELUM INSIDEN ===
+  12031 /home/smartcow-lab/logs/access.log
+     15 /home/smartcow-lab/logs/broker.log
+  12046 total
+=== STATE FIREWALL ===
+-P INPUT DROP
+-A INPUT -s 192.168.12.100/32 -p tcp -m tcp --dport 22 -m conntrack --ctstate NEW -m hashlimit --hashlimit-above 3/sec --hashlimit-burst 6 --hashlimit-mode srcip --hashlimit-name sshlimit -j REJECT --reject-with tcp-reset
+-A INPUT -i lo -j ACCEPT
+-A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A INPUT -s 192.168.12.0/24 -p icmp -m icmp --icmp-type 8 -j ACCEPT
+-A INPUT -s 192.168.12.0/24 -p tcp -m tcp --dport 22 -j ACCEPT
+-A INPUT -s 192.168.12.0/24 -p tcp -m tcp --dport 80 -j ACCEPT
+-A INPUT -s 192.168.12.0/24 -p tcp -m tcp --dport 1883 -j ACCEPT
+=== BACKUP TERSIMPAN ===
+=== SERVICE AKTIF ===
+active
+active
+active
+active

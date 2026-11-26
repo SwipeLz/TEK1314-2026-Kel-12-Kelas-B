@@ -1,0 +1,18 @@
+# Deteksi IDS untuk uji live 12 November 2026 (bukan drill 20 Oktober)
+
+== Aturan deteksi kustom di sensor ==
+alert tcp any any -> 192.168.12.5 1883 (msg:"SMARTCOW-MQTT Unauthorized Control Topic Access"; content:"cow-sprinkler-01/control"; nocase; sid:1000002; rev:1;)
+alert tcp any any -> 192.168.12.5 80 (msg:"SMARTCOW-HTTP Telemetry Attack Injection"; content:"validMask"; content:"t1"; nocase; sid:1000003; rev:1;)
+
+== Alert SMARTCOW pada jendela verifikasi 12 Nov 2026 (timestamp DB = UTC, WIB = UTC+7) ==
+sid	cid	status	signature_id	signature	timestamp	src	dst	dst_port
+5	6600	0	1000003	SMARTCOW-HTTP Telemetry Attack Injection	2026-11-12 07:22:26	192.168.12.100	192.168.12.5	80
+5	6603	0	1000003	SMARTCOW-HTTP Telemetry Attack Injection	2026-11-12 07:22:31	192.168.12.100	192.168.12.5	80
+5	6606	0	1000002	SMARTCOW-MQTT Unauthorized Control Topic Access	2026-11-12 07:22:50	192.168.12.100	192.168.12.5	1883
+5	6609	0	1000002	SMARTCOW-MQTT Unauthorized Control Topic Access	2026-11-12 07:24:44	192.168.12.100	192.168.12.5	1883
+5	6610	0	1000003	SMARTCOW-HTTP Telemetry Attack Injection	2026-11-12 07:25:20	192.168.12.100	192.168.12.5	80
+5	6613	0	1000002	SMARTCOW-MQTT Unauthorized Control Topic Access	2026-11-12 07:25:20	192.168.12.100	192.168.12.5	1883
+
+== Jumlah event 12 Nov 2026 dan event terakhir ==
+n	pertama	terakhir
+358	2026-11-12 03:40:36	2026-11-12 07:31:06

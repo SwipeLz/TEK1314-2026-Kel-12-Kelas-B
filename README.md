@@ -28,6 +28,7 @@ Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingku
 - **Validasi Purple Team:** Siklus lima tahap berbasis sensor Snort/Sguil dan audit log lokal.
 - **Kondisi Akhir Port:** Setelah kontrol B4, hanya port 22 (SSH) dan 80 (HTTP) terbuka bagi segmen lab. Port 1883 (MQTT) ditutup dari jaringan, dan port 9000 (REST API) hanya melayani loopback.
 - **Integritas Pengujian:** Seluruh data uji bersifat dummy; tidak ada kredensial produksi di repositori.
+- **Fase 3:** Incident Response Report NIST SP 800-61r2, analisis forensik PCAP dan log, remediasi diterapkan pada replika dan diuji ulang, slide presentasi Minggu 15, serta storyboard video demo yang belum direkam. Kode remediasi diterapkan pada replika dan tidak disertakan pada push ini, sehingga kode di repositori tetap versi Fase 1–2.
 
 ![Diagram topologi akhir Fase 2 Kelompok 12: Host Administrasi, Attacker Node, Target Node, dan Monitoring Node pada subnet 192.168.12.0/24, dengan port 22 dan 80 terbuka serta 1883 dan 9000 hanya loopback](docs/design/topology-akhir-fase2.png)
 
@@ -37,21 +38,30 @@ Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingku
 
 | Dokumen atau Folder | Isi |
 | :--- | :--- |
-| [LOGBOOK.md](LOGBOOK.md) | Kronologi teknis mingguan, dari pembentukan tim sampai verifikasi ulang Fase 2 |
+| [LOGBOOK.md](LOGBOOK.md) | Kronologi teknis mingguan, dari pembentukan tim sampai Fase 3 |
 | [docs/design/ip_plan.md](docs/design/ip_plan.md) | Skema pengalamatan IP, peran node, dan alokasi port layanan |
 | [docs/design/topology-akhir-fase2.png](docs/design/topology-akhir-fase2.png) | Diagram topologi kondisi akhir Fase 2 (22 dan 80 terbuka, 1883 dan 9000 loopback) |
 | [docs/design/topology-minggu9.png](docs/design/topology-minggu9.png) | Snapshot diagram topologi jaringan lab Minggu 9, saat 1883 masih dibuka |
 | [docs/blueteam/baseline-report.md](docs/blueteam/baseline-report.md) | Baseline report Fase 1 (Minggu 7): aset, hardening awal, dan bukti logging |
 | [docs/blueteam/hardening_checklist.md](docs/blueteam/hardening_checklist.md) | Sepuluh kontrol hardening (A1-A3, B1-B4, C1-C3) beserta bukti verifikasi |
 | [docs/blueteam/evidence/](docs/blueteam/evidence/) | Tangkapan layar dan log before/after, baseline, serta verifikasi kontrol |
-| [docs/blueteam/evidence/verifikasi-ulang/README.md](docs/blueteam/evidence/verifikasi-ulang/README.md) | Indeks bukti teks verifikasi ulang Fase 2 |
+| [docs/blueteam/evidence/verifikasi-ulang/README.md](docs/blueteam/evidence/verifikasi-ulang/README.md) | Indeks bukti verifikasi ulang Fase 2 dan verifikasi live Fase 3 (berkas `16`-`22`, `skrip/`, `tangkapan/`) |
 | [docs/redteam/attack_plan.md](docs/redteam/attack_plan.md) | Rancangan skenario serangan RT-01 sampai RT-04 |
 | [docs/redteam/evidence/](docs/redteam/evidence/) | Bukti eksekusi pengujian penyerangan dan keluaran Nmap |
 | [docs/purple-team-log.md](docs/purple-team-log.md) | Siklus lima tahap Purple Team dan evaluasi deteksi |
 | [docs/vulnerability-assessment-report.md](docs/vulnerability-assessment-report.md) | Vulnerability Assessment Report Fase 2: enam temuan, kontrol, dan kesimpulan |
 | [docs/presentation-minggu9/README.md](docs/presentation-minggu9/README.md) | PDF dan pratinjau delapan slide checkpoint Minggu 9 |
 | [docs/presentation-minggu9/tech_stack_declaration.md](docs/presentation-minggu9/tech_stack_declaration.md) | Deklarasi arsitektur teknologi asli dan pemetaannya ke lab |
-| [scripts/smartcow-lab/README.md](scripts/smartcow-lab/README.md) | Kode replika backend lab: REST API, broker MQTT, simulator, unit systemd |
+| [scripts/smartcow-lab/README.md](scripts/smartcow-lab/README.md) | Kode replika backend lab versi Fase 1–2: REST API, broker MQTT, simulator, unit systemd |
+| [docs/incident-response-report.md](docs/incident-response-report.md) | Incident Response Report Fase 3 (NIST SP 800-61r2) |
+| [docs/forensics/analisis-forensik-pcap-dan-log.md](docs/forensics/analisis-forensik-pcap-dan-log.md) | Analisis forensik PCAP dan log |
+| [docs/forensics/evidence/](docs/forensics/evidence/) | Salinan bukti forensik tersanitasi, PCAP, dan manifest hash |
+| [docs/blueteam/remediation_log.md](docs/blueteam/remediation_log.md) | Log tindakan insiden dan remediasi Fase 3 |
+| [docs/blueteam/perbaikan-jaringan.md](docs/blueteam/perbaikan-jaringan.md) | Perbaikan jaringan dan pengujian ulang pada replika |
+| [docs/blueteam/remediasi.md](docs/blueteam/remediasi.md) | Ringkasan remediasi diterapkan dan hasil uji ulang |
+| [docs/blueteam/evidence/remediasi/](docs/blueteam/evidence/remediasi/) | Log remediasi, skrip, dan manifest hash |
+| [docs/presentation-minggu15/README.md](docs/presentation-minggu15/README.md) | PDF dan pratinjau delapan slide presentasi akhir |
+| [docs/video-demo/storyboard-dan-naskah-video.md](docs/video-demo/storyboard-dan-naskah-video.md) | Storyboard video demo (belum direkam) |
 
 ## Alur Penelusuran Dokumen
 
@@ -64,6 +74,7 @@ Urutan berikut memudahkan pembaca baru menelusuri bukti dari rancangan sampai ha
 5. [attack_plan.md](docs/redteam/attack_plan.md) dan [purple-team-log.md](docs/purple-team-log.md) - Skenario penyerangan serta evaluasi deteksi di Security Onion.
 6. [vulnerability-assessment-report.md](docs/vulnerability-assessment-report.md) - Rekap enam temuan, status mitigasi, dan kesiapan Fase 3.
 7. [verifikasi-ulang/README.md](docs/blueteam/evidence/verifikasi-ulang/README.md) - Hasil verifikasi ulang kontrol Fase 2 beserta bukti teksnya.
+8. [incident-response-report.md](docs/incident-response-report.md), [analisis-forensik-pcap-dan-log.md](docs/forensics/analisis-forensik-pcap-dan-log.md), [remediation_log.md](docs/blueteam/remediation_log.md), dan [remediasi.md](docs/blueteam/remediasi.md) - Respons insiden, forensik, dan remediasi Fase 3 pada replika.
 
 ## Akses Lingkungan Lab
 
@@ -79,6 +90,6 @@ Kata sandi akun sistem sengaja tidak dirotasi karena masih dipakai untuk login k
 
 ## Ruang Lingkup dan Batasan
 
-Repositori ini mengikuti struktur direktori Panduan PBL Minggu 9: `docs/design`, `docs/presentation-minggu9`, `docs/blueteam`, `docs/redteam`, dan `docs/purple-team-log.md`. Naskah presentasi, lembar catatan latihan, dan prosedur pengujian insiden disimpan pada direktori kerja internal kelompok di luar repositori publik ini.
+Repositori ini mengikuti struktur direktori Panduan PBL Minggu 9: `docs/design`, `docs/presentation-minggu9`, `docs/blueteam`, `docs/redteam`, dan `docs/purple-team-log.md`, ditambah dokumentasi Fase 3 pada `docs/forensics`, `docs/presentation-minggu15`, `docs/video-demo`, dan `docs/incident-response-report.md`. Lembar catatan latihan internal kelompok tetap disimpan di luar repositori publik ini.
 
 Setiap pernyataan teknis disertai tangkapan layar atau berkas log asli. Pemeriksaan ulang menemukan dua tangkapan layar lama yang isinya justru memperlihatkan kegagalan perintah, yaitu `mqtt-acl-terverifikasi.png` pada kontrol C1 dan salinan lama `backup-dan-pemulihan-data.png` pada kontrol C3. Keduanya tidak dipakai lagi. C1 kini dibuktikan log eksekusi `docs/blueteam/evidence/verifikasi-ulang/01-c1-live-verification.log` beserta tangkapan layar penolakan publish, sedangkan C3 memakai tangkapan layar pengganti `backup-dan-pemulihan-data.png` yang memuat eksekusi nyata (unit backup `Succeeded`, `PASS archive-checksum`, `PASS manifest 4/4`) dan diperkuat log `02`, `07`, serta `13`. Status penggantian dicatat pada `hardening_checklist.md`.

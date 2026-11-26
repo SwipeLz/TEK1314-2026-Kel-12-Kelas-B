@@ -1,0 +1,40 @@
+=== CONTAINMENT: tolak semua trafik dari IP penyerang ===
+-P INPUT DROP
+-A INPUT -s 192.168.12.100/32 -p tcp -m tcp --dport 22 -m conntrack --ctstate NEW -m hashlimit --hashlimit-above 3/sec --hashlimit-burst 6 --hashlimit-mode srcip --hashlimit-name sshlimit -j REJECT --reject-with tcp-reset
+-A INPUT -i lo -j ACCEPT
+
+=== CONTAINMENT: cabut token yang bocor, terbit token baru ===
+active
+
+=== ERADICATION: pastikan secret tidak bisa dibaca user lain ===
+-rw------- 1 smartcow smartcow 200 Oct 20 06:17 /home/smartcow-lab/.env
+
+=== ERADICATION: pastikan aturan blokir persisten setelah reboot ===
+1
+
+=== RECOVERY: pulihkan data simulasi dari backup terbaru ===
+{
+  "control": {
+    "manualSsr": "on",
+    "mode": "manual",
+    "updatedAt": "2026-10-20T13:38:29+07:00"
+  },
+  "telemetry": {
+    "latest": {
+      "avg": 28.44,
+      "h1": 58.3,
+      "h2": 74.5,
+      "h3": 70.9,
+      "h4": 65.1,
+      "t1": 28.13,
+      "t2": 29.58,
+      "t3": 27.59,
+      "t4": 27.62,
+      "t5": 29.07,
+      "t6": 28.64,
+      "ts": "2026-10-20T17:13:19+07:00",
+      "v
+=== RECOVERY: telemetri kembali mengalir normal ===
+{
+  "avg": 28.44,
+  "h1": 58.3,

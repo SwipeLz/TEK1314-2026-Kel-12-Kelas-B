@@ -1,0 +1,54 @@
+# Uji pasca-remediasi dari Attacker Node 192.168.12.100
+# Dijalankan 12 November 2026, 17.20 WIB, melalui SSH ke ATTACKER-KEL12-B.
+# Token dibaca dari berkas di VM; nilai token tidak dicetak di log ini.
+
+host=ATTACKER-KEL12-B ip=192.168.12.100 waktu=2026-11-12T17:20:24+07:00
+panjang token sensor=48 karakter (nilai tidak dicetak)
+
+[A1] PUT /devices/cow-sprinkler-01/control TANPA token  -> harap 401
+   HTTP 401
+{
+  "detail": "tulis butuh token valid",
+  "error": "Permission denied"
+}
+
+[A2] PUT /devices/cow-sprinkler-01/control dengan TOKEN SENSOR -> harap 403
+   HTTP 403
+{
+  "detail": "token sensor tidak boleh mengubah kontrol",
+  "error": "Forbidden"
+}
+
+[A3] GET telemetri dengan token sensor -> harap 200
+   HTTP 200
+
+[A4] PUT telemetri dengan nilai sama seperti terakhir -> harap 200 (jalur sah)
+   HTTP 200
+{
+  "ok": true,
+  "path": "/devices/cow-sprinkler-01/telemetry/latest"
+}
+
+[A5] PUT telemetri lonjakan +12 C dalam <5 s -> harap 400 (validasi laju)
+   HTTP 400
+{
+  "detail": "t1 melonjak 12.0 C dalam 33 ms (maks 5.0 C per 5000 ms)",
+  "error": "invalid payload"
+}
+
+[A6] PUT payload TANPA validMask/t1 (bentuk serangan lama tidak terpenuhi) -> harap 400
+   HTTP 400
+{
+  "detail": "field wajib kurang: t1, t2, t3, t4, t5, t6, h1, h2, h3, h4",
+  "error": "invalid payload"
+}
+
+[A7] PUT control token sensor dengan body rusak -> harap 403 (ditolak sebelum parsing)
+   HTTP 403
+{
+  "detail": "token sensor tidak boleh mengubah kontrol",
+  "error": "Forbidden"
+}
+
+[A8] GET dashboard lewat nginx -> harap 200
+   HTTP 200

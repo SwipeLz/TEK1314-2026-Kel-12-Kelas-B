@@ -1,0 +1,31 @@
+# Uji validasi dan otorisasi aplikasi - 12 November 2026 (WIB)
+
+## Dijalankan di Target Node (.5) via SSH, waktu 2026-11-12T14:25:51+07:00
+
+SMARTCOW_VALIDATE=1
+token aktif panjang=35 karakter (nilai tidak dicetak)
+
+1) telemetri suhu 150 (di luar rentang -20..70) dengan token sah
+   HTTP 400
+{
+  "detail": "t1 di luar rentang -20.0..70.0",
+  "error": "invalid payload"
+}
+2) telemetri normal dengan token sah
+   HTTP 200
+{
+  "ok": true,
+  "path": "/devices/cow-sprinkler-01/telemetry/latest"
+}
+3) perintah kontrol tanpa token
+   HTTP 401
+{
+  "detail": "tulis butuh token valid",
+  "error": "Permission denied"
+}
+4) perintah kontrol dengan token sah (uji jalur sah, bukan serangan)
+   HTTP 200
+{
+  "ok": true,
+  "path": "/devices/cow-sprinkler-01/control"
+}

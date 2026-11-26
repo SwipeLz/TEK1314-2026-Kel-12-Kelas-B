@@ -1,0 +1,14 @@
+# Pembersihan kredensial uji dan berkas sementara setelah pengujian
+# 12 November 2026
+
+== Attacker Node ==
+ls: cannot access '/home/analyst/.tok_sensor': No such file or directory
+ls: cannot access '/home/analyst/uji-attacker.sh': No such file or directory
+
+== Target Node ==
+ls: cannot access '/root/phase3-tokens-2026-11-12.txt': No such file or directory
+ls: cannot access '/home/sec_admin/staging': No such file or directory
+token di .env: SMARTCOW_SENSOR_TOKEN SMARTCOW_OPERATOR_TOKEN 
+
+== Monitoring Node ==
+ls: cannot access '/home/analyst/check-onion.sh': No such file or directory

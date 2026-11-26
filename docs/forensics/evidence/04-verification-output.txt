@@ -1,0 +1,22 @@
+=== 1. suntik telemetri palsu dengan token lama (harus 401) ===
+http=401
+{
+  "detail": "tulis butuh token valid",
+  "error": "Permission denied"
+}
+
+=== 2. perintah sprinkler dengan token lama (harus 401) ===
+http=401
+{
+  "detail": "tulis butuh token valid",
+  "error": "Permission denied"
+}
+
+=== 3. koneksi langsung ke API port 9000 dari penyerang (harus ditolak firewall) ===
+ditolak / tidak ada jawaban
+
+=== 4. publish MQTT tanpa kredensial (harus ditolak) ===
+GAGAL: CONNACK return code 5 (0x05 = tidak diizinkan)
+
+=== 5. dashboard masih hidup untuk pengawas (harus 200) ===
+http=200

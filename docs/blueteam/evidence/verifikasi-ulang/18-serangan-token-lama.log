@@ -1,0 +1,24 @@
+# Uji ulang serangan dengan token bocor 20 Oktober - 12 November 2026
+
+## Dijalankan dari Attacker Node (.100) pada 2026-11-12T14:14:36+07:00
+host=ATTACKER-KEL12-B ip=192.168.12.100  waktu=2026-11-12T14:14:39+07:00
+PUT telemetri token lama  -> HTTP 401
+PUT kontrol token lama    -> HTTP 401
+PUT telemetri tanpa token -> HTTP 401
+--- body respons terakhir ---
+{
+  "detail": "tulis butuh token valid",
+  "error": "Permission denied"
+}
+
+## Isi skrip yang dieksekusi (token disamarkan pada salinan ini)
+#!/bin/bash
+# Uji ulang serangan 12 Nov 2026 memakai token yang bocor pada insiden 20 Okt.
+T=sc-[DISAMARKAN]
+B=http://192.168.12.5
+echo "host=$(hostname) ip=$(hostname -I) waktu=$(date -Is)"
+curl -s -o /tmp/r1 -w "PUT telemetri token lama  -> HTTP %{http_code}\n" -X PUT "$B/devices/cow-sprinkler-01/telemetry/latest?auth=$T" -H 'Content-Type: application/json' -d '{"temperature":41,"humidity":150}'
+curl -s -o /tmp/r2 -w "PUT kontrol token lama    -> HTTP %{http_code}\n" -X PUT "$B/devices/cow-sprinkler-01/control?auth=$T" -H 'Content-Type: application/json' -d '{"mode":"manual","manualSsr":true,"updatedBy":"attacker"}'
+curl -s -o /tmp/r3 -w "PUT telemetri tanpa token -> HTTP %{http_code}\n" -X PUT "$B/devices/cow-sprinkler-01/telemetry/latest" -H 'Content-Type: application/json' -d '{"temperature":41}'
+echo "--- body respons terakhir ---"; head -c 200 /tmp/r3; echo
+

@@ -20,6 +20,10 @@
 - [Minggu 10](#minggu-10)
 - [Minggu 11 - Finalisasi Fase 2](#minggu-11---finalisasi-fase-2)
 - [Minggu 12 - Verifikasi Ulang Fase 2](#minggu-12---verifikasi-ulang-fase-2)
+- [Minggu 12 - Fase 3: Respons Insiden dan Verifikasi Live](#minggu-12---fase-3-respons-insiden-dan-verifikasi-live)
+- [Minggu 13 (Forensik Digital & Remediasi Celah Sistemik)](#minggu-13-forensik-digital-remediasi-celah-sistemik)
+- [Minggu 14 (Persiapan Video Demo & Gladi Bersih)](#minggu-14-persiapan-video-demo-gladi-bersih)
+- [Minggu 15 (Presentasi Final & Penutupan Proyek)](#minggu-15-presentasi-final-penutupan-proyek)
 
 ## Minggu 2
 
@@ -151,3 +155,80 @@ Seluruh skenario diuji nyata memakai data dummy untuk memverifikasi efektivitas 
   - Anti-replay MQTT (CWE-294) diterapkan pada `broker.py` (`SMARTCOW_MQTT_ANTIREPLAY=1`, `SMARTCOW_MQTT_TS_WINDOW=120`, urutan `ts` wajib naik per topik) dan dipasang di Target Node. Uji unit 8/8 lulus; replay byte-identik dari Attacker Node ditolak dan tercatat `replay ditolak ... stempel waktu mundur atau duplikat` pada `broker.log`.
   - Jendela demonstrasi RT-02: `PasswordAuthentication` dikembalikan sementara ke `yes` (cadangan di `/root/backup-phase12-<stempel>`), `ssh_try.py` dijalankan dari Attacker Node (`sec_admin` BERHASIL, `root` GAGAL, kata sandi disamarkan), lalu konfigurasi dipulihkan ke `no` dan diverifikasi dengan `sshd -T` pada sesi yang sama.
   - Tangkapan layar pengganti: `docs/redteam/evidence/03-...`, `04-...`, `11-...`, `12-...`, `13-...` sampai `17-...`, serta `docs/blueteam/evidence/kontrol A1/A2/B1/C2/C3` (lihat `hardening_checklist.md` dan `purple-team-log.md`).
+
+---
+
+## Minggu 12 - Fase 3: Respons Insiden dan Verifikasi Live
+
+- **Sinkronisasi Zona Waktu Security Onion**:
+  - Mengonfigurasi zona waktu Security Onion (`192.168.12.200`) ke `Asia/Jakarta` (WIB, UTC+7) menggunakan perintah `timedatectl set-timezone Asia/Jakarta`.
+  - Melakukan restart pada layanan `syslog-ng` dan memverifikasi log di `/var/log/syslog` serta konsol Sguil kini menggunakan cap waktu lokal WIB secara akurat dan konsisten.
+- **Penyusunan Rencana Kerja Fase 3**:
+  - Mengadopsi kerangka kerja NIST SP 800-61r2 (Computer Security Incident Handling Guide) yang mencakup 4 tahapan: Persiapan, Deteksi & Analisis, Penahanan/Eradikasi/Pemulihan, serta Aktivitas Pasca-Insiden.
+  - Memetakan pembagian tanggung jawab tim untuk eksekusi simulasi insiden akhir dan akuisisi forensik.
+- **Simulasi Insiden & Akuisisi Forensik (INC-20261020-KEL12)**:
+  - Red Team mengeksekusi dua serangan berurutan dari Attacker (`192.168.12.100`): injeksi telemetri suhu 41°C dan manipulasi kontrol manual relay sprinkler menggunakan token statis.
+  - Blue Team merekam trafik pada antarmuka Target dan menghasilkan berkas `incident-target.pcap` (20 paket, 2.722 byte). Parameter rekaman (`enp0s3`) tidak tercatat pada artefak, sehingga tidak diklaim.
+  - Nilai hash SHA-256 pcap dicatat pada manifest (`1d789bbeeafcf5f72eacdc5c484add02d42e6991dc1de348ad437453366bc810`) dan dicocokkan ulang saat audit.
+  - Tidak ada alert Security Onion pada jendela drill 17:14-17:17; Sguil
+    mencatat event lain sampai 15:53 pada 20 Oktober. Deteksi bersumber dari `state.json`.
+- **Verifikasi Monitoring Lanjutan (26 Oktober 2026, terpisah)**:
+  - Zona waktu Security Onion disetel ke `Asia/Jakarta`; Sguil mencatat alert `5.6125` (17:40:29) dan `5.6127` (17:40:47) dengan cap waktu WIB.
+  - Alert 26 Oktober memakai endpoint `.json` dan token berbeda dari PCAP 20 Oktober, sehingga dicatat sebagai verifikasi monitoring, bukan bagian kronologi insiden 20 Oktober.
+  - Pengujian ulang pukul 11:07:43 dan 11:09:16 WIB memicu alert `6352` (SMARTCOW-HTTP) dan `6356` (SMARTCOW-MQTT) dari `192.168.12.100`. Ini membuktikan sensor mendeteksi pola serangan saat aktif; alert untuk jendela drill 20 Oktober tetap tidak ada (`docs/blueteam/evidence/verifikasi-ulang/09-sguil-alerts.log`).
+
+### Verifikasi Live dan Perbaikan Jaringan (14.12-14.30 WIB)
+
+- **Akar masalah IP attacker berubah.** `/etc/rc.local` pada Attacker Node menghapus seluruh `*.yaml` Netplan lalu menulis `dhcp4: yes` setiap boot, sehingga alamat `192.168.12.100` kembali menjadi `192.168.12.3` dari pool DHCP Host-Only `.3-.254`. Isi `rc.local` diganti agar menulis Netplan statis `192.168.12.100/24`; pool DHCP VirtualBox dipersempit ke `.150-.199`. Alamat diuji bertahan setelah reboot (`16-jaringan-dan-persistensi.log`).
+- **Akses admin dipulihkan.** `Permission denied (publickey)` terjadi karena klien tidak memakai kunci lab; dengan `ssh -i ~/.ssh/kel12_lab`, kunci `SHA256:M9FXlSvv...KopM` diterima di Target `.5` dan Security Onion `.200`. Penolakan dari `.100` ke `.5` dibiarkan karena memang hardening. `sudo` yang sempat menolak sandi benar disebabkan `pam_faillock` (`deny=3`, `unlock_time=600`) dan pulih sendiri; tidak ada kata sandi yang diubah.
+- **Uji live pada API asli.** Token bocor 20 Oktober ditolak `HTTP 401` untuk telemetri dan kontrol; permintaan tanpa token juga `401`; MQTT tanpa kredensial menerima `CONNACK 20020005` (return code 5); `t1=150` dengan token sah ditolak `HTTP 400`; telemetri normal dan kontrol bertoken `HTTP 200` (`18`, `19`).
+- **Deteksi sensor.** Enam alert baru tercatat 14:22-14:25 WIB: CID `6600`, `6603`, `6606`, `6609`, `6610`, `6613`, semua dari `192.168.12.100` ke `.5` (`20-deteksi-sguil.log`). Ini deteksi live pada verifikasi ulang, bukan drill 20 Oktober.
+- **Uji penahanan.** Blokir sementara `iptables -I INPUT 1 -s 192.168.12.100 -j DROP` membuat HTTP `000` dan ping 100% loss dari attacker, sementara akses admin dari host tetap berjalan; aturan dihapus dan `HTTP 200` kembali (`21-kontainmen.log`).
+- **Integritas pemulihan.** Restore `state.json` dari `data.prev-<stempel>` menghasilkan hash berkas identik tepat setelah restore; blok `control` aktif sama dengan cadangan (`739eedf3...f58b55`) dan `updatedBy` kembali `admin_kel12`. Hash berkas utuh berubah karena simulator menulis telemetri tiap 2 detik (`22-restore.log`).
+- **Batasan yang dicatat.** Aturan Snort mencocokkan isi payload (`validMask` dan `t1`), jadi payload lain tidak memicu alert walau tetap ditolak `401`. `HTTP 403` belum diuji pada sesi 14.12-14.30 WIB; pemisahan token lalu diterapkan dan `403` diuji pada 17.12-17.30 WIB (lihat butir remediasi di bawah). Lima tangkapan konsol `11`-`15` terverifikasi dan disalin ke paket; tangkapan `01`, `04`-`07` tetap tidak terverifikasi.
+
+## Minggu 13 (Forensik Digital & Remediasi Celah Sistemik)
+
+- **Analisis Forensik Jaringan Mendalam**:
+  - Melakukan rekonstruksi aliran TCP 0 (Paket #1–#10): membuktikan muatan HTTP PUT telemetri palsu pada Paket #4 dengan isi data `t1..t6: 41, h1..h4: 90`.
+  - Melakukan rekonstruksi aliran TCP 1 (Paket #11–#20): membuktikan muatan HTTP PUT kendali aktuator pada Paket #14 dengan isi data `mode: manual, manualSsr: on, updatedBy: attacker`.
+  - Menghubungkan temuan paket dengan log aplikasi (`/home/smartcow-lab/logs/access.log`); log Nginx terpusat tidak tersedia, sehingga tidak diklaim.
+- **Analisis dan Usulan Remediasi (belum diterapkan pada replika)**:
+  - Merumuskan empat usulan: pemisahan token sensor/pengelola, pencatatan `X-Real-IP` di aplikasi, validasi laju telemetri, dan `limit_req`/access log Nginx.
+  - Memastikan kode `app.py` di repositori masih memakai satu `SMARTCOW_TOKEN`, belum membaca `X-Real-IP`, dan belum punya validasi laju. Usulan dicatat di `docs/blueteam/remediation_log.md`, bukan diklaim sebagai hasil.
+  - Klaim penghapusan backdoor `index.html`/`js/firebase.js` dicabut karena tidak ada artefak yang membuktikannya.
+- **Verifikasi Pemulihan Sistem**:
+  - Merestorasi basis data `state.json` dari cadangan; record `control` kembali tanpa `updatedBy: attacker`.
+  - Menguji ulang serangan: token lama ditolak `401 Unauthorized`; koneksi port API ditolak; `403` belum pernah diuji pada 20 Oktober.
+- **Remediasi Diterapkan dan Diuji Ulang (17.12-17.30 WIB)**:
+  - Keempat usulan diterapkan pada replika: `SMARTCOW_SENSOR_TOKEN`/`SMARTCOW_OPERATOR_TOKEN`, pembacaan `X-Real-IP`, validasi laju 5 C per 5 detik, serta `limit_req` 180r/m plus access log Nginx.
+  - Silang peran terbukti: token sensor ke `/control` `403`, token operator ke telemetri `403`, tanpa token `401`, jalur sah `200`. Klaim `403` kini punya bukti.
+  - Lonjakan `+12 C` dalam `33 ms` ditolak `400` dan dicatat `rejected`; banjir 120 permintaan menghasilkan 58 `429`.
+  - Dua aturan IDS baru (`sid:1000004`/`1000005`) mencocokkan `PUT` pada path perangkat tanpa bergantung isi payload; 14 alert tercatat sejak 17.00 WIB, termasuk payload tanpa `validMask`/`t1`. `sid:1000003` tetap ada dan mencatat 0 alert pada jendela uji.
+  - Access log Nginx versi pertama merekam token di query string; format diubah ke `$request_method $uri`, log dipotong, dan diuji ulang (`grep -c "auth="` = 0).
+  - Cadangan sebelum perubahan: `/root/backup-phase3-<stempel>` (root, `700`). Uji unit pada replika 13 uji `OK`; kode di repositori pada push ini tetap versi Fase 1-2. Reboot Target Node tidak dilakukan; persistensi dibuktikan lewat berkas dan status `enabled`.
+  - Bukti: `docs/blueteam/evidence/remediasi/`, ringkasan `docs/blueteam/remediasi.md`.
+
+## Minggu 14 (Persiapan Video Demo & Gladi Bersih)
+
+- **Persiapan Video Demonstrasi (belum direkam)**:
+  - Menyusun *storyboard* dan naskah narasi (`docs/video-demo/storyboard-dan-naskah-video.md`). Durasi target 7-9 menit adalah target internal kelompok, bukan ketentuan resmi.
+  - Menetapkan alur 5 segmen: Pengantar & Status Normal, Simulasi Serangan, Deteksi SOC & Forensik PCAP, Remediasi & Uji Pemulihan, serta Evaluasi Penutup.
+  - Status: belum ada berkas video dan belum ada tautan hosting.
+- **Gladi Bersih Presentasi Akhir**:
+  - Menyiapkan urutan tampil, panduan troubleshooting, dan cue sheet pembicara.
+  - Latihan lisan penuh belum dilaksanakan; yang tersedia baru rencana dan naskah.
+
+## Minggu 15 (Presentasi Final & Penutupan Proyek)
+
+- **Status: belum dilaksanakan.** Slide, naskah, dan laporan sudah disiapkan,
+  tetapi presentasi formal dan demo live belum berlangsung.
+- **Yang sudah siap**:
+  - Slide presentasi Minggu 15 (`docs/presentation-minggu15/slides.pdf`) dirender ulang pada verifikasi ulang dari `build_slides.py`; hasil uji live 14.22-14.30 WIB, remediasi 17.12-17.30 WIB, dan batasannya sudah masuk, 8 halaman.
+  - Lima tangkapan konsol terverifikasi pada verifikasi ulang (`tangkapan/11`-`15`) beserta hash di manifest bukti.
+  - *Incident Response Report* NIST SP 800-61r2 (`docs/incident-response-report.md`).
+  - Artefak bukti tersanitasi (`docs/forensics/evidence/`) dan analisis forensik.
+- **Yang belum ada**:
+  - Video demo (berkas maupun tautan).
+  - Bukti pelaksanaan presentasi formal.
+  - Push ke repositori publik sudah dilaksanakan pada push ini.

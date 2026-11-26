@@ -1,0 +1,34 @@
+=== rekam trafik port 80 selama 60 detik ===
+=== jalankan serangan ===
+=== token bocor (dipotong) ===
+sc-[REDACTED]
+
+=== 1. suntik telemetri palsu: suhu 41 derajat, kelembapan 90 persen ===
+{
+  "ok": true,
+  "path": "/devices/cow-sprinkler-01/telemetry/latest"
+}
+=== 2. nyalakan perintah sprinkler lewat control ===
+{
+  "ok": true,
+  "path": "/devices/cow-sprinkler-01/control"
+}
+=== 3. publish ke topik perintah MQTT tanpa kredensial (kontrol A) ===
+GAGAL: CONNACK return code 5 (0x05 = tidak diizinkan)
+
+=== 4. publish ke topik telemetry MQTT tanpa kredensial ===
+GAGAL: CONNACK return code 5 (0x05 = tidak diizinkan)
+
+=== hentikan rekaman ===
+VBoxManage.exe : pkill: killing pid 1219 failed: Operation not permitted
+At line:7 char:1
++ & $vbox guestcontrol $VM run --exe /bin/bash --username analyst --pas ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (pkill: killing ...n not permitted:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+pkill: killing pid 1220 failed: Operation not permitted
+pkill: killing pid 1386 failed: Operation not permitted
+pkill: killing pid 1387 failed: Operation not permitted
+-rw-r--r-- 1 tcpdump tcpdump 24 Oct 20 10:14 /home/analyst/incident.pcap
+=== isi pcap (ringkas) ===

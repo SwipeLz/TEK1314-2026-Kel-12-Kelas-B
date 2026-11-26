@@ -1,0 +1,44 @@
+# Status akses SSH - 12 November 2026 (WIB)
+
+## 1. Kunci lab yang dipakai (host Windows)
+256 SHA256:M9FXlSvvapj59sfcziweqmHYu0IvY92J4Z6yLxoKopM kel12-lab (ED25519)
+
+## 2. Sidik jari kunci publik yang terpasang di Target Node (.5)
+256 SHA256:M9FXlSvvapj59sfcziweqmHYu0IvY92J4Z6yLxoKopM kel12-lab (ED25519)
+1
+
+## 3. Kunci publik yang terpasang di Security Onion (.200)
+256 SHA256:M9FXlSvvapj59sfcziweqmHYu0IvY92J4Z6yLxoKopM kel12-lab (ED25519)
+1
+
+## 4. Kebijakan sshd efektif
+OpenSSH_8.4p1, OpenSSL 1.1.1i  8 Dec 2020
+
+## 5. Login kunci dari host ke Target Node
+hostname: invalid option -- 'I'
+Try 'hostname --help' or 'hostname --usage' for more information.
+LOGIN_OK user=sec_admin host=SRV-IOT-KEL12-B ip=
+
+## 6. Login kunci dari host ke Security Onion
+LOGIN_OK user=analyst host=SOC-KEL12-B ip=192.168.0.1 192.168.12.200 172.18.0.1 172.17.0.1
+
+## 4b. Kebijakan sshd efektif (dibaca dengan sudo di Target Node)
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+authenticationmethods any
+maxstartups 3:50:10
+
+## 5b. Alamat Target Node saat login
+eth0             UP             192.168.12.5/24 
+default via 192.168.12.1 dev eth0 proto static 
+192.168.12.0/24 dev eth0 proto kernel scope link src 192.168.12.5 
+
+## 7. Percobaan dari Attacker Node (.100) tanpa kunci privat -> ditolak (memang disengaja)
+sec_admin@192.168.12.5: Permission denied (publickey).
+
+## 8. Percobaan login kata sandi dari Attacker Node -> ditolak
+sshpass tidak terpasang; uji kata sandi memakai ssh -o PreferredAuthentications=password
+sec_admin@192.168.12.5: Permission denied (publickey).
+

@@ -1,0 +1,112 @@
+# Verifikasi jaringan dan persistensi - 12 November 2026 (WIB)
+
+## Lokasi host: 2026-11-12T14:12:17+07:00
+
+## 1. DHCP server VirtualBox pada Host-Only #2 (sebelum perbaikan: .3-.254)
+NetworkName:    HostInterfaceNetworking-VirtualBox Host-Only Ethernet Adapter #2
+Dhcpd IP:       192.168.12.2
+LowerIPAddress: 192.168.12.150
+UpperIPAddress: 192.168.12.199
+NetworkMask:    255.255.255.0
+Enabled:        Yes
+Global Configuration:
+    minLeaseTime:     default
+    defaultLeaseTime: default
+    maxLeaseTime:     default
+    Forced options:   None
+    Suppressed opts.: None
+        1/legacy: 255.255.255.0
+Groups:               None
+
+## 2. rc.local pada Attacker Node (penyebab DHCP ditulis ulang setiap boot)
+1:#!/bin/bash
+2:/usr/local/bin/bootup-vm-message &
+3:# Kelompok 12 TEK1314: static attacker address on the isolated Host-Only segment.
+4:# Original image line generated a DHCP netplan on every boot (caused 192.168.12.100 -> 192.168.12.3 drift).
+5:/usr/bin/cat <<EOF1 > /etc/netplan/01-netcfg.yaml
+6:network:
+7:  version: 2
+8:  renderer: networkd
+9:  ethernets:
+10:    eth:
+11:      match:
+12:        name: en*
+13:      dhcp4: no
+14:      dhcp6: no
+15:      addresses: [192.168.12.100/24]
+16:      optional: true
+17:EOF1
+18:/usr/sbin/netplan apply
+
+## 3. Keadaan setelah reboot nyata Attacker Node (bukti persistensi)
+waktu_guest=2026-11-12T14:12:28+07:00
+uptime: up 4 minutes
+ 14:12:28 up 4 min,  1 user,  load average: 0.31, 0.28, 0.13
+
+enp0s3           UP             192.168.12.100/24 fe80::a00:27ff:fe55:4407/64 
+
+192.168.12.0/24 dev enp0s3 proto kernel scope link src 192.168.12.100 
+
+== netplan ==
+grep: /etc/netplan/01-netcfg.yaml: Permission denied
+
+## 4. Ping dari host Windows ke ketiga node
+    Packets: Sent = 3, Received = 3, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+    Packets: Sent = 3, Received = 3, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+    Packets: Sent = 3, Received = 3, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+## 5. Alamat .3 sudah tidak ada
+Ping statistics for 192.168.12.3:
+    Packets: Sent = 2, Received = 1, Lost = 1 (50% loss),
+## 2b. Netplan aktif setelah perbaikan (dibaca dengan sudo)
+/etc/netplan/01-netcfg.yaml:network:
+/etc/netplan/01-netcfg.yaml:  version: 2
+/etc/netplan/01-netcfg.yaml:  renderer: networkd
+/etc/netplan/01-netcfg.yaml:  ethernets:
+/etc/netplan/01-netcfg.yaml:    eth:
+/etc/netplan/01-netcfg.yaml:      match:
+/etc/netplan/01-netcfg.yaml:        name: en*
+/etc/netplan/01-netcfg.yaml:      dhcp4: no
+/etc/netplan/01-netcfg.yaml:      dhcp6: no
+/etc/netplan/01-netcfg.yaml:      addresses: [192.168.12.100/24]
+/etc/netplan/01-netcfg.yaml:      optional: true
+/root/netplan-original-dhcp-2026-11-12.yaml:network:
+/root/netplan-original-dhcp-2026-11-12.yaml:  version: 2
+/root/netplan-original-dhcp-2026-11-12.yaml:  renderer: networkd
+/root/netplan-original-dhcp-2026-11-12.yaml:  ethernets:
+/root/netplan-original-dhcp-2026-11-12.yaml:    eth:
+/root/netplan-original-dhcp-2026-11-12.yaml:      match:
+/root/netplan-original-dhcp-2026-11-12.yaml:        name: en*
+/root/netplan-original-dhcp-2026-11-12.yaml:      dhcp4: yes 
+
+## 2c. Berkas cadangan konfigurasi asli
+-rw------- 1 root root   9 Oct 20 13:21 /root/netplan-01-netcfg.yaml.bak-lab2.removed
+-rw------- 1 root root 114 Nov 12 14:03 /root/netplan-original-dhcp-2026-11-12.yaml
+-rw------- 1 root root 283 Sep  1 14:47 /root/rc.local.bak-2026-11-12
+
+## 5b. Koreksi/pelengkap: alamat .3 diverifikasi dari sisi guest dan dari Target Node
+guest ip -4:
+lo               UNKNOWN        127.0.0.1/8 
+enp0s3           UP             192.168.12.100/24 
+
+guest arp/neigh untuk .3:
+
+dari Target Node (ARP segar):
+--- 192.168.12.3 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2028ms
+
+
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.619/0.757/0.896/0.138 ms
+eth0             UP             192.168.12.5/24 fe80::a00:27ff:fe4e:a6f8/64 
+
+catatan: host Windows masih menyimpan entri ARP lama 192.168.12.3 -> MAC attacker, jadi ping dari host bisa memantulkan 1 balasan; entri itu kedaluwarsa sendiri.
+
+## 6. Berkas sisa berisi kata sandi teks-plain (01-netcfg.yaml.bak-lab2) dihapus pada 12 Nov 2026;
+##    alamat .100 kini hanya diatur rc.local + 01-netcfg.yaml, tanpa rahasia di berkas konfigurasi jaringan.

@@ -1,0 +1,28 @@
+RINGKASAN ANALISIS PAKET PCAP - INCIDENT TARGET
+Berkas: incident-target.pcap
+Jumlah Paket: 20
+Target: 192.168.12.5 (Nginx / Port 80)
+Penyerang: 192.168.12.100 (Host Attacker)
+
+No   Waktu (WIB)            Sumber                  Tujuan                Flags        Bytes  Keterangan
+--------------------------------------------------------------------------------------------------------------
+1    2026-10-20 17:16:59 WIB 192.168.12.100:60648    192.168.12.5:80       SYN          0      TCP Handshake / Control [SYN]
+2    2026-10-20 17:16:59 WIB 192.168.12.5:80         192.168.12.100:60648  SYN, ACK     0      TCP Handshake / Control [SYN, ACK]
+3    2026-10-20 17:16:59 WIB 192.168.12.100:60648    192.168.12.5:80       ACK          0      TCP Handshake / Control [ACK]
+4    2026-10-20 17:16:59 WIB 192.168.12.100:60648    192.168.12.5:80       ACK, PSH     335    PUT /api/devices/cow-sprinkler-01/telemetry/latest
+5    2026-10-20 17:16:59 WIB 192.168.12.5:80         192.168.12.100:60648  ACK          0      TCP Handshake / Control [ACK]
+6    2026-10-20 17:16:59 WIB 192.168.12.5:80         192.168.12.100:60648  ACK, PSH     219    HTTP/1.1 200 OK
+7    2026-10-20 17:16:59 WIB 192.168.12.100:60648    192.168.12.5:80       ACK          0      TCP Handshake / Control [ACK]
+8    2026-10-20 17:16:59 WIB 192.168.12.100:60648    192.168.12.5:80       ACK, FIN     0      TCP Handshake / Control [ACK, FIN]
+9    2026-10-20 17:16:59 WIB 192.168.12.5:80         192.168.12.100:60648  ACK, FIN     0      TCP Handshake / Control [ACK, FIN]
+10   2026-10-20 17:16:59 WIB 192.168.12.100:60648    192.168.12.5:80       ACK          0      TCP Handshake / Control [ACK]
+11   2026-10-20 17:16:59 WIB 192.168.12.100:60664    192.168.12.5:80       SYN          0      TCP Handshake / Control [SYN]
+12   2026-10-20 17:16:59 WIB 192.168.12.5:80         192.168.12.100:60664  SYN, ACK     0      TCP Handshake / Control [SYN, ACK]
+13   2026-10-20 17:16:59 WIB 192.168.12.100:60664    192.168.12.5:80       ACK          0      TCP Handshake / Control [ACK]
+14   2026-10-20 17:16:59 WIB 192.168.12.100:60664    192.168.12.5:80       ACK, PSH     262    PUT /api/devices/cow-sprinkler-01/control?auth=sc-
+15   2026-10-20 17:16:59 WIB 192.168.12.5:80         192.168.12.100:60664  ACK          0      TCP Handshake / Control [ACK]
+16   2026-10-20 17:16:59 WIB 192.168.12.5:80         192.168.12.100:60664  ACK, PSH     210    HTTP/1.1 200 OK
+17   2026-10-20 17:16:59 WIB 192.168.12.100:60664    192.168.12.5:80       ACK          0      TCP Handshake / Control [ACK]
+18   2026-10-20 17:16:59 WIB 192.168.12.100:60664    192.168.12.5:80       ACK, FIN     0      TCP Handshake / Control [ACK, FIN]
+19   2026-10-20 17:16:59 WIB 192.168.12.5:80         192.168.12.100:60664  ACK, FIN     0      TCP Handshake / Control [ACK, FIN]
+20   2026-10-20 17:16:59 WIB 192.168.12.100:60664    192.168.12.5:80       ACK          0      TCP Handshake / Control [ACK]
