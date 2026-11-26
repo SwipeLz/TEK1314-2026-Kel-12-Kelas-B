@@ -23,8 +23,7 @@ Dokumen rinci versi lokal: `09-Remediasi-Diterapkan-dan-Uji-<stempel>.md`.
 | Access log Nginx | `/var/log/nginx/smartcow-access.log`, format `$request_method $uri` | tidak memuat query string maupun token |
 | Deteksi IDS tidak bergantung payload | `sid:1000004` (`PUT` path perangkat) dan `sid:1000005` (`PUT /api/devices/`) | 14 alert sejak 17.00 WIB, termasuk payload tanpa `validMask`/`t1`; `sid:1000003` = 0 pada jendela uji |
 
-Perubahan kode diterapkan pada replika (VM); berkas kode tersebut tidak disertakan
-dalam paket ini, sehingga kode di repositori pada push ini tetap versi Fase 1–2.
+Perubahan kode ada di `scripts/smartcow-lab/` (`app.py`, `simulator.py`, `app.env.example`).
 Uji unit pada replika: 13 uji berstatus `OK` (7 uji lama + 6 uji baru).
 
 ---

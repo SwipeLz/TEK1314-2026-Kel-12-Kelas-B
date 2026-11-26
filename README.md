@@ -28,7 +28,7 @@ Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingku
 - **Validasi Purple Team:** Siklus lima tahap berbasis sensor Snort/Sguil dan audit log lokal.
 - **Kondisi Akhir Port:** Setelah kontrol B4, hanya port 22 (SSH) dan 80 (HTTP) terbuka bagi segmen lab. Port 1883 (MQTT) ditutup dari jaringan, dan port 9000 (REST API) hanya melayani loopback.
 - **Integritas Pengujian:** Seluruh data uji bersifat dummy; tidak ada kredensial produksi di repositori.
-- **Fase 3:** Incident Response Report NIST SP 800-61r2, analisis forensik PCAP dan log, remediasi diterapkan pada replika dan diuji ulang, slide presentasi Minggu 15, serta storyboard video demo yang belum direkam. Kode remediasi diterapkan pada replika dan tidak disertakan pada push ini, sehingga kode di repositori tetap versi Fase 1–2.
+- **Fase 3:** Incident Response Report NIST SP 800-61r2, analisis forensik PCAP dan log, remediasi diterapkan pada replika dan diuji ulang, slide presentasi Minggu 15, serta storyboard video demo yang belum direkam. Kode remediasi ada di `scripts/smartcow-lab/`.
 
 ![Diagram topologi akhir Fase 2 Kelompok 12: Host Administrasi, Attacker Node, Target Node, dan Monitoring Node pada subnet 192.168.12.0/24, dengan port 22 dan 80 terbuka serta 1883 dan 9000 hanya loopback](docs/design/topology-akhir-fase2.png)
 

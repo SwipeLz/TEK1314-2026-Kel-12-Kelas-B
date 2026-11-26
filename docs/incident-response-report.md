@@ -287,9 +287,8 @@ Ringkasan perubahan, hasil uji, dan batasannya ada di
   perilaku yang diklaim (token tunggal, tanpa `X-Real-IP`, tanpa validasi laju)
   konsisten dengan keluaran perintah saat drill.
   Setelah remediasi pada verifikasi ulang, berkas yang berjalan di Target Node
-  tercatat (`sha256 20fe0277...b222d2` untuk berkas LF di VM); berkas kode
-  tersebut tidak disertakan dalam paket ini, sehingga kode di repositori pada
-  push ini tetap versi Fase 1–2. Berkas lama yang berjalan saat insiden tetap
+  tercatat (`sha256 20fe0277...b222d2` untuk berkas LF di VM); berkas kode yang sama
+  kini ada di `scripts/smartcow-lab/app.py`. Berkas lama yang berjalan saat insiden tetap
   tidak tersedia, jadi perbedaan 20 Oktober tidak diklaim telah dijelaskan.
 - Tangkapan layar `01`, `04`, `05`, `06`, dan `07` pada
   `dokumentasi-screenshot/` (lokal, tidak diunggah) **tidak terverifikasi**: isinya tidak cocok dengan

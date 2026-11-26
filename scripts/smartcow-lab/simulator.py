@@ -12,27 +12,18 @@ import time
 import urllib.request
 
 API = os.environ.get("SMARTCOW_API", "http://127.0.0.1:9000")
-TOKEN = os.environ.get("SMARTCOW_TOKEN", "")
+TOKEN = os.environ.get("SMARTCOW_SENSOR_TOKEN") or os.environ.get("SMARTCOW_TOKEN", "")
 BASE = "/devices/cow-sprinkler-01"
 INTERVAL = float(os.environ.get("SMARTCOW_SIM_INTERVAL", "2"))
 
 
-def get_current_ssr():
-    try:
-        url = "%s%s/control?auth=%s" % (API, BASE, TOKEN)
-        req = urllib.request.Request(url, headers={"Accept": "application/json"})
-        with urllib.request.urlopen(req, timeout=2) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            if data.get("manualSsr") == "on":
-                return 1
-            return 0
-    except Exception:
-        return 0
+_temp = 29.0  # suhu dasar bergerak halus; API menolak lonjakan > 5 C per 5 detik
 
 
 def telemetry():
-    now_ms = int(time.time() * 1000)
-    base = random.uniform(27.0, 31.5)
+    global _temp
+    _temp = round(min(32.5, max(26.5, _temp + random.uniform(-0.25, 0.25))), 2)
+    base = _temp
     values = {}
     for idx in range(1, 7):
         values["t%d" % idx] = round(base + random.uniform(-1.2, 1.2), 2)
@@ -41,13 +32,6 @@ def telemetry():
         values["h%d" % idx] = round(random.uniform(58.0, 78.0), 1)
     values["validCount"] = 6
     values["validMask"] = 63
-    values["humidityValidCount"] = 4
-    values["humidityValidMask"] = 15
-    values["leftOnline"] = True
-    values["controlPolicyVersion"] = 2
-    values["ssr"] = get_current_ssr()
-    values["ts"] = now_ms
-    values["measuredTs"] = now_ms
     return values
 
 

@@ -20,6 +20,12 @@ from urllib.parse import parse_qs, urlparse
 BASE = "/devices/cow-sprinkler-01"
 
 TOKEN = os.environ.get("SMARTCOW_TOKEN", "")
+# Pemisahan peran token: sensor hanya boleh menulis telemetri, operator hanya kontrol.
+SENSOR_TOKEN = os.environ.get("SMARTCOW_SENSOR_TOKEN", "")
+OPERATOR_TOKEN = os.environ.get("SMARTCOW_OPERATOR_TOKEN", "")
+SPLIT_TOKENS = bool(SENSOR_TOKEN or OPERATOR_TOKEN)
+MAX_TEMP_JUMP = 5.0      # Celsius
+MAX_TEMP_JUMP_MS = 5000  # jendela pemeriksaan laju lonjakan suhu
 BIND = os.environ.get("SMARTCOW_BIND", "127.0.0.1")
 PORT = int(os.environ.get("SMARTCOW_PORT", "9000"))
 VALIDATE = os.environ.get("SMARTCOW_VALIDATE", "0") == "1"
@@ -245,18 +251,25 @@ def get_session_user(token):
 
 
 def secret_ok(query):
-    # Fail-closed: tanpa SMARTCOW_TOKEN tidak ada jalur otentikasi token statis.
-    if not TOKEN:
-        return False
+    """Peran token statis: 'sensor', 'operator', 'legacy'; None bila tidak sah.
+
+    Fail-closed: tanpa token yang dikonfigurasi tidak ada jalur token statis.
+    Bila pemisahan peran aktif, satu-satunya SMARTCOW_TOKEN tidak lagi berlaku.
+    """
     supplied = query.get("auth", [""])[0]
     header = query.get("__header__", [""])[0]
-    if supplied and supplied == TOKEN:
-        return True
-    if header:
+    if not supplied and header:
         raw = header.split(" ", 1)
-        if len(raw) == 2 and raw[0].lower() == "bearer" and raw[1] == TOKEN:
-            return True
-    return False
+        if len(raw) == 2 and raw[0].lower() == "bearer":
+            supplied = raw[1].strip()
+    if not supplied:
+        return None
+    for role, value in (("sensor", SENSOR_TOKEN), ("operator", OPERATOR_TOKEN)):
+        if value and secrets.compare_digest(supplied, value):
+            return role
+    if not SPLIT_TOKENS and TOKEN and secrets.compare_digest(supplied, TOKEN):
+        return "legacy"
+    return None
 
 
 def validate_telemetry(payload):
@@ -310,12 +323,44 @@ def validate_control(payload):
                 return "%s di luar rentang" % field
     return None
 
+def validate_rate(payload, prev):
+    """Tolak lonjakan suhu > MAX_TEMP_JUMP dalam jendela MAX_TEMP_JUMP_MS."""
+    if not isinstance(prev, dict):
+        return None
+    prev_ts = prev.get("ts")
+    ts = payload.get("ts")
+    if not isinstance(prev_ts, (int, float)) or not isinstance(ts, (int, float)):
+        return None
+    elapsed = float(ts) - float(prev_ts)
+    if elapsed <= 0 or elapsed > MAX_TEMP_JUMP_MS:
+        return None
+    for field in ("t1", "t2", "t3", "t4", "t5", "t6", "avg"):
+        old = prev.get(field)
+        new = payload.get(field)
+        if isinstance(old, bool) or isinstance(new, bool):
+            continue
+        if not isinstance(old, (int, float)) or not isinstance(new, (int, float)):
+            continue
+        delta = abs(float(new) - float(old))
+        if delta > MAX_TEMP_JUMP:
+            return "%s melonjak %.1f C dalam %.0f ms (maks %.1f C per %d ms)" % (
+                field, delta, elapsed, MAX_TEMP_JUMP, MAX_TEMP_JUMP_MS)
+    return None
+
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "SmartCowLab"
     sys_version = ""
 
     def address_string(self):
+        # Nginx menulis X-Real-IP; tanpa itu semua request tercatat 127.0.0.1.
+        real_ip = ""
+        try:
+            real_ip = (self.headers.get("X-Real-IP") or "").strip()
+        except AttributeError:
+            real_ip = ""
+        if real_ip and re.fullmatch(r"[0-9A-Fa-f:.]{2,45}", real_ip):
+            return real_ip
         return self.client_address[0]
 
     def log_message(self, fmt, *args):
@@ -366,14 +411,18 @@ class Handler(BaseHTTPRequestHandler):
         if header.lower().startswith("bearer "):
             return header[7:].strip()
         auth_param = query.get("auth", [""])[0]
-        if auth_param and auth_param != TOKEN:
+        if auth_param and auth_param != TOKEN and auth_param not in (SENSOR_TOKEN, OPERATOR_TOKEN):
             return auth_param
         return None
 
     def _check_auth(self, query, required_perm=None):
-        # 1. Hardening token (simulator, attack script, backend curl)
-        if secret_ok(query):
-            return True, {"role": "admin", "permissions": {"monitor": True, "settings": True, "operate": True}}
+        # 1. Hardening token (simulator, attack script, backend curl), dibatasi peran.
+        role = secret_ok(query)
+        if role:
+            token_ident = {"role": "admin" if role in ("operator", "legacy") else "sensor",
+                           "tokenRole": role,
+                           "permissions": {"monitor": True, "settings": True, "operate": True}}
+            return True, token_ident
 
         # 2. Web session token
         bearer = self._get_bearer(query)
@@ -600,9 +649,13 @@ class Handler(BaseHTTPRequestHandler):
 
             # Telemetry PUT (simulator / attack)
             if sub == "/telemetry/latest":
-                ok, _ = self._check_auth(query, "operate")
+                ok, ident = self._check_auth(query, "operate")
                 if not ok:
                     self._json(401, {"error": "Permission denied", "detail": "tulis butuh token valid"})
+                    return
+                if ident.get("tokenRole") == "operator":
+                    log_event("forbidden", "telemetry ditolak: token operator")
+                    self._json(403, {"error": "Forbidden", "detail": "token operator tidak boleh menulis telemetri"})
                     return
                 payload, err = self._read_body()
                 if err:
@@ -623,6 +676,12 @@ class Handler(BaseHTTPRequestHandler):
 
                 with _lock:
                     state = load_state()
+                    if VALIDATE:
+                        problem = validate_rate(payload, (state.get("telemetry") or {}).get("latest"))
+                        if problem:
+                            log_event("rejected", "telemetry ditolak (laju): %s" % problem)
+                            self._json(400, {"error": "invalid payload", "detail": problem})
+                            return
                     state.setdefault("telemetry", {})["latest"] = payload
                     save_state(state)
 
@@ -641,9 +700,13 @@ class Handler(BaseHTTPRequestHandler):
 
             # Control PUT (web UI / manual override)
             if sub == "/control":
-                ok, _ = self._check_auth(query, "operate")
+                ok, ident = self._check_auth(query, "operate")
                 if not ok:
                     self._json(401, {"error": "Permission denied", "detail": "tulis butuh token valid"})
+                    return
+                if ident.get("tokenRole") == "sensor":
+                    log_event("forbidden", "control ditolak: token sensor")
+                    self._json(403, {"error": "Forbidden", "detail": "token sensor tidak boleh mengubah kontrol"})
                     return
                 payload, err = self._read_body()
                 if err:
