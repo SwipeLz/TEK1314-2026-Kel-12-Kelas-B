@@ -151,11 +151,13 @@ Total sekitar 10 menit, ditambah tanya jawab.
 > `CONNACK 5`, enam alert `6600` sampai `6613`, blokir sementara dengan
 > rollback, dan restore dengan hash blok kontrol yang cocok.
 >
-> Yang belum: video demo, presentasi ini sendiri, commit dan push ke
-> repositori, rotasi token berkala, dan pemisahan lokasi penyimpanan rahasia.
-> Aturan IDS baru juga masih memicu alert untuk penulisan sah dari jaringan
-> lab, dan bergantung pada `http_inspect`. Kami memilih menyampaikan status ini
-> apa adanya daripada mengklaim yang belum dikerjakan."
+> Video demo live dan push repositori sudah selesai; tautan video tersedia di
+> `docs/video-demo/video_demo.md`. Yang masih terbuka sebagai rekomendasi
+> lanjutan adalah rotasi token berkala, pemisahan lokasi penyimpanan rahasia,
+> serta pemindahan secret dari firmware ke backend dan enkripsi TLS pada sistem
+> mitra asli. Aturan IDS baru juga masih memicu alert untuk penulisan sah dari
+> jaringan lab, dan bergantung pada `http_inspect`. Kami memilih menyampaikan
+> status ini apa adanya daripada mengklaim yang belum dikerjakan."
 
 ---
 

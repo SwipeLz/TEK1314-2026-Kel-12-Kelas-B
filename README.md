@@ -28,7 +28,7 @@ Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingku
 - **Validasi Purple Team:** Siklus lima tahap berbasis sensor Snort/Sguil dan audit log lokal.
 - **Kondisi Akhir Port:** Setelah kontrol B4, hanya port 22 (SSH) dan 80 (HTTP) terbuka bagi segmen lab. Port 1883 (MQTT) ditutup dari jaringan, dan port 9000 (REST API) hanya melayani loopback.
 - **Integritas Pengujian:** Seluruh data uji bersifat dummy; tidak ada kredensial produksi di repositori.
-- **Fase 3:** Incident Response Report NIST SP 800-61r2, analisis forensik PCAP dan log, remediasi diterapkan pada replika dan diuji ulang, slide presentasi Minggu 15, serta storyboard video demo yang belum direkam. Kode remediasi ada di `scripts/smartcow-lab/`.
+- **Fase 3:** Incident Response Report NIST SP 800-61r2, analisis forensik PCAP dan log, remediasi diterapkan pada replika dan diuji ulang, slide presentasi Minggu 15, serta video demo live ([tautan Google Drive](docs/video-demo/video_demo.md)). Kode remediasi ada di `scripts/smartcow-lab/`.
 
 ![Diagram topologi akhir Fase 2 Kelompok 12: Host Administrasi, Attacker Node, Target Node, dan Monitoring Node pada subnet 192.168.12.0/24, dengan port 22 dan 80 terbuka serta 1883 dan 9000 hanya loopback](docs/design/topology-akhir-fase2.png)
 
@@ -61,7 +61,8 @@ Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingku
 | [docs/blueteam/remediasi.md](docs/blueteam/remediasi.md) | Ringkasan remediasi diterapkan dan hasil uji ulang |
 | [docs/blueteam/evidence/remediasi/](docs/blueteam/evidence/remediasi/) | Log remediasi, skrip, dan manifest hash |
 | [docs/presentation-minggu15/README.md](docs/presentation-minggu15/README.md) | PDF dan pratinjau delapan slide presentasi akhir |
-| [docs/video-demo/storyboard-dan-naskah-video.md](docs/video-demo/storyboard-dan-naskah-video.md) | Storyboard video demo (belum direkam) |
+| [docs/video-demo/video_demo.md](docs/video-demo/video_demo.md) | Tautan Google Drive video demo akhir (rekaman live ketiga VM) |
+| [docs/video-demo/storyboard-dan-naskah-video.md](docs/video-demo/storyboard-dan-naskah-video.md) | Storyboard dan naskah video demo |
 
 ## Alur Penelusuran Dokumen
 

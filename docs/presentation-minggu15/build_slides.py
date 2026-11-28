@@ -94,7 +94,7 @@ def slide1(c):
         c.setFont("Calibri-Bold", 16); c.setFillColor(WHITE); c.drawString(x, 100, name)
         c.setFont("Calibri", 12); c.setFillColor(MINT); c.drawString(x, 82, f"{nim} · {role}")
     c.setFont("Calibri", 10); c.setFillColor(MUTED)
-    c.drawString(70, 44, "Status: dikoreksi terhadap bukti; uji live pada verifikasi ulang tercatat. Presentasi formal dan video demo belum.")
+    c.drawString(70, 44, "Status: dikoreksi terhadap bukti; uji live dan video demo sudah tersedia (tautan di docs/video-demo/video_demo.md).")
     c.drawRightString(W-70, 44, "01 / 08")
 
 def slide2(c):
@@ -223,22 +223,22 @@ def slide7(c):
 def slide8(c):
     header(c, "Evaluasi akhir · kesimpulan", "Yang Terbukti dan yang Masih Terbuka",
            "Tidak ada klaim penyelesaian untuk pekerjaan yang belum ada")
-    col(c, 60, H-150, 560, "TERBUKTI", [
+    col(c, 60, H-150, 560, "TERBUKTI & SELESAI", [
         "Token bocor memberi dampak ganda: integritas telemetri dan kendali aktuator.",
         "Deteksi dapat dilakukan tanpa IDS melalui anomali `state.json`.",
         "Containment dan rotasi token menghentikan pengulangan (`401`, `CONNACK 5`).",
-        "Uji live pada verifikasi ulang: `401`/`400`/`200`, alert `6600`-`6613`, blokir+rollback, restore hash.",
+        "Uji live: `401`/`400`/`403`/`429`, alert Sguil live, blokir+rollback, restore hash.",
         "Bukti PCAP 20 paket konsisten dengan keluaran serangan dan log.",
+        "Video demo live sudah direkam; tautan ada di `docs/video-demo/video_demo.md`.",
     ], body_size=14.5, lead=20.5, gap=14)
-    col(c, 660, H-150, 560, "BELUM SELESAI", [
-        "Video demo belum direkam dan belum ada tautan.",
-        "Presentasi final Minggu 15 belum dilaksanakan.",
-        "Commit dan push ke repositori sudah dilakukan.",
-        "Token masih di satu `.env`; rotasi berkala belum ada.",
+    col(c, 660, H-150, 560, "CATATAN & REKOMENDASI LANJUTAN", [
+        "Commit, push repositori, dan rekaman video demo sudah selesai.",
+        "Token masih di satu `.env`; rotasi berkala belum diterapkan.",
         "Aturan IDS baru bergantung `http_inspect`; tulis sah juga memicu alert.",
+        "Untuk sistem mitra asli: pindahkan secret dari firmware ke backend & aktifkan TLS.",
         "Tangkapan 11-15 terverifikasi; 01, 04-07 tetap tidak dipakai.",
     ], body_size=14.5, lead=20.5, gap=14)
-    note(c, "Tidak ada klaim selesai untuk video, presentasi, atau push; `403` kini terbukti pada log remediasi pengujian ulang.")
+    note(c, "Tautan video demo: https://drive.google.com/drive/folders/1gJNWoFUtGAIOmDiHwdqVeXuqRTNS6uDv?usp=sharing (tercantum di docs/video-demo/video_demo.md).")
     footer(c, 8, "Laporan NIST SP 800-61r2, LOGBOOK Minggu 12-15, README")
 
 def build(path):
