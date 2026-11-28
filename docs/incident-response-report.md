@@ -20,7 +20,7 @@
 | Parameter | Keterangan |
 | --- | --- |
 | **Nomor Insiden** | `INC-20261020-KEL12` |
-| **Sistem Terdampak** | Replika Backend & IoT Gateway SmartCow (`SRV-IOT-KEL12-B`) |
+| **Sistem Terdampak** | Replika Backend & IoT Gateway COSTMOSYS (`SRV-IOT-KEL12-B`) |
 | **Alamat IP Target** | `192.168.12.5` (Arch Linux x86_64, Kernel 5.15) |
 | **Alamat IP Sumber Serangan** | `192.168.12.100` (`ATTACKER-KEL12-B`) |
 | **Kategori Insiden** | Kebocoran Kredensial, Injeksi Telemetri Palsu & Manipulasi Aktuator IoT |
@@ -34,7 +34,7 @@
 
 ## Bab I: Ringkasan Eksekutif
 
-Pada 20 Oktober 2026, token API statis pada replika backend SmartCow
+Pada 20 Oktober 2026, token API statis pada replika backend COSTMOSYS
 (`192.168.12.5`) dipakai dari host `192.168.12.100` untuk mengirim data
 telemetri palsu (suhu 41 °C, kelembapan 90%) dan perintah kendali
 `manualSsr: on` dengan atribut `updatedBy: attacker`. Kedua permintaan dijawab

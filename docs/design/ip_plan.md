@@ -34,7 +34,7 @@
 
 ![Rancangan awal topologi Minggu 4 di Packet Tracer: Attacker Kali Linux, Target Metasploitable atau DVWA, Monitoring Security Onion, dan switch 2960-24TT](topology.png)
 
-*Gambar 3. Rancangan awal Minggu 4 di Cisco Packet Tracer. Alamat `.100`, `.5`, dan `.200` sudah mengikuti rencana, tetapi Target digambarkan sebagai Metasploitable atau DVWA dengan port 80, 443, dan 3306. Implementasi lab memakai Arch Linux dengan layanan SmartCow pada port 22, 80, 1883, dan 9000.*
+*Gambar 3. Rancangan awal Minggu 4 di Cisco Packet Tracer. Alamat `.100`, `.5`, dan `.200` sudah mengikuti rencana, tetapi Target digambarkan sebagai Metasploitable atau DVWA dengan port 80, 443, dan 3306. Implementasi lab memakai Arch Linux dengan layanan COSTMOSYS pada port 22, 80, 1883, dan 9000.*
 
 ## Layanan pada Target Node
 

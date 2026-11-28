@@ -88,7 +88,7 @@ python build_slides.py slides.pdf
 - Hasil: 8 halaman, 1280 x 720 pt, judul PDF "verifikasi ulang".
 - SHA-256 `slides.pdf` saat ini: `3020477e8eef8a03651d351377d6542710bb2af59d7d3c27b360803185cacd9a`. ReportLab menulis `CreationDate`, jadi render ulang menghasilkan hash berbeda; yang wajib sama adalah jumlah halaman, ukuran, dan isi teks.
 - Pratinjau `preview/slide-01.png` sampai `slide-08.png` dihasilkan dari PDF yang sama dengan PyMuPDF (72 dpi).
-- Salinan identik ada di folder kerja lokal sebagai `SmartCow-Kel12-Minggu15-Final.pdf` (hash sama); berkas itu bukan bagian paket unggah.
+- Salinan identik ada di folder kerja lokal sebagai `COSTMOSYS-Kel12-Minggu15-Final.pdf` (hash sama); berkas itu bukan bagian paket unggah.
 
 ---
 

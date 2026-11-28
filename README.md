@@ -1,6 +1,6 @@
 # TEK1314-2026-Kel-12-Kelas-B
 
-Repositori dokumentasi, konfigurasi, dan artefak pengujian keamanan sistem IoT **SmartCow**, yaitu pengendali sprinkler otomatis kandang sapi perah. Sistem asli memakai enam sensor suhu DS18B20 dan empat sensor kelembapan DHT22 pada dua mikrokontroler ESP32, backend Firebase Realtime Database, web dashboard, serta aktuator solenoid 220V berbasis relay.
+Repositori dokumentasi, konfigurasi, dan artefak pengujian keamanan sistem IoT **COSTMOSYS (Cow Stress Monitoring System)**, yaitu pengendali sprinkler otomatis kandang sapi perah. Sistem asli memakai enam sensor suhu DS18B20 dan empat sensor kelembapan DHT22 pada dua mikrokontroler ESP32, backend Firebase Realtime Database, web dashboard, serta aktuator solenoid 220V berbasis relay.
 
 Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingkungan laboratorium virtual terisolasi pada subnet `192.168.12.0/24`, lalu diterapkan hardening bertingkat pada Target Node. Seluruh pengujian memakai data sintetis (dummy) dan tidak menyentuh perangkat kandang mitra maupun layanan Firebase produksi.
 
@@ -70,7 +70,7 @@ Urutan berikut memudahkan pembaca baru menelusuri bukti dari rancangan sampai ha
 
 1. [ip_plan.md](docs/design/ip_plan.md) - Rancangan topologi, subnetting, dan fungsi setiap mesin virtual.
 2. [baseline-report.md](docs/blueteam/baseline-report.md) - Kondisi awal setelah hardening Fase 1 dan bukti logging Minggu 5.
-3. [tech_stack_declaration.md](docs/presentation-minggu9/tech_stack_declaration.md) - Arsitektur SmartCow dan dasar pemilihan replika backend lab.
+3. [tech_stack_declaration.md](docs/presentation-minggu9/tech_stack_declaration.md) - Arsitektur COSTMOSYS dan dasar pemilihan replika backend lab.
 4. [hardening_checklist.md](docs/blueteam/hardening_checklist.md) - Implementasi sepuluh kontrol Blue Team pada Target Node.
 5. [attack_plan.md](docs/redteam/attack_plan.md) dan [purple-team-log.md](docs/purple-team-log.md) - Skenario penyerangan serta evaluasi deteksi di Security Onion.
 6. [vulnerability-assessment-report.md](docs/vulnerability-assessment-report.md) - Rekap enam temuan, status mitigasi, dan kesiapan Fase 3.

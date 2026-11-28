@@ -75,7 +75,7 @@ def slide1(c):
     c.drawString(70, H-70, "TEK1314 / KELOMPOK 12 B / PRESENTASI AKHIR FASE 3 · MINGGU 15")
     c.setFont("Calibri-Bold", 44); c.setFillColor(WHITE)
     c.drawString(70, H-150, "Evaluasi Akhir Keamanan")
-    c.drawString(70, H-198, "Sistem SmartCow")
+    c.drawString(70, H-198, "Sistem COSTMOSYS")
     c.setFont("Calibri", 20); c.setFillColor(MUTED)
     c.drawString(70, H-238, "Simulasi Serangan, Forensik PCAP, dan Incident Response NIST SP 800-61r2")
     c.setStrokeColor(HexColor("#2B4A44")); c.line(70, H-262, W-70, H-262)
@@ -98,9 +98,9 @@ def slide1(c):
     c.drawRightString(W-70, 44, "01 / 08")
 
 def slide2(c):
-    header(c, "Ruang lingkup & topologi", "Arsitektur SmartCow dan Lingkungan Lab",
+    header(c, "Ruang lingkup & topologi", "Arsitektur COSTMOSYS dan Lingkungan Lab",
            "Tiga node pada subnet 192.168.12.0/24, data dummy, terisolasi")
-    col(c, 60, H-150, 560, "SISTEM SMARTCOW", [
+    col(c, 60, H-150, 560, "SISTEM COSTMOSYS", [
         "Sensor: 6 suhu DS18B20 dan 4 kelembapan DHT22; agregasi THI memicu sprinkler otomatis.",
         "Aktuator: solenoid 220V melalui relay solid-state.",
         "Backend replika: Python `app.py` (REST) di loopback 127.0.0.1:9000, di belakang Nginx port 80.",
@@ -117,7 +117,7 @@ def slide2(c):
     footer(c, 2, "docs/design/ip_plan.md, scripts/smartcow-lab/, LOGBOOK.md")
 
 def slide3(c):
-    header(c, "Red team · vektor serangan", "Eksploitasi Otorisasi API SmartCow",
+    header(c, "Red team · vektor serangan", "Eksploitasi Otorisasi API COSTMOSYS",
            "Satu token statis untuk telemetri dan kontrol aktuator")
     col(c, 60, H-150, 560, "DUA LANGKAH SERANGAN", [
         "Token API statis bocor di luar server; aplikasi memakai satu `SMARTCOW_TOKEN` untuk semua operasi.",
@@ -243,7 +243,7 @@ def slide8(c):
 
 def build(path):
     c = canvas.Canvas(path, pagesize=(W, H))
-    c.setTitle("SmartCow Kelompok 12 - Presentasi Akhir Fase 3 (verifikasi ulang)")
+    c.setTitle("COSTMOSYS Kelompok 12 - Presentasi Akhir Fase 3 (verifikasi ulang)")
     c.setAuthor("Kelompok 12 Kelas B TEK1314")
     for fn in (slide1, slide2, slide3, slide4, slide5, slide6, slide7, slide8):
         fn(c); c.showPage()

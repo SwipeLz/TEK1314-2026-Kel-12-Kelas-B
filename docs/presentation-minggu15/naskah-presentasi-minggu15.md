@@ -28,7 +28,7 @@ Total sekitar 10 menit, ditambah tanya jawab.
 > "Selamat pagi. Kami Kelompok 12 Kelas B, Skenario 10: IoT Protocol Guardian.
 > Saya Thevan, bersama Akhdan dari Red Team dan Fachri dari Blue Team.
 >
-> Presentasi ini merangkum Fase 3 pada replika SmartCow di lab terisolasi.
+> Presentasi ini merangkum Fase 3 pada replika COSTMOSYS di lab terisolasi.
 > Ada tiga hal yang ingin kami sampaikan dengan jelas. Pertama, insiden yang
 > kami tangani adalah drill 20 Oktober 2026 pada replika, bukan sistem mitra.
 > kedua, setiap klaim kami tunjukkan artefaknya. Ketiga, kami memisahkan yang
@@ -38,7 +38,7 @@ Total sekitar 10 menit, ditambah tanya jawab.
 
 ### Slide 2 - Arsitektur dan Lingkungan
 
-> "SmartCow memantau suhu dan kelembapan kandang, lalu menyalakan sprinkler
+> "COSTMOSYS memantau suhu dan kelembapan kandang, lalu menyalakan sprinkler
 > bila indeks THI melewati ambang. Di lab, backend direplikasi dengan
 > `app.py` sebagai REST API di loopback 9000 di belakang Nginx port 80, dan
 > `broker.py` sebagai broker MQTT karena Mosquitto tidak tersedia offline.

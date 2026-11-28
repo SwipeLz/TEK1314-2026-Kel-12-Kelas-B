@@ -9,7 +9,7 @@ hanya menyebut komponen "Presentasi & Video Demo (15%)".
 
 ## 1. Spesifikasi Rekaman
 
-- **Judul**: Demonstrasi Respons Insiden dan Forensik Digital Sistem IoT SmartCow
+- **Judul**: Demonstrasi Respons Insiden dan Forensik Digital Sistem IoT COSTMOSYS
 - **Kelompok**: 12 (Kelas B, TEK1314)
 - **Narator**: Thevan Erlangga (Lead), Muhamad Akhdan Ramadhan (Red Team),
   Fachri Abyasa Tarid (Blue Team)
