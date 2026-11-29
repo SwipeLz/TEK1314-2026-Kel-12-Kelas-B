@@ -102,11 +102,12 @@ ditambah tanya jawab; angka ini target kelompok, bukan ketentuan resmi.
 
 ### Slide 11 - Kendala dan Solusi
 
-> "Beberapa kendala yang paling memakan waktu: lab tanpa internet sehingga
-> backend harus kami tulis sendiri, IP attacker yang berubah setelah reboot
-> karena `rc.local`, Sguil yang awalnya kosong karena engine IDS belum aktif,
-> dan tangkapan layar lama yang ternyata memuat kredensial. Semuanya sudah
-> kami perbaiki dan buktinya ada di logbook."
+> "Ada empat kendala yang paling memakan waktu. Lab tidak punya internet,
+> jadi backend harus kami tulis sendiri. IP attacker berubah setelah reboot
+> karena `rc.local`. Sguil awalnya kosong karena engine IDS belum aktif. Drill
+> 20 Oktober juga tidak memicu alert, sehingga deteksinya kami ambil dari
+> `state.json` dan PCAP, lalu kami tambahkan rule baru. Semuanya sudah kami
+> perbaiki, dan buktinya ada di logbook."
 
 ### Slide 12 - Kesimpulan dan Rekomendasi
 

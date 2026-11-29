@@ -267,9 +267,7 @@ def slide_obstacles(prs):
               ["IP Attacker berubah ke .3 setelah reboot", "rc.local menulis Netplan DHCP setiap boot", "Netplan statis .100, pool DHCP VirtualBox dipersempit ke .150-.199"],
               ["Sguil kosong walau serangan berjalan", "IDS_ENGINE_ENABLED=no, mode promiscuous belum allow", "Engine dinyalakan, adapter disetel allow, sensor dijalankan ulang"],
               ["Drill 20 Oktober tidak memicu alert", "Sensor tidak aktif saat drill; rule lama bergantung isi payload", "Deteksi lewat state.json dan PCAP; rule baru sid 1000004 dan 1000005"],
-              ["Tangkapan layar memuat kata sandi dan token", "Bukti diambil sebelum kredensial disamarkan", "11 tangkapan ditarik, riwayat repositori dibersihkan, kredensial broker dirotasi"],
-              ["Backup 20 Oktober gagal", "tar membaca arsip yang belum ada", "Skrip backup baru dengan checksum, manifest, dan timer systemd"],
-          ], size=12.5, row_h=0.8)
+          ], size=15, row_h=1.1)
 
 
 def slide_closing(prs):
