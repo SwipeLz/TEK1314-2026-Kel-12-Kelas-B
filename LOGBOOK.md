@@ -228,6 +228,6 @@ Seluruh skenario diuji nyata memakai data dummy untuk memverifikasi efektivitas 
   - Lima tangkapan konsol terverifikasi pada verifikasi ulang (`tangkapan/11`-`15`) beserta hash di manifest bukti.
   - *Incident Response Report* NIST SP 800-61r2 (`docs/incident-response-report.md`).
   - Artefak bukti tersanitasi (`docs/forensics/evidence/`) dan analisis forensik.
+  - Video demo akhir, rekaman live ketiga VM: tautan di `docs/video-demo/video_demo.md`.
 - **Yang belum ada**:
-  - Video demo akhir sudah direkam ulang dari ketiga VM, tetapi belum diunggah ke folder Drive di `docs/video-demo/video_demo.md`.
   - Bukti pelaksanaan presentasi formal.
