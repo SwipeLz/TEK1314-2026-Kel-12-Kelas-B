@@ -60,7 +60,7 @@ Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingku
 | [docs/blueteam/perbaikan-jaringan.md](docs/blueteam/perbaikan-jaringan.md) | Perbaikan jaringan dan pengujian ulang pada replika |
 | [docs/blueteam/remediasi.md](docs/blueteam/remediasi.md) | Ringkasan remediasi diterapkan dan hasil uji ulang |
 | [docs/blueteam/evidence/remediasi/](docs/blueteam/evidence/remediasi/) | Log remediasi, skrip, dan manifest hash |
-| [docs/presentation-minggu15/README.md](docs/presentation-minggu15/README.md) | PDF dan pratinjau delapan slide presentasi akhir |
+| [docs/presentation-minggu15/README.md](docs/presentation-minggu15/README.md) | PDF, naskah, dan pratinjau 13 slide presentasi akhir |
 | [docs/video-demo/video_demo.md](docs/video-demo/video_demo.md) | Tautan Google Drive video demo akhir (rekaman live ketiga VM) |
 | [docs/video-demo/storyboard-dan-naskah-video.md](docs/video-demo/storyboard-dan-naskah-video.md) | Storyboard dan naskah video demo |
 

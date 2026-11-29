@@ -1,254 +1,382 @@
-import os
-from reportlab.pdfgen import canvas
-from reportlab.lib.colors import HexColor
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.lib.utils import simpleSplit
+import io
+import re
+import sys
+from pathlib import Path
 
-F = r"C:\Windows\Fonts"
-pdfmetrics.registerFont(TTFont("Calibri", os.path.join(F, "calibri.ttf")))
-pdfmetrics.registerFont(TTFont("Calibri-Bold", os.path.join(F, "calibrib.ttf")))
-pdfmetrics.registerFont(TTFont("Consolas", os.path.join(F, "consola.ttf")))
+from PIL import Image
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.util import Inches, Pt
 
-BG = HexColor("#102D28"); PANEL = HexColor("#18352F")
-MINT = HexColor("#BDE9D1"); PALE = HexColor("#EAF4EE")
-WHITE = HexColor("#FFFFFF"); MUTED = HexColor("#D5E4DC")
-W, H = 1280, 720
+DOCS = Path(__file__).resolve().parent.parent
+REPO_URL = "https://github.com/SwipeLz/TEK1314-2026-Kel-12-Kelas-B"
 
-def bg(c, panel=False):
-    c.setFillColor(BG); c.rect(0, 0, W, H, fill=1, stroke=0)
-    if panel:
-        c.setFillColor(PANEL); c.roundRect(40, 96, W-80, H-206, 10, fill=1, stroke=0)
-    c.setFillColor(MINT); c.rect(0, H-8, W, 8, fill=1, stroke=0)
+BG = RGBColor(0x10, 0x2D, 0x28)
+PANEL = RGBColor(0x18, 0x35, 0x2F)
+ROW_ALT = RGBColor(0x1D, 0x3C, 0x35)
+HEAD = RGBColor(0x24, 0x4A, 0x41)
+LINE = RGBColor(0x2B, 0x4A, 0x44)
+MINT = RGBColor(0xBD, 0xE9, 0xD1)
+WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+MUTED = RGBColor(0xC2, 0xD6, 0xCC)
+RED = RGBColor(0xF2, 0x9C, 0x8F)
+GREEN = RGBColor(0x8F, 0xE3, 0xB4)
 
-def header(c, section, title, subtitle=None):
-    bg(c, panel=True)
-    c.setFont("Calibri-Bold", 12); c.setFillColor(MINT)
-    c.drawString(40, H-42, section.upper())
-    c.setFont("Calibri-Bold", 30); c.setFillColor(WHITE)
-    c.drawString(40, H-84, title)
-    if subtitle:
-        c.setFont("Calibri", 14); c.setFillColor(MUTED)
-        c.drawString(40, H-110, subtitle)
+W, H = 13.333, 7.5
+TOTAL = 13
 
-def footer(c, n, source):
-    c.setStrokeColor(HexColor("#2B4A44")); c.setLineWidth(1)
-    c.line(40, 56, W-40, 56)
-    c.setFont("Calibri", 8.5); c.setFillColor(MUTED)
-    c.drawString(40, 40, "Sumber: " + source)
-    c.setFont("Calibri-Bold", 10); c.setFillColor(MINT)
-    c.drawRightString(W-40, 40, f"{n:02d} / 08")
+MEMBERS = [
+    ("Thevan Erlangga", "J0404241073", "Lead, Purple Team"),
+    ("Muhamad Akhdan Ramadhan", "J0404241102", "Red Team"),
+    ("Fachri Abyasa Tarid", "J0404241136", "Blue Team"),
+]
 
-def col(c, x, y, w, heading, bullets, body_size=14.5, lead=20.5, gap=14):
-    c.setFont("Calibri-Bold", 16); c.setFillColor(MINT)
-    c.drawString(x, y, heading)
-    y -= 24
-    c.setFont("Calibri", body_size); c.setFillColor(WHITE)
-    for b in bullets:
-        b = b.replace("`", "")
-        lines = simpleSplit(b, "Calibri", body_size, w-18)
-        c.setFillColor(MINT); c.drawString(x, y-1, "•")
-        c.setFillColor(WHITE)
-        for i, ln in enumerate(lines):
-            c.drawString(x+16, y, ln); y -= lead
-        y -= gap
-    return y
+EVIDENCE = {
+    "rt01-before": ("redteam/evidence/13-pemindaian-port-mqtt-sebelum.png", (0, 30, 820, 362)),
+    "rt01-after": ("redteam/evidence/14-pemindaian-port-mqtt-setelah.png", (0, 30, 820, 362)),
+    "rt02-before": ("redteam/evidence/03-percobaan-login-sebelum.png", (0, 30, 760, 250)),
+    "rt02-after": ("redteam/evidence/04-percobaan-login-setelah.png", (0, 30, 760, 250)),
+    "rt03-before": ("redteam/evidence/08-suntik-telemetri-rest-sebelum.png", (0, 25, 560, 510)),
+    "rt03-after": ("redteam/evidence/09-suntik-telemetri-rest-setelah.png", (0, 25, 830, 440)),
+    "rt04-before": ("redteam/evidence/15-replay-sebelum-diterima.png", (0, 40, 850, 375)),
+    "rt04-after": ("redteam/evidence/16-replay-sesudah-ditolak.png", (0, 40, 850, 375)),
+}
 
-def code(c, x, y, text, size=9.5, color=PALE):
-    c.setFont("Consolas", size); c.setFillColor(color)
-    c.drawString(x, y, text)
 
-def note(c, text):
-    text = text.replace("`", "")
-    c.setFillColor(HexColor("#14332D")); c.roundRect(60, 116, W-120, 78, 8, fill=1, stroke=0)
-    c.setFillColor(MINT); c.rect(60, 116, 6, 78, fill=1, stroke=0)
-    c.setFont("Calibri", 12.5); c.setFillColor(PALE)
-    lines = simpleSplit(text, "Calibri", 12.5, W-200)
-    y = 116 + 78 - 26
-    for ln in lines[:2]:
-        c.drawString(84, y, ln); y -= 18
+def text(slide, x, y, w, h, value, size=14, color=WHITE, bold=False, align=PP_ALIGN.LEFT, font="Calibri"):
+    box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    frame = box.text_frame
+    frame.word_wrap = True
+    frame.margin_left = frame.margin_right = frame.margin_top = frame.margin_bottom = 0
+    for i, line in enumerate(value.split("\n")):
+        para = frame.paragraphs[0] if i == 0 else frame.add_paragraph()
+        para.alignment = align
+        run = para.add_run()
+        run.text = line
+        run.font.name = font
+        run.font.size = Pt(size)
+        run.font.bold = bold
+        run.font.color.rgb = color
+    return box
 
-def slide1(c):
-    bg(c)
-    c.setFillColor(MINT); c.rect(0, 0, 14, H, fill=1, stroke=0)
-    c.setFont("Calibri-Bold", 13); c.setFillColor(MINT)
-    c.drawString(70, H-70, "TEK1314 / KELOMPOK 12 B / PRESENTASI AKHIR FASE 3 · MINGGU 15")
-    c.setFont("Calibri-Bold", 44); c.setFillColor(WHITE)
-    c.drawString(70, H-150, "Evaluasi Akhir Keamanan")
-    c.drawString(70, H-198, "Sistem COSTMOSYS")
-    c.setFont("Calibri", 20); c.setFillColor(MUTED)
-    c.drawString(70, H-238, "Simulasi Serangan, Forensik PCAP, dan Incident Response NIST SP 800-61r2")
-    c.setStrokeColor(HexColor("#2B4A44")); c.line(70, H-262, W-70, H-262)
-    c.setFont("Calibri-Bold", 14); c.setFillColor(MINT)
-    c.drawString(70, H-292, "FOKUS EVALUASI")
-    c.setFont("Calibri", 13); c.setFillColor(WHITE)
-    y = H-320
-    for t in ["Insiden drill 20 Oktober 2026 pada replika lab terisolasi, bukan sistem mitra.",
-              "Bukti yang dapat ditunjuk: PCAP 20 paket, keluaran perintah, log, dan manifest hash.",
-              "Pemisahan tegas antara yang terlaksana, yang masih terbuka, dan yang belum ada."]:
-        c.drawString(70, y, "•"); c.drawString(90, y, t); y -= 24
-    c.setStrokeColor(HexColor("#2B4A44")); c.line(70, 132, W-70, 132)
-    for x, name, nim, role in [(70, "Thevan Erlangga", "J0404241073", "Lead Team"),
-                               (470, "Muhamad Akhdan Ramadhan", "J0404241102", "Red Team"),
-                               (900, "Fachri Abyasa Tarid", "J0404241136", "Blue Team")]:
-        c.setFont("Calibri-Bold", 16); c.setFillColor(WHITE); c.drawString(x, 100, name)
-        c.setFont("Calibri", 12); c.setFillColor(MINT); c.drawString(x, 82, f"{nim} · {role}")
-    c.setFont("Calibri", 10); c.setFillColor(MUTED)
-    c.drawString(70, 44, "Status: dikoreksi terhadap bukti; uji live dan video demo sudah tersedia (tautan di docs/video-demo/video_demo.md).")
-    c.drawRightString(W-70, 44, "01 / 08")
 
-def slide2(c):
-    header(c, "Ruang lingkup & topologi", "Arsitektur COSTMOSYS dan Lingkungan Lab",
-           "Tiga node pada subnet 192.168.12.0/24, data dummy, terisolasi")
-    col(c, 60, H-150, 560, "SISTEM COSTMOSYS", [
-        "Sensor: 6 suhu DS18B20 dan 4 kelembapan DHT22; agregasi THI memicu sprinkler otomatis.",
-        "Aktuator: solenoid 220V melalui relay solid-state.",
-        "Backend replika: Python `app.py` (REST) di loopback 127.0.0.1:9000, di belakang Nginx port 80.",
-        "Broker MQTT: `broker.py` (replika Python). Mosquitto tidak tersedia di lab offline.",
-        "Dashboard dilayani langsung dari `app.py`, bukan `index.html` terpisah.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    col(c, 660, H-150, 560, "NODE PENGUJIAN", [
-        "Target Node `192.168.12.5`: Arch Linux, Nginx, app.py, broker.py, simulator.py.",
-        "Attacker Node `192.168.12.100`: Cisco CyberOps LabVM (Ubuntu 22.04), statis dan bertahan setelah reboot (dipulihkan pada verifikasi ulang).",
-        "Monitoring `192.168.12.200`: Security Onion (Snort, Sguil) dengan zona waktu WIB.",
-        "Tidak ada akses internet; seluruh data sintetis.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    note(c, "Seluruh node adalah VM lab terisolasi; tidak ada koneksi ke Firebase asli atau perangkat mitra. Drift IP .3 pada pengujian ulang pagi berasal dari `rc.local` dan sudah diperbaiki.")
-    footer(c, 2, "docs/design/ip_plan.md, scripts/smartcow-lab/, LOGBOOK.md")
+def rect(slide, x, y, w, h, fill, rounded=False):
+    kind = MSO_SHAPE.ROUNDED_RECTANGLE if rounded else MSO_SHAPE.RECTANGLE
+    shape = slide.shapes.add_shape(kind, Inches(x), Inches(y), Inches(w), Inches(h))
+    shape.fill.solid()
+    shape.fill.fore_color.rgb = fill
+    shape.line.fill.background()
+    if rounded:
+        shape.adjustments[0] = 0.04
+    return shape
 
-def slide3(c):
-    header(c, "Red team · vektor serangan", "Eksploitasi Otorisasi API COSTMOSYS",
-           "Satu token statis untuk telemetri dan kontrol aktuator")
-    col(c, 60, H-150, 560, "DUA LANGKAH SERANGAN", [
-        "Token API statis bocor di luar server; aplikasi memakai satu `SMARTCOW_TOKEN` untuk semua operasi.",
-        "PUT telemetri: t1-t6 = 41 °C, h1-h4 = 90% -> `HTTP 200 OK`.",
-        "PUT kontrol: `{\"mode\":\"manual\",\"manualSsr\":\"on\",\"updatedBy\":\"attacker\"}` -> `HTTP 200 OK`.",
-        "Publish MQTT tanpa kredensial ditolak `CONNACK 5` (dua percobaan).",
-        "Uji live pada verifikasi ulang: token lama untuk telemetri dan kontrol ditolak `HTTP 401`.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    col(c, 660, H-150, 560, "BUKTI PAKET", [
-        "Paket #4: request 335 byte, `User-Agent: curl/7.81.0`, `Content-Length: 120`.",
-        "Paket #6: `HTTP/1.1 200 OK`, `Content-Length: 72`.",
-        "Paket #14: request 262 byte, `Content-Length: 57`.",
-        "Paket #16: `HTTP/1.1 200 OK`, `Content-Length: 63`.",
-        "Token terlihat pada URL dan sudah diredaksi di salinan repo.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    note(c, "Kedua request diterima 200 OK; tidak ada kontrol otorisasi yang membedakan token sensor dan token pengelola.")
-    footer(c, 3, "incident-target.pcap, pcap-analysis-summary.txt, 01-attack-output.txt")
 
-def slide4(c):
-    header(c, "Red team · dampak & bukti", "Dampak Operasional dan Integritas Bukti",
-           "PCAP target utuh; bukti penyerang kosong; tangkapan 01/04-07 tidak terverifikasi")
-    col(c, 60, H-150, 560, "DAMPAK", [
-        "Perintah `manualSsr: on` bertahan karena simulator tidak menulis blok `control`.",
-        "Telemetri palsu tertimpa simulator dalam ~2 detik, sehingga jejaknya cepat hilang.",
-        "Risiko: pompa menyala tanpa kendali, pemborosan air, dan kelembapan kandang berlebih.",
-        "Tidak ada dampak ke sistem mitra; seluruhnya data dummy.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    c.setFont("Calibri-Bold", 15); c.setFillColor(MINT); c.drawString(660, H-150, "RANTAI BUKTI")
-    c.setFont("Calibri", 11.5); c.setFillColor(WHITE)
-    c.drawString(660, H-176, "20 paket TCP, 2.722 byte, 17:16:59 WIB. SHA-256:")
-    code(c, 660, H-196, "1d789bbeeafcf5f72eacdc5c484add02d42e6991dc1de348ad437453366bc810", 8.6)
-    c.setFont("Calibri", 11.5); c.setFillColor(WHITE)
-    c.drawString(660, H-222, "Salinan repo memakai token teredaksi; hash asli tetap dicatat.")
-    c.drawString(660, H-244, "Bukti penyerang: incident.pcap 24 byte (kosong).")
-    c.drawString(660, H-266, "Log aplikasi mencatat 127.0.0.1 (titik buta proxy).")
-    c.setFont("Calibri-Bold", 12); c.setFillColor(HEX := HexColor("#F2C14E"))
-    c.drawString(660, H-300, "Tangkapan 11-15 terverifikasi (verifikasi ulang); 01, 04-07 tidak dipakai.")
-    note(c, "PCAP target adalah bukti utama. Tangkapan 11-15 terverifikasi; tangkapan 01, 04-07 tetap tidak terverifikasi.")
-    footer(c, 4, "06-daftar-hash.txt, 01-attack-output.txt, dokumentasi-screenshot/README.md")
+def bullets(slide, x, y, w, h, heading, items, size=15):
+    text(slide, x, y, w, 0.35, heading, size=16, color=MINT, bold=True)
+    box = slide.shapes.add_textbox(Inches(x), Inches(y + 0.45), Inches(w), Inches(h - 0.45))
+    frame = box.text_frame
+    frame.word_wrap = True
+    frame.margin_left = frame.margin_right = frame.margin_top = frame.margin_bottom = 0
+    for i, item in enumerate(items):
+        para = frame.paragraphs[0] if i == 0 else frame.add_paragraph()
+        para.space_after = Pt(9)
+        para.line_spacing = 1.1
+        for value, color, bold in (("•  ", MINT, True), (item, WHITE, False)):
+            run = para.add_run()
+            run.text = value
+            run.font.name = "Calibri"
+            run.font.size = Pt(size)
+            run.font.bold = bold
+            run.font.color.rgb = color
 
-def slide5(c):
-    header(c, "Blue team · deteksi & forensik", "Deteksi, Rekonstruksi, dan Empat Waktu Berbeda",
-           "Tanpa alert pada jendela drill; verifikasi 26 Okt, uji sensor 11.07, dan uji live 14.22 WIB dipisahkan")
-    col(c, 60, H-150, 560, "INSIDEN 20 OKTOBER", [
-        "Tidak ada alert pada jendela drill 17:14-17:17; Sguil hanya mencatat event sampai 15:53.",
-        "Deteksi dari `state.json`: `updatedBy: attacker`, `updatedAt` 17:15:42 WIB.",
-        "PCAP target bertanda 17:16:59; selisih jam antar-VM dicatat sebagai batasan.",
-        "Dua aliran TCP: telemetri (#4) dan kontrol (#14), keduanya dijawab 200.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    col(c, 660, H-150, 560, "VERIFIKASI SENSOR (26 OKT & PENGUJIAN ULANG)", [
-        "Sguil WIB mencatat alert `5.6125` (17:40:29) dan `5.6127` (17:40:47).",
-        "Endpoint `.json` dan token berbeda dari PCAP 20 Oktober.",
-        "Percobaan ulang pukul 11:07:43 WIB memicu alert `6352`/`6356` (uji sensor).",
-        "Uji live pukul 14:22-14:25 WIB: CID `6600`-`6613` (6 alert) dari `.100`.",
-        "Log aplikasi 17:17:55 mencatat token lama ditolak `401`.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    note(c, "Empat waktu: drill 20 Okt tanpa alert 17:14-17:17, verifikasi 26 Okt, uji sensor pukul 11.07, dan uji live pukul 14.22-14.25.")
-    footer(c, 5, "rekonstruksi-timeline.txt, 09/20-sguil-alerts, 05-post-incident-state.txt")
 
-def slide6(c):
-    header(c, "Blue team · penahanan & eradikasi", "Yang Terlaksana dan Yang Kini Diterapkan",
-           "Kontrol saat insiden dibedakan dari perbaikan struktural yang diterapkan pada verifikasi ulang")
-    col(c, 60, H-150, 560, "TERLAKSANA (20 OKT & UJI LIVE 14.22 WIB)", [
-        "Blokir `192.168.12.100` di iptables; koneksi port API ditolak.",
-        "Cabut token lama, terbitkan token baru, reload layanan.",
-        "Izin `.env`, `mqtt.env`, `mqtt_users.json` menjadi 600.",
-        "Aturan firewall dipersistensikan; restore `state.json` dari cadangan.",
-        "Uji live pukul 14.22 WIB: DROP sementara `.100` -> `HTTP 000` + 100% loss; rollback -> `200`.",
-        "Verifikasi: `401`, `CONNACK 5`, dashboard `200`.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    col(c, 660, H-150, 560, "DITERAPKAN 17.12-17.30 WIB", [
-        "Token berperan: sensor ke `/control` `403`, operator ke telemetri `403`.",
-        "`X-Real-IP` dibaca `app.py`; log mencatat `.100` dan `.1`.",
-        "Laju telemetri: `+12 °C` dalam `33 ms` ditolak `400`.",
-        "`limit_req` 180r/m burst 60: 58 dari 120 permintaan `429`.",
-        "IDS `sid:1000004`/`1000005` tidak bergantung payload; 14 alert.",
-        "Penghapusan backdoor `index.html`/`js/firebase.js` tidak ada buktinya; klaim dicabut.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    note(c, "Status diambil dari artefak 03/04/05, log 18-22, log remediasi 01-09, dan kode app.py serta nginx.conf, bukan dari klaim dokumen.")
-    footer(c, 6, "03/04, 21-kontainmen.log, remediation_log.md")
+def base(prs, n, kicker, title, evidence=None):
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide.background.fill.solid()
+    slide.background.fill.fore_color.rgb = BG
+    rect(slide, 0, 0, W, 0.08, MINT)
+    text(slide, 0.6, 0.35, 10, 0.3, kicker.upper(), size=11, color=MINT, bold=True)
+    text(slide, 0.6, 0.62, 12, 0.6, title, size=30, bold=True)
+    rect(slide, 0.6, 6.95, W - 1.2, 0.012, LINE)
+    if evidence:
+        text(slide, 0.6, 7.04, 10.5, 0.25, "Bukti: " + evidence, size=9.5, color=MUTED)
+    text(slide, W - 1.6, 7.04, 1.0, 0.25, f"{n} / {TOTAL}", size=10, color=MINT, bold=True, align=PP_ALIGN.RIGHT)
+    return slide
 
-def slide7(c):
-    header(c, "Blue team · pemulihan & verifikasi", "Restorasi Data dan Batas Bukti",
-           "Restore pada verifikasi ulang terbukti hash-match; arsip yang dipakai 20 Oktober tidak tercatat")
-    col(c, 60, H-150, 560, "RECOVERY", [
-        "`state.json` dipulihkan; record `control` kembali tanpa `updatedBy: attacker`.",
-        "Telemetri normal sekitar 28 °C; simulator berjalan lagi.",
-        "Dashboard dijawab `HTTP 200` oleh host pengawas.",
-        "Pada verifikasi ulang: `control` aktif = cadangan (`739eedf3...f58b55`), `updatedBy` `admin_kel12`.",
-        "Arsip `state-20261020-061320.tar.gz` ada, tetapi arsip yang dipakai 20 Oktober tidak tercatat.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    col(c, 660, H-150, 560, "VERIFIKASI & BATASAN", [
-        "Restore berchecksum dan pemindahan arsip ke `/var/lib/smartcow/backup` diverifikasi pada verifikasi ulang.",
-        "Token lama `401`; port API ditolak; MQTT `CONNACK 5`; dashboard `200`.",
-        "Blokir sementara `.100` diuji pada verifikasi ulang: `HTTP 000`, 100% loss, rollback `200`.",
-        "Pada verifikasi ulang: token berperan menolak silang peran `403`; lonjakan suhu `400`; banjir `429`.",
-        "Batasan: sensor mati saat drill, PCAP penyerang kosong, selisih jam belum diuji.",
-        "Tangkapan 01, 04-07 tetap tidak terverifikasi dan tidak dipakai.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    note(c, "Restore 20 Oktober tidak mencatat arsip yang dipakai; hash blok kontrol dan pemulihan pada verifikasi ulang diverifikasi pada log 22.")
-    footer(c, 7, "03-response-output.txt, 21-22.log, verifikasi-ulang/")
 
-def slide8(c):
-    header(c, "Evaluasi akhir · kesimpulan", "Yang Terbukti dan yang Masih Terbuka",
-           "Tidak ada klaim penyelesaian untuk pekerjaan yang belum ada")
-    col(c, 60, H-150, 560, "TERBUKTI & SELESAI", [
-        "Token bocor memberi dampak ganda: integritas telemetri dan kendali aktuator.",
-        "Deteksi dapat dilakukan tanpa IDS melalui anomali `state.json`.",
-        "Containment dan rotasi token menghentikan pengulangan (`401`, `CONNACK 5`).",
-        "Uji live: `401`/`400`/`403`/`429`, alert Sguil live, blokir+rollback, restore hash.",
-        "Bukti PCAP 20 paket konsisten dengan keluaran serangan dan log.",
-        "Video demo live sudah direkam; tautan ada di `docs/video-demo/video_demo.md`.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    col(c, 660, H-150, 560, "CATATAN & REKOMENDASI LANJUTAN", [
-        "Commit, push repositori, dan rekaman video demo sudah selesai.",
-        "Token masih di satu `.env`; rotasi berkala belum diterapkan.",
-        "Aturan IDS baru bergantung `http_inspect`; tulis sah juga memicu alert.",
-        "Untuk sistem mitra asli: pindahkan secret dari firmware ke backend & aktifkan TLS.",
-        "Tangkapan 11-15 terverifikasi; 01, 04-07 tetap tidak dipakai.",
-    ], body_size=14.5, lead=20.5, gap=14)
-    note(c, "Tautan video demo: https://drive.google.com/drive/folders/1gJNWoFUtGAIOmDiHwdqVeXuqRTNS6uDv?usp=sharing (tercantum di docs/video-demo/video_demo.md).")
-    footer(c, 8, "Laporan NIST SP 800-61r2, LOGBOOK Minggu 12-15, README")
+def two_columns(prs, n, kicker, title, left, right, evidence=None, size=18):
+    slide = base(prs, n, kicker, title, evidence)
+    rect(slide, 0.6, 1.5, 5.95, 5.25, PANEL, rounded=True)
+    rect(slide, 6.78, 1.5, 5.95, 5.25, PANEL, rounded=True)
+    bullets(slide, 0.9, 1.75, 5.4, 4.9, left[0], left[1], size)
+    bullets(slide, 7.08, 1.75, 5.4, 4.9, right[0], right[1], size)
+    return slide
 
-def build(path):
-    c = canvas.Canvas(path, pagesize=(W, H))
-    c.setTitle("COSTMOSYS Kelompok 12 - Presentasi Akhir Fase 3 (verifikasi ulang)")
-    c.setAuthor("Kelompok 12 Kelas B TEK1314")
-    for fn in (slide1, slide2, slide3, slide4, slide5, slide6, slide7, slide8):
-        fn(c); c.showPage()
-    c.save()
+
+def table(slide, x, y, w, col_widths, header, rows, size=12, row_h=0.62):
+    shape = slide.shapes.add_table(len(rows) + 1, len(header), Inches(x), Inches(y), Inches(w), Inches(row_h * (len(rows) + 1)))
+    tbl = shape.table
+    tbl.first_row = True
+    for i, width in enumerate(col_widths):
+        tbl.columns[i].width = Inches(width)
+    for r, values in enumerate([header] + rows):
+        tbl.rows[r].height = Inches(0.42 if r == 0 else row_h)
+        for c, value in enumerate(values):
+            cell = tbl.cell(r, c)
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = HEAD if r == 0 else (PANEL if r % 2 else ROW_ALT)
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            cell.margin_left = cell.margin_right = Inches(0.08)
+            cell.margin_top = cell.margin_bottom = Inches(0.04)
+            frame = cell.text_frame
+            frame.word_wrap = True
+            run = frame.paragraphs[0].add_run()
+            run.text = value
+            run.font.name = "Calibri"
+            run.font.size = Pt(size)
+            run.font.bold = r == 0 or c == 0
+            run.font.color.rgb = MINT if r == 0 else WHITE
+    return tbl
+
+
+def evidence_image(key):
+    path, box = EVIDENCE[key]
+    img = Image.open(DOCS / path).convert("RGB").crop(box)
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    buf.seek(0)
+    return buf, img.width / img.height
+
+
+def place(slide, key, x, y, max_w, max_h):
+    buf, ratio = evidence_image(key)
+    w = min(max_w, max_h * ratio)
+    h = w / ratio
+    slide.shapes.add_picture(buf, Inches(x + (max_w - w) / 2), Inches(y + (max_h - h) / 2), Inches(w), Inches(h))
+
+
+def slide_title(prs):
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide.background.fill.solid()
+    slide.background.fill.fore_color.rgb = BG
+    rect(slide, 0, 0, 0.16, H, MINT)
+    text(slide, 0.9, 0.9, 11, 0.3, "TEK1314 KEAMANAN SIBER  ·  KELOMPOK 12 KELAS B  ·  PRESENTASI AKHIR", size=12, color=MINT, bold=True)
+    text(slide, 0.9, 1.5, 11.5, 0.9, "Keamanan Replika COSTMOSYS", size=46, bold=True)
+    text(slide, 0.9, 2.45, 11.5, 0.45, "Cow Stress Monitoring System  ·  Skenario 10: IoT Protocol Guardian", size=20, color=MUTED)
+    text(slide, 0.9, 3.15, 11.5, 0.7,
+         "Hardening, simulasi serangan, forensik, dan respons insiden NIST SP 800-61r2\npada lab terisolasi 192.168.12.0/24",
+         size=16, color=WHITE)
+    rect(slide, 0.9, 5.25, 11.6, 0.012, LINE)
+    for i, (name, nim, role) in enumerate(MEMBERS):
+        x = 0.9 + i * 3.95
+        text(slide, x, 5.5, 3.8, 0.35, name, size=17, bold=True)
+        text(slide, x, 5.88, 3.8, 0.3, f"{nim}  ·  {role}", size=13, color=MINT)
+
+
+def slide_journey(prs):
+    slide = base(prs, 2, "Ringkasan proyek", "Perjalanan Fase 1 sampai Fase 3")
+    phases = [
+        ("FASE 1  ·  MINGGU 2-7", "Fondasi lab", [
+            "Tiga VM di jaringan Host-Only: Target .5, Attacker .100, Security Onion .200.",
+            "Snort, barnyard2, dan Sguil berjalan; alert ICMP dan SSH scan pertama tercatat.",
+            "Layanan tak terpakai dimatikan, iptables default DROP.",
+            "Luaran: Baseline Security Report.",
+        ]),
+        ("FASE 2  ·  MINGGU 8-11", "Hardening dan purple team", [
+            "Backend COSTMOSYS direplikasi dengan Python: REST API, broker MQTT, simulator sensor, Nginx.",
+            "10 kontrol hardening di kategori akses, layanan, dan data.",
+            "RT-01 sampai RT-04 melewati lima tahap purple team loop.",
+            "Luaran: Vulnerability Assessment Report.",
+        ]),
+        ("FASE 3  ·  MINGGU 12-15", "Insiden dan pemulihan", [
+            "Drill 20 Oktober: token API bocor dipakai memalsukan telemetri dan menyalakan sprinkler.",
+            "Forensik PCAP 20 paket dan log aplikasi.",
+            "Remediasi: token per peran, validasi laju, rate limit, rule IDS baru.",
+            "Luaran: Incident Report NIST SP 800-61r2.",
+        ]),
+    ]
+    for i, (label, title, items) in enumerate(phases):
+        x = 0.6 + i * 4.1
+        rect(slide, x, 1.5, 3.9, 5.25, PANEL, rounded=True)
+        text(slide, x + 0.3, 1.75, 3.3, 0.3, label, size=11, color=MINT, bold=True)
+        text(slide, x + 0.3, 2.05, 3.3, 0.45, title, size=20, bold=True)
+        bullets(slide, x + 0.3, 2.3, 3.35, 4.3, "", items, size=15.5)
+
+
+def slide_architecture(prs):
+    slide = base(prs, 3, "Ruang lingkup", "Arsitektur Replika dan Lab", "docs/design/topology-akhir-fase2.png, ip_plan.md")
+    slide.shapes.add_picture(str(DOCS / "design/topology-akhir-fase2.png"), Inches(0.6), Inches(1.6), Inches(7.2))
+    bullets(slide, 8.15, 1.6, 4.6, 5.2, "Dari sistem asli ke replika", [
+        "Sistem asli: ESP32 dengan 6 sensor suhu DS18B20 dan 4 DHT22, Firebase Realtime Database, sprinkler solenoid 220V lewat relay.",
+        "Replika di Target: app.py (REST, 127.0.0.1:9000), broker.py (MQTT), simulator.py, di belakang Nginx port 80.",
+        "Firebase Emulator dan Mosquitto tidak bisa dipasang tanpa internet, jadi keduanya ditiru dengan Python.",
+        "Semua data dummy; perangkat mitra dan Firebase produksi tidak disentuh.",
+    ], size=15)
+
+
+def slide_results(prs):
+    slide = base(prs, 4, "Purple team loop", "Hasil Sebelum dan Sesudah Hardening", "docs/purple-team-log.md, docs/redteam/evidence/")
+    table(slide, 0.6, 1.5, 12.13, [1.45, 2.15, 2.0, 2.35, 2.13, 2.05],
+          ["Skenario", "Serangan", "Sebelum", "Kontrol", "Sesudah", "Deteksi"],
+          [
+              ["RT-01\nPemetaan port", "nmap -sT -sV dari .100", "22, 80, 1883 terbuka", "B2 API di loopback, B3 versi Nginx disembunyikan, B4 1883 ditutup", "Hanya 22 dan 80 terbuka; 1883 dan 9000 filtered", "ET SCAN Nmap"],
+              ["RT-02\nLogin SSH", "ssh_try.py ke sec_admin dan root", "sec_admin berhasil login dengan kata sandi", "A2 kunci Ed25519, A3 MaxStartups 3:50:10 dan hashlimit", "Kedua akun ditolak Permission denied (publickey)", "ET SCAN Potential SSH Scan"],
+              ["RT-03\nInjeksi REST dan MQTT", "PUT kelembapan 150%, publish ke topik kontrol", "Data palsu tersimpan, perintah sprinkler diterima", "C1 validasi rentang dan ACL topik, C2 rotasi token", "REST 401 dan 400, MQTT CONNACK 5", "SMARTCOW-HTTP (CID 6125, 6352)"],
+              ["RT-04\nReplay pesan", "Byte MQTT yang sama dikirim dua kali", "Kedua kiriman diterima (rc=0)", "Anti-replay stempel waktu, jendela 120 detik", "Replay ditolak (rc=4), tercatat di broker.log", "SMARTCOW-MQTT untuk topik kontrol (CID 6127, 6356)"],
+          ], size=12, row_h=1.15)
+
+
+def slide_evidence(prs, n, pairs):
+    title = "Bukti " + " dan ".join(label.split("\n")[0] for label, _ in pairs)
+    slide = base(prs, n, "Purple team loop", title, "docs/redteam/evidence/")
+    for col, (label, color) in enumerate((("SEBELUM", RED), ("SESUDAH", GREEN))):
+        text(slide, 2.55 + col * 5.2, 1.4, 5.0, 0.3, label, size=12, color=color, bold=True, align=PP_ALIGN.CENTER)
+    for row, (label, key) in enumerate(pairs):
+        y = 1.8 + row * 2.6
+        rect(slide, 0.6, y, W - 1.2, 2.45, PANEL, rounded=True)
+        text(slide, 0.8, y + 0.9, 1.6, 0.7, label, size=14, bold=True, color=MINT)
+        place(slide, f"{key}-before", 2.55, y + 0.12, 5.0, 2.21)
+        place(slide, f"{key}-after", 7.75, y + 0.12, 5.0, 2.21)
+
+
+def slide_conclusion(prs):
+    two_columns(prs, 12, "Evaluasi akhir", "Kesimpulan dan Rekomendasi",
+                ("Kesimpulan", [
+                    "Satu token bocor cukup untuk memalsukan data sensor sekaligus mengendalikan sprinkler.",
+                    "Firewall, autentikasi kunci, ACL topik, dan validasi input menahan keempat skenario Red Team.",
+                    "IDS bisa luput, jadi integritas data dan log aplikasi tetap perlu dipantau.",
+                    "Token per peran, validasi laju, dan rate limit sudah diuji di replika.",
+                ]),
+                ("Rekomendasi untuk sistem asli", [
+                    "Pindahkan secret dari firmware ESP32 ke backend dan rotasi berkala.",
+                    "Aktifkan TLS untuk REST dan MQTT.",
+                    "Simpan token di secret store, bukan satu berkas .env.",
+                    "Setel rule IDS agar penulisan sah dari sensor tidak ikut memicu alert.",
+                ]))
+
+
+def slide_obstacles(prs):
+    slide = base(prs, 11, "Refleksi", "Kendala dan Solusi", "LOGBOOK.md, docs/blueteam/perbaikan-jaringan.md")
+    table(slide, 0.6, 1.5, 12.13, [3.8, 3.9, 4.43],
+          ["Kendala", "Penyebab", "Solusi"],
+          [
+              ["Firebase Emulator dan Mosquitto tidak bisa dipasang", "Lab tidak punya akses internet", "Backend dan broker ditulis ulang dengan pustaka standar Python"],
+              ["IP Attacker berubah ke .3 setelah reboot", "rc.local menulis Netplan DHCP setiap boot", "Netplan statis .100, pool DHCP VirtualBox dipersempit ke .150-.199"],
+              ["Sguil kosong walau serangan berjalan", "IDS_ENGINE_ENABLED=no, mode promiscuous belum allow", "Engine dinyalakan, adapter disetel allow, sensor dijalankan ulang"],
+              ["Drill 20 Oktober tidak memicu alert", "Sensor tidak aktif saat drill; rule lama bergantung isi payload", "Deteksi lewat state.json dan PCAP; rule baru sid 1000004 dan 1000005"],
+              ["Tangkapan layar memuat kata sandi dan token", "Bukti diambil sebelum kredensial disamarkan", "11 tangkapan ditarik, riwayat repositori dibersihkan, kredensial broker dirotasi"],
+              ["Backup 20 Oktober gagal", "tar membaca arsip yang belum ada", "Skrip backup baru dengan checksum, manifest, dan timer systemd"],
+          ], size=12.5, row_h=0.8)
+
+
+def slide_closing(prs):
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide.background.fill.solid()
+    slide.background.fill.fore_color.rgb = BG
+    rect(slide, 0, 0, 0.16, H, MINT)
+    text(slide, 0.9, 2.3, 11.5, 1.1, "Terima Kasih", size=60, bold=True)
+    text(slide, 0.9, 3.55, 11.5, 0.4, "Kelompok 12 Kelas B  ·  TEK1314 Keamanan Siber", size=20, color=MUTED)
+    text(slide, 0.9, 4.6, 11.5, 0.3, "REPOSITORI", size=12, color=MINT, bold=True)
+    box = text(slide, 0.9, 4.95, 11.5, 0.45, REPO_URL.removeprefix("https://"), size=20, color=WHITE)
+    run = box.text_frame.paragraphs[0].runs[0]
+    run.hyperlink.address = REPO_URL
+    run.font.color.rgb = MINT
+    run.font.underline = True
+
+
+def build(pptx_path):
+    prs = Presentation()
+    prs.slide_width = Inches(W)
+    prs.slide_height = Inches(H)
+    prs.core_properties.title = "Keamanan Replika COSTMOSYS - Presentasi Akhir Kelompok 12"
+    prs.core_properties.author = "Kelompok 12 Kelas B TEK1314"
+    slide_title(prs)
+    slide_journey(prs)
+    slide_architecture(prs)
+    slide_results(prs)
+    slide_evidence(prs, 5, [("RT-01\nPemetaan port", "rt01"), ("RT-02\nLogin SSH", "rt02")])
+    slide_evidence(prs, 6, [("RT-03\nInjeksi REST", "rt03"), ("RT-04\nReplay MQTT", "rt04")])
+    two_columns(prs, 7, "Insiden 20 Oktober", "Serangan dengan Token API yang Bocor",
+                ("Kronologi", [
+                    "Aplikasi memakai satu token statis untuk telemetri dan kontrol; token itu bocor.",
+                    "PUT telemetri dari .100: suhu 41 °C, kelembapan 90%, dijawab 200 OK.",
+                    "PUT kontrol manualSsr: on, updatedBy: attacker, dijawab 200 OK.",
+                    "Publish MQTT tanpa kredensial ditolak CONNACK 5.",
+                ]),
+                ("Dampak", [
+                    "Sprinkler tetap menyala karena simulator tidak menimpa blok control.",
+                    "Telemetri palsu tertimpa data simulator dalam sekitar 2 detik, jadi jejaknya cepat hilang.",
+                    "Pada sistem nyata: pompa menyala tanpa kendali, air terbuang, kandang terlalu lembap.",
+                ]),
+                "docs/forensics/evidence/, docs/incident-response-report.md")
+    two_columns(prs, 8, "Deteksi dan analisis", "Deteksi dan Forensik",
+                ("Deteksi", [
+                    "Sguil tidak mengeluarkan alert selama jendela drill 17.14-17.17 WIB.",
+                    "Insiden ketahuan dari state.json: updatedBy: attacker pada 17.15.42 WIB.",
+                    "Saat sensor aktif, pola yang sama memicu alert CID 6352 dan 6356; uji live menghasilkan CID 6600-6613.",
+                ]),
+                ("Forensik PCAP", [
+                    "20 paket TCP, 2.722 byte; hash SHA-256 dicatat di manifest.",
+                    "Paket #4: PUT telemetri palsu (t1-t6 = 41, h1-h4 = 90).",
+                    "Paket #14: PUT kontrol manualSsr: on.",
+                    "Paket #6 dan #16: server menjawab 200 OK.",
+                    "Log aplikasi hanya mencatat 127.0.0.1 karena request lewat Nginx.",
+                ]),
+                "docs/forensics/analisis-forensik-pcap-dan-log.md")
+    two_columns(prs, 9, "Penahanan, eradikasi, remediasi", "Menutup Celah yang Dipakai Penyerang",
+                ("Penahanan dan eradikasi", [
+                    "IP 192.168.12.100 diblokir di iptables.",
+                    "Token lama dicabut, token baru diterbitkan.",
+                    "Izin .env, mqtt.env, dan mqtt_users.json diubah ke 600.",
+                    "Uji blokir: dari .100 HTTP 000 dan ping 100% loss; setelah aturan dihapus kembali 200.",
+                ]),
+                ("Remediasi di replika", [
+                    "Token sensor dan operator dipisah; salah peran ditolak 403.",
+                    "app.py membaca X-Real-IP sehingga log mencatat IP asli.",
+                    "Lonjakan suhu +12 °C dalam 33 ms ditolak 400.",
+                    "Nginx limit_req: 58 dari 120 request beruntun dibalas 429.",
+                    "Rule Snort sid 1000004 dan 1000005 mendeteksi PUT ke path perangkat tanpa bergantung isi payload.",
+                ]),
+                "docs/blueteam/remediasi.md, docs/blueteam/evidence/remediasi/", size=16)
+    two_columns(prs, 10, "Pemulihan", "Pemulihan dan Uji Ulang",
+                ("Pemulihan", [
+                    "state.json dipulihkan dari cadangan; blok control kembali dengan updatedBy: admin_kel12.",
+                    "Hash blok control sama dengan cadangan (739eedf3...f58b55).",
+                    "Skrip backup memakai checksum dan manifest; arsip dipindah ke /var/lib/smartcow/backup milik root.",
+                    "Telemetri normal mengalir lagi dan dashboard menjawab 200.",
+                ]),
+                ("Uji ulang", [
+                    "Token lama: 401 untuk telemetri dan kontrol.",
+                    "MQTT tanpa kredensial: CONNACK 5.",
+                    "Nilai di luar rentang 400, salah peran 403, banjir request 429.",
+                    "Dari jaringan hanya port 22 dan 80 yang terbuka.",
+                    "Unit test di repositori lulus: 7 untuk aplikasi, 8 untuk anti-replay broker.",
+                ]),
+                "docs/blueteam/evidence/verifikasi-ulang/, scripts/smartcow-lab/", size=16)
+    slide_obstacles(prs)
+    slide_conclusion(prs)
+    slide_closing(prs)
+    theme = prs.slide_masters[0].part.part_related_by(RT.THEME)
+    theme._blob = re.sub(rb"<a:hlink>.*?</a:hlink>", b'<a:hlink><a:srgbClr val="BDE9D1"/></a:hlink>', theme.blob, flags=re.S)
+    prs.save(pptx_path)
+
+
+def export_pdf(pptx_path, pdf_path):
+    import win32com.client
+
+    app = win32com.client.Dispatch("PowerPoint.Application")
+    deck = app.Presentations.Open(str(Path(pptx_path).resolve()), True, False, False)
+    try:
+        deck.SaveAs(str(Path(pdf_path).resolve()), 32)
+    finally:
+        deck.Close()
+        app.Quit()
+
 
 if __name__ == "__main__":
-    import sys
-    build(sys.argv[1])
+    pptx_out, pdf_out = sys.argv[1], sys.argv[2]
+    build(pptx_out)
+    export_pdf(pptx_out, pdf_out)
