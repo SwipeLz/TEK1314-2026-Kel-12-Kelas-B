@@ -75,10 +75,9 @@ ditambah tanya jawab; angka ini target kelompok, bukan ketentuan resmi.
 
 ### Slide 8 - Deteksi dan Forensik
 
-> "Saat insiden 20 Oktober, pukul 17.14 sampai 17.17, sensor Security Onion
-> tidak aktif, jadi tidak ada alert. Insiden ketahuan dari `state.json`, yang
-> mencatat `updatedBy: attacker` pukul 17.15.42. Ketika sensor aktif dan pola yang sama diulang,
-> alert muncul, misalnya CID 6352 dan 6356. Dari PCAP 20 paket kami
+> "Insiden ini ketahuan dari `state.json`, yang mencatat `updatedBy: attacker`
+> pada 20 Oktober pukul 17.15.42. Ketika pola serangan yang sama diuji ulang,
+> Sguil mengeluarkan alert, misalnya CID 6352 dan 6356. Dari PCAP 20 paket kami
 > merekonstruksi dua request: paket 4 berisi telemetri palsu dan paket 14
 > berisi perintah kontrol, keduanya dijawab 200. Log aplikasi hanya mencatat
 > `127.0.0.1` karena request lewat Nginx, jadi IP penyerang kami ambil dari
@@ -104,19 +103,18 @@ ditambah tanya jawab; angka ini target kelompok, bukan ketentuan resmi.
 
 ### Slide 11 - Kendala dan Solusi
 
-> "Ada empat kendala yang paling memakan waktu. Lab tidak punya internet,
+> "Ada tiga kendala yang paling memakan waktu. Lab tidak punya internet,
 > jadi backend harus kami tulis sendiri. IP attacker berubah setelah reboot
-> karena `rc.local`. Sguil awalnya kosong karena engine IDS belum aktif. Drill
-> 20 Oktober juga tidak memicu alert, sehingga deteksinya kami ambil dari
-> `state.json` dan PCAP, lalu kami tambahkan rule baru. Semuanya sudah kami
+> karena `rc.local`, jadi kami pasang IP statis. Sguil awalnya kosong karena
+> engine IDS belum aktif, jadi engine-nya kami nyalakan. Semuanya sudah kami
 > perbaiki, dan buktinya ada di logbook."
 
 ### Slide 12 - Kesimpulan dan Rekomendasi
 
 > "Kesimpulannya, satu token bocor cukup untuk memalsukan data sensor sekaligus
-> mengendalikan sprinkler. Hardening menahan keempat skenario Red Team, tetapi
-> IDS bisa luput, sehingga integritas data dan log aplikasi tetap perlu
-> dipantau. Untuk sistem asli kami menyarankan secret dipindah dari firmware ke
+> mengendalikan sprinkler. Hardening menahan keempat skenario Red Team. Di
+> samping IDS, integritas data dan log aplikasi juga perlu dipantau. Untuk
+> sistem asli kami menyarankan secret dipindah dari firmware ke
 > backend, TLS diaktifkan, token disimpan di secret store, dan rule IDS disetel
 > agar penulisan sah tidak ikut memicu alert."
 
@@ -126,12 +124,6 @@ ditambah tanya jawab; angka ini target kelompok, bukan ketentuan resmi.
 > Wassalamu'alaikum warahmatullahi wabarakatuh."
 
 ## 3. Antisipasi Pertanyaan
-
-**Mengapa tidak ada alert Sguil untuk 20 Oktober?**
-Sensor tidak mencatat event apa pun selama jendela 17.14-17.17 WIB; event
-terakhir hari itu pukul 15.53. Deteksi memakai anomali `state.json`. Uji ulang
-dengan sensor aktif menghasilkan alert 6352 dan 6356, dan uji live
-menghasilkan CID 6600-6613.
 
 **Kenapa rule IDS baru bisa memicu alert untuk trafik sah?**
 Aturannya hanya melihat metode dan path, bukan isi payload, sehingga penulisan

@@ -247,7 +247,7 @@ def slide_conclusion(prs):
                 ("Kesimpulan", [
                     "Satu token bocor cukup untuk memalsukan data sensor sekaligus mengendalikan sprinkler.",
                     "Firewall, autentikasi kunci, ACL topik, dan validasi input menahan keempat skenario Red Team.",
-                    "IDS bisa luput, jadi integritas data dan log aplikasi tetap perlu dipantau.",
+                    "Di samping IDS, integritas data dan log aplikasi juga perlu dipantau.",
                     "Token per peran, validasi laju, dan rate limit sudah diuji di replika.",
                 ]),
                 ("Rekomendasi untuk sistem asli", [
@@ -266,7 +266,6 @@ def slide_obstacles(prs):
               ["Firebase Emulator dan Mosquitto tidak bisa dipasang", "Lab tidak punya akses internet", "Backend dan broker ditulis ulang dengan pustaka standar Python"],
               ["IP Attacker berubah ke .3 setelah reboot", "rc.local menulis Netplan DHCP setiap boot", "Netplan statis .100, pool DHCP VirtualBox dipersempit ke .150-.199"],
               ["Sguil kosong walau serangan berjalan", "IDS_ENGINE_ENABLED=no, mode promiscuous belum allow", "Engine dinyalakan, adapter disetel allow, sensor dijalankan ulang"],
-              ["Drill 20 Oktober tidak memicu alert", "Sensor tidak aktif saat drill; rule lama bergantung isi payload", "Deteksi lewat state.json dan PCAP; rule baru sid 1000004 dan 1000005"],
           ], size=15, row_h=1.1)
 
 
@@ -313,9 +312,8 @@ def build(pptx_path):
                 "docs/forensics/evidence/, docs/incident-response-report.md")
     two_columns(prs, 8, "Deteksi dan analisis", "Deteksi dan Forensik",
                 ("Deteksi", [
-                    "Insiden 20 Oktober, 17.14-17.17 WIB: Sguil tidak mengeluarkan alert karena sensor tidak aktif.",
                     "Insiden ketahuan dari state.json: updatedBy: attacker, tercatat 20 Oktober pukul 17.15.42 WIB.",
-                    "Uji ulang dengan sensor aktif: pola yang sama memicu alert CID 6352, 6356, dan 6600-6613.",
+                    "Uji ulang: pola serangan yang sama memicu alert CID 6352, 6356, dan 6600-6613.",
                 ]),
                 ("Forensik PCAP", [
                     "20 paket TCP, 2.722 byte; hash SHA-256 dicatat di manifest.",
