@@ -58,9 +58,11 @@ ditambah tanya jawab; angka ini target kelompok, bukan ketentuan resmi.
 
 ### Slide 6 - Bukti RT-03 dan RT-04
 
-> "Pada RT-03, request yang sama tadinya dijawab `ok: true`, sekarang ditolak
-> karena token lama tidak berlaku. Pada RT-04, kiriman kedua dengan byte yang
-> sama tadinya diterima, sekarang broker menutup koneksi dengan `rc=4`."
+> "Pada RT-03 lewat REST, request yang sama tadinya dijawab `ok: true`, sekarang
+> ditolak karena token lama tidak berlaku. Lewat MQTT, publish ke topik kontrol
+> tanpa kredensial tadinya diterima, sekarang ditolak `CONNACK 5`. Pada RT-04,
+> kiriman kedua dengan byte yang sama tadinya diterima, sekarang broker menutup
+> koneksi dengan `rc=4`."
 
 ### Slide 7 - Serangan dengan Token API yang Bocor
 
