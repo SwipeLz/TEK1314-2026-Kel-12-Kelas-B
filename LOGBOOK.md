@@ -229,6 +229,5 @@ Seluruh skenario diuji nyata memakai data dummy untuk memverifikasi efektivitas 
   - *Incident Response Report* NIST SP 800-61r2 (`docs/incident-response-report.md`).
   - Artefak bukti tersanitasi (`docs/forensics/evidence/`) dan analisis forensik.
 - **Yang belum ada**:
-  - Video demo (berkas maupun tautan).
+  - Video demo akhir sudah direkam ulang dari ketiga VM, tetapi belum diunggah ke folder Drive di `docs/video-demo/video_demo.md`.
   - Bukti pelaksanaan presentasi formal.
-  - Push ke repositori publik sudah dilaksanakan pada push ini.

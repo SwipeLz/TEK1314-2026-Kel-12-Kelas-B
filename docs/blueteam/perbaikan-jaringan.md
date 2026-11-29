@@ -143,6 +143,6 @@ dipakai dalam laporan maupun unggahan.
   tetap dicabut. Sesi 17.12-17.30 WIB menerapkan pemisahan token dan menguji
   `403`; bukti di `evidence/remediasi/03` dan `04`.
 - Berkas sumber tayangan kini tersedia: `docs/presentation-minggu15/build_slides.py`
-  (ReportLab). `slides.pdf` dirender ulang pada verifikasi ulang dengan hasil uji
-  live dan batasannya; 8 halaman 1280x720 pt.
+  (python-pptx, diekspor ke PDF lewat PowerPoint). `slides.pdf` berisi 13 slide
+  berukuran 960x540 pt.
 - Push repositori: **tidak dilakukan** pada sesi ini.

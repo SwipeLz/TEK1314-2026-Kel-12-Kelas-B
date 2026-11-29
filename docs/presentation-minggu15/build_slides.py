@@ -35,14 +35,14 @@ MEMBERS = [
 ]
 
 EVIDENCE = {
-    "rt01-before": ("redteam/evidence/13-pemindaian-port-mqtt-sebelum.png", (0, 30, 820, 362)),
-    "rt01-after": ("redteam/evidence/14-pemindaian-port-mqtt-setelah.png", (0, 30, 820, 362)),
-    "rt02-before": ("redteam/evidence/03-percobaan-login-sebelum.png", (0, 30, 760, 250)),
-    "rt02-after": ("redteam/evidence/04-percobaan-login-setelah.png", (0, 30, 760, 250)),
+    "rt01-before": ("redteam/evidence/13-pemindaian-port-mqtt-sebelum.png", (0, 163, 820, 352)),
+    "rt01-after": ("redteam/evidence/14-pemindaian-port-mqtt-setelah.png", (0, 163, 820, 352)),
+    "rt02-before": ("redteam/evidence/03-percobaan-login-sebelum.png", (0, 145, 760, 248)),
+    "rt02-after": ("redteam/evidence/04-percobaan-login-setelah.png", (0, 128, 760, 213)),
     "rt03-before": ("redteam/evidence/08-suntik-telemetri-rest-sebelum.png", (0, 25, 560, 510)),
     "rt03-after": ("redteam/evidence/09-suntik-telemetri-rest-setelah.png", (0, 25, 830, 440)),
-    "rt04-before": ("redteam/evidence/15-replay-sebelum-diterima.png", (0, 40, 850, 375)),
-    "rt04-after": ("redteam/evidence/16-replay-sesudah-ditolak.png", (0, 40, 850, 375)),
+    "rt04-before": ("redteam/evidence/15-replay-sebelum-diterima.png", (0, 128, 850, 370)),
+    "rt04-after": ("redteam/evidence/16-replay-sesudah-ditolak.png", (0, 128, 850, 352)),
 }
 
 
