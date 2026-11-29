@@ -312,8 +312,9 @@ def build(pptx_path):
                 "docs/forensics/evidence/, docs/incident-response-report.md")
     two_columns(prs, 8, "Deteksi dan analisis", "Deteksi dan Forensik",
                 ("Deteksi", [
-                    "Insiden ketahuan dari state.json: updatedBy: attacker, tercatat 20 Oktober pukul 17.15.42 WIB.",
-                    "Uji ulang: pola serangan yang sama memicu alert CID 6352, 6356, dan 6600-6613.",
+                    "20 Oktober, beberapa menit setelah serangan, Blue Team memeriksa state.json: sprinkler tercatat dinyalakan oleh updatedBy: attacker (17.15.42 WIB).",
+                    "Hari itu juga token lama dicabut; percobaan ulang penyerang pukul 17.17 ditolak 401.",
+                    "Setelah perbaikan, serangan yang sama diuji ulang dan terdeteksi Sguil: alert CID 6352, 6356, serta 6600 sampai 6613.",
                 ]),
                 ("Forensik PCAP", [
                     "20 paket TCP, 2.722 byte; hash SHA-256 dicatat di manifest.",

@@ -75,9 +75,12 @@ ditambah tanya jawab; angka ini target kelompok, bukan ketentuan resmi.
 
 ### Slide 8 - Deteksi dan Forensik
 
-> "Insiden ini ketahuan dari `state.json`, yang mencatat `updatedBy: attacker`
-> pada 20 Oktober pukul 17.15.42. Ketika pola serangan yang sama diuji ulang,
-> Sguil mengeluarkan alert, misalnya CID 6352 dan 6356. Dari PCAP 20 paket kami
+> "Insiden ini ketahuan pada 20 Oktober, beberapa menit setelah serangan.
+> Blue Team memeriksa `state.json` dan menemukan sprinkler dinyalakan oleh
+> `updatedBy: attacker` pukul 17.15.42. Hari itu juga token lama dicabut,
+> sehingga percobaan ulang penyerang pukul 17.17 ditolak 401. Setelah
+> perbaikan, serangan yang sama kami uji ulang dan Sguil mengeluarkan alert,
+> misalnya CID 6352 dan 6356. Dari PCAP 20 paket kami
 > merekonstruksi dua request: paket 4 berisi telemetri palsu dan paket 14
 > berisi perintah kontrol, keduanya dijawab 200. Log aplikasi hanya mencatat
 > `127.0.0.1` karena request lewat Nginx, jadi IP penyerang kami ambil dari

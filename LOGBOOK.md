@@ -167,6 +167,7 @@ Seluruh skenario diuji nyata memakai data dummy untuk memverifikasi efektivitas 
   - Mengadopsi kerangka kerja NIST SP 800-61r2 (Computer Security Incident Handling Guide) yang mencakup 4 tahapan: Persiapan, Deteksi & Analisis, Penahanan/Eradikasi/Pemulihan, serta Aktivitas Pasca-Insiden.
   - Memetakan pembagian tanggung jawab tim untuk eksekusi simulasi insiden akhir dan akuisisi forensik.
 - **Simulasi Insiden & Akuisisi Forensik (INC-20261020-KEL12)**:
+  - Drill dijalankan 20 Oktober 2026 pukul 17.14-17.17 WIB, sebelum periode Fase 3. Deteksi awal dari `state.json`, pencabutan token lama (percobaan ulang 17.17.55 ditolak `401`), dan perekaman PCAP dilakukan pada hari yang sama. Analisis forensik, remediasi, uji ulang, dan Incident Report dikerjakan pada Minggu 12-15.
   - Red Team mengeksekusi dua serangan berurutan dari Attacker (`192.168.12.100`): injeksi telemetri suhu 41°C dan manipulasi kontrol manual relay sprinkler menggunakan token statis.
   - Blue Team merekam trafik pada antarmuka Target dan menghasilkan berkas `incident-target.pcap` (20 paket, 2.722 byte). Parameter rekaman (`enp0s3`) tidak tercatat pada artefak, sehingga tidak diklaim.
   - Nilai hash SHA-256 pcap dicatat pada manifest (`1d789bbeeafcf5f72eacdc5c484add02d42e6991dc1de348ad437453366bc810`) dan dicocokkan ulang saat audit.
