@@ -5,7 +5,7 @@ Kelas B.
 
 * **Slide**: [slides.pdf](slides.pdf), 13 slide 16:9
 * **Sumber**: [build_slides.py](build_slides.py) (python-pptx; PDF diekspor lewat Microsoft PowerPoint)
-* **Naskah lisan**: [naskah-presentasi-minggu15.md](naskah-presentasi-minggu15.md)
+* **Naskah lisan**: [naskah-presentasi-final.md](naskah-presentasi-final.md)
 * **Manifest hash**: [00-daftar-hash.txt](00-daftar-hash.txt)
 
 ## Isi Slide

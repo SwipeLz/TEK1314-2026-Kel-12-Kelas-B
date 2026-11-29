@@ -60,7 +60,7 @@ Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingku
 | [docs/blueteam/perbaikan-jaringan.md](docs/blueteam/perbaikan-jaringan.md) | Perbaikan jaringan dan pengujian ulang pada replika |
 | [docs/blueteam/remediasi.md](docs/blueteam/remediasi.md) | Ringkasan remediasi diterapkan dan hasil uji ulang |
 | [docs/blueteam/evidence/remediasi/](docs/blueteam/evidence/remediasi/) | Log remediasi, skrip, dan manifest hash |
-| [docs/presentation-minggu15/README.md](docs/presentation-minggu15/README.md) | PDF, naskah, dan pratinjau 13 slide presentasi akhir |
+| [docs/presentation-final/README.md](docs/presentation-final/README.md) | PDF, naskah, dan pratinjau 13 slide presentasi akhir |
 | [docs/video-demo/video_demo.md](docs/video-demo/video_demo.md) | Tautan Google Drive video demo akhir (rekaman live ketiga VM) |
 
 ## Alur Penelusuran Dokumen
@@ -90,6 +90,6 @@ Kata sandi akun sistem sengaja tidak dirotasi karena masih dipakai untuk login k
 
 ## Ruang Lingkup dan Batasan
 
-Repositori ini mengikuti struktur direktori Panduan PBL Minggu 9: `docs/design`, `docs/presentation-minggu9`, `docs/blueteam`, `docs/redteam`, dan `docs/purple-team-log.md`, ditambah dokumentasi Fase 3 pada `docs/forensics`, `docs/presentation-minggu15`, `docs/video-demo`, dan `docs/incident-response-report.md`. Lembar catatan latihan internal kelompok tetap disimpan di luar repositori publik ini.
+Repositori ini mengikuti struktur direktori Panduan PBL Minggu 9: `docs/design`, `docs/presentation-minggu9`, `docs/blueteam`, `docs/redteam`, dan `docs/purple-team-log.md`, ditambah dokumentasi Fase 3 pada `docs/forensics`, `docs/presentation-final`, `docs/video-demo`, dan `docs/incident-response-report.md`. Lembar catatan latihan internal kelompok tetap disimpan di luar repositori publik ini.
 
 Setiap pernyataan teknis disertai tangkapan layar atau berkas log asli. Pemeriksaan ulang menemukan dua tangkapan layar lama yang isinya justru memperlihatkan kegagalan perintah, yaitu `mqtt-acl-terverifikasi.png` pada kontrol C1 dan salinan lama `backup-dan-pemulihan-data.png` pada kontrol C3. Keduanya tidak dipakai lagi. C1 kini dibuktikan log eksekusi `docs/blueteam/evidence/verifikasi-ulang/01-c1-live-verification.log` beserta tangkapan layar penolakan publish, sedangkan C3 memakai tangkapan layar pengganti `backup-dan-pemulihan-data.png` yang memuat eksekusi nyata (unit backup `Succeeded`, `PASS archive-checksum`, `PASS manifest 4/4`) dan diperkuat log `02`, `07`, serta `13`. Status penggantian dicatat pada `hardening_checklist.md`.

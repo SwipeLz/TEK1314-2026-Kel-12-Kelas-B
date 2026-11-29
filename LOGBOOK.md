@@ -224,7 +224,7 @@ Seluruh skenario diuji nyata memakai data dummy untuk memverifikasi efektivitas 
 - **Status: belum dilaksanakan.** Slide, naskah, dan laporan sudah disiapkan,
   tetapi presentasi formal dan demo live belum berlangsung.
 - **Yang sudah siap**:
-  - Slide presentasi Minggu 15 (`docs/presentation-minggu15/slides.pdf`, 13 slide) dibangun dari `build_slides.py`: perjalanan Fase 1-3, tabel dan tangkapan sebelum/sesudah RT-01 sampai RT-04, insiden 20 Oktober, deteksi dan forensik, remediasi, pemulihan, kendala, dan kesimpulan.
+  - Slide presentasi Minggu 15 (`docs/presentation-final/slides.pdf`, 13 slide) dibangun dari `build_slides.py`: perjalanan Fase 1-3, tabel dan tangkapan sebelum/sesudah RT-01 sampai RT-04, insiden 20 Oktober, deteksi dan forensik, remediasi, pemulihan, kendala, dan kesimpulan.
   - Lima tangkapan konsol terverifikasi pada verifikasi ulang (`tangkapan/11`-`15`) beserta hash di manifest bukti.
   - *Incident Response Report* NIST SP 800-61r2 (`docs/incident-response-report.md`).
   - Artefak bukti tersanitasi (`docs/forensics/evidence/`) dan analisis forensik.
