@@ -64,7 +64,9 @@ ditambah tanya jawab; angka ini target kelompok, bukan ketentuan resmi.
 
 ### Slide 7 - Serangan dengan Token API yang Bocor
 
-> "Masuk ke insiden 20 Oktober. Aplikasi memakai satu token untuk telemetri
+> "Masuk ke insiden. Insiden ini terjadi 20 Oktober pukul 17.14 sampai 17.17,
+> sedangkan uji ulang dan video demo kami rekam 29 November setelah perbaikan
+> selesai. Aplikasi memakai satu token untuk telemetri
 > dan kontrol, dan token itu bocor. Dari `.100` kami mengirim telemetri palsu
 > 41 derajat dan kelembapan 90 persen, lalu perintah `manualSsr: on`. Keduanya
 > dijawab 200 OK. Publish MQTT tanpa kredensial ditolak. Dampak paling serius

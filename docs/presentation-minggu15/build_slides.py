@@ -299,6 +299,7 @@ def build(pptx_path):
     slide_evidence(prs, 6, [("RT-03\nInjeksi REST", "rt03"), ("RT-04\nReplay MQTT", "rt04")])
     two_columns(prs, 7, "Insiden 20 Oktober", "Serangan dengan Token API yang Bocor",
                 ("Kronologi", [
+                    "Insiden terjadi 20 Oktober 2026 pukul 17.14-17.17 WIB. Uji ulang dan video demo direkam 29 November 2026.",
                     "Aplikasi memakai satu token statis untuk telemetri dan kontrol; token itu bocor.",
                     "PUT telemetri dari .100: suhu 41 °C, kelembapan 90%, dijawab 200 OK.",
                     "PUT kontrol manualSsr: on, updatedBy: attacker, dijawab 200 OK.",
