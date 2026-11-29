@@ -312,9 +312,9 @@ def build(pptx_path):
                 "docs/forensics/evidence/, docs/incident-response-report.md")
     two_columns(prs, 8, "Deteksi dan analisis", "Deteksi dan Forensik",
                 ("Deteksi", [
-                    "Sguil tidak mengeluarkan alert selama jendela drill 17.14-17.17 WIB.",
-                    "Insiden ketahuan dari state.json: updatedBy: attacker pada 17.15.42 WIB.",
-                    "Saat sensor aktif, pola yang sama memicu alert CID 6352 dan 6356; uji live menghasilkan CID 6600-6613.",
+                    "Insiden 20 Oktober, 17.14-17.17 WIB: Sguil tidak mengeluarkan alert karena sensor tidak aktif.",
+                    "Insiden ketahuan dari state.json: updatedBy: attacker, tercatat 20 Oktober pukul 17.15.42 WIB.",
+                    "Uji ulang dengan sensor aktif: pola yang sama memicu alert CID 6352, 6356, dan 6600-6613.",
                 ]),
                 ("Forensik PCAP", [
                     "20 paket TCP, 2.722 byte; hash SHA-256 dicatat di manifest.",

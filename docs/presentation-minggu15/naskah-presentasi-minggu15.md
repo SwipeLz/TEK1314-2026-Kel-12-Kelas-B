@@ -73,9 +73,9 @@ ditambah tanya jawab; angka ini target kelompok, bukan ketentuan resmi.
 
 ### Slide 8 - Deteksi dan Forensik
 
-> "Sensor Security Onion tidak aktif selama jendela drill, jadi tidak ada
-> alert. Insiden ketahuan dari `state.json`, yang mencatat `updatedBy:
-> attacker` pukul 17.15.42. Ketika sensor aktif dan pola yang sama diulang,
+> "Saat insiden 20 Oktober, pukul 17.14 sampai 17.17, sensor Security Onion
+> tidak aktif, jadi tidak ada alert. Insiden ketahuan dari `state.json`, yang
+> mencatat `updatedBy: attacker` pukul 17.15.42. Ketika sensor aktif dan pola yang sama diulang,
 > alert muncul, misalnya CID 6352 dan 6356. Dari PCAP 20 paket kami
 > merekonstruksi dua request: paket 4 berisi telemetri palsu dan paket 14
 > berisi perintah kontrol, keduanya dijawab 200. Log aplikasi hanya mencatat
