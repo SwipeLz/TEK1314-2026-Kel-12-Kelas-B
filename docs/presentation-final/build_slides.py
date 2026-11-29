@@ -42,7 +42,10 @@ EVIDENCE = {
     "rt03-before": ("redteam/evidence/08-suntik-telemetri-rest-sebelum.png", (0, 25, 560, 510)),
     "rt03-after": ("redteam/evidence/09-suntik-telemetri-rest-setelah.png", (0, 25, 830, 440)),
     "rt03mqtt-before": ("redteam/evidence/05-publish-mqtt-sebelum.png", (0, 35, 620, 116)),
-    "rt03mqtt-after": ("redteam/evidence/06-publish-mqtt-tanpa-kredensial-setelah.png", (0, 35, 700, 92)),
+    "rt03mqtt-after": ("redteam/evidence/07-publish-mqtt-topik-terlarang-setelah.png", (0, 38, 790, 246)),
+    "rt01banner-before": ("blueteam/evidence/kontrol B3 - Menyembunyikan versi Nginx/header-http-sebelum.png", (0, 57, 300, 97)),
+    "rt01banner-after": ("blueteam/evidence/kontrol B3 - Menyembunyikan versi Nginx/header-http-setelah.png", (0, 57, 300, 97)),
+    "rt02parallel-after": ("redteam/evidence/10-uji-rate-limit-koneksi.png", (0, 38, 915, 262)),
     "rt04-before": ("redteam/evidence/15-replay-sebelum-diterima.png", (0, 128, 850, 370)),
     "rt04-after": ("redteam/evidence/16-replay-sesudah-ditolak.png", (0, 128, 850, 352)),
 }
@@ -233,14 +236,19 @@ def slide_results(prs):
 
 def slide_evidence(prs, n, rows):
     labels = dict.fromkeys(label.split("\n")[0] for label, _, _ in rows)
-    slide = base(prs, n, "Purple team loop", "Bukti " + " dan ".join(labels), "docs/redteam/evidence/")
+    sources = dict.fromkeys(EVIDENCE[f"{key}-{side}"][0].split("/")[0] + "/evidence/"
+                            for _, key, _ in rows for side in ("before", "after") if f"{key}-{side}" in EVIDENCE)
+    slide = base(prs, n, "Purple team loop", "Bukti " + " dan ".join(labels), ", ".join("docs/" + s for s in sources))
     for col, (label, color) in enumerate((("SEBELUM", RED), ("SESUDAH", GREEN))):
         text(slide, 2.55 + col * 5.2, 1.4, 5.0, 0.3, label, size=12, color=color, bold=True, align=PP_ALIGN.CENTER)
     y = 1.8
     for label, key, height in rows:
         rect(slide, 0.6, y, W - 1.2, height, PANEL, rounded=True)
         text(slide, 0.8, y + height / 2 - 0.35, 1.6, 0.7, label, size=14, bold=True, color=MINT)
-        place(slide, f"{key}-before", 2.55, y + 0.12, 5.0, height - 0.24)
+        if f"{key}-before" in EVIDENCE:
+            place(slide, f"{key}-before", 2.55, y + 0.12, 5.0, height - 0.24)
+        else:
+            text(slide, 2.55, y + height / 2 - 0.2, 5.0, 0.4, "Hanya diuji sesudah hardening", size=11, color=MUTED, align=PP_ALIGN.CENTER)
         place(slide, f"{key}-after", 7.75, y + 0.12, 5.0, height - 0.24)
         y += height + 0.12
 
@@ -297,8 +305,9 @@ def build(pptx_path):
     slide_journey(prs)
     slide_architecture(prs)
     slide_results(prs)
-    slide_evidence(prs, 5, [("RT-01\nPemetaan port", "rt01", 2.45), ("RT-02\nLogin SSH", "rt02", 2.45)])
-    slide_evidence(prs, 6, [("RT-03\nInjeksi REST", "rt03", 2.05), ("RT-03\nPublish MQTT", "rt03mqtt", 0.95), ("RT-04\nReplay MQTT", "rt04", 1.85)])
+    slide_evidence(prs, 5, [("RT-01\nPemetaan port", "rt01", 1.35), ("RT-01\nBanner Nginx", "rt01banner", 0.85),
+                            ("RT-02\nLogin SSH", "rt02", 1.0), ("RT-02\nKoneksi paralel", "rt02parallel", 1.54)])
+    slide_evidence(prs, 6, [("RT-03\nInjeksi REST", "rt03", 1.95), ("RT-03\nPublish MQTT", "rt03mqtt", 1.1), ("RT-04\nReplay MQTT", "rt04", 1.81)])
     two_columns(prs, 7, "Insiden 20 Oktober", "Serangan dengan Token API yang Bocor",
                 ("Kronologi", [
                     "Insiden terjadi 20 Oktober 2026 pukul 17.14-17.17 WIB. Uji ulang dan video demo direkam 29 November 2026.",

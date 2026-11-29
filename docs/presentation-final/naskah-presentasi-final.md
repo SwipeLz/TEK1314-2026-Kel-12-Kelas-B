@@ -53,16 +53,18 @@ ditambah tanya jawab; angka ini target kelompok, bukan ketentuan resmi.
 ### Slide 5 - Bukti RT-01 dan RT-02
 
 > "Di kiri kondisi sebelum, di kanan sesudah. Pada nmap, status 1883 berubah
-> dari open menjadi filtered. Pada login SSH, `sec_admin` yang tadinya berhasil
-> kini mendapat `Permission denied (publickey)`."
+> dari open menjadi filtered. Header web yang tadinya `Server: nginx/1.18.0`
+> kini hanya `Server: nginx`. Pada login SSH, `sec_admin` yang tadinya berhasil
+> kini mendapat `Permission denied (publickey)`, dan dari delapan koneksi
+> paralel sebagian diputus atau ditolak, sisanya tetap `Permission denied`."
 
 ### Slide 6 - Bukti RT-03 dan RT-04
 
 > "Pada RT-03 lewat REST, request yang sama tadinya dijawab `ok: true`, sekarang
 > ditolak karena token lama tidak berlaku. Lewat MQTT, publish ke topik kontrol
-> tanpa kredensial tadinya diterima, sekarang ditolak `CONNACK 5`. Pada RT-04,
-> kiriman kedua dengan byte yang sama tadinya diterima, sekarang broker menutup
-> koneksi dengan `rc=4`."
+> tanpa kredensial tadinya diterima; sekarang ditolak `CONNACK 5`, begitu juga
+> kredensial sensor lama yang bocor. Pada RT-04, kiriman kedua dengan byte yang
+> sama tadinya diterima, sekarang broker menutup koneksi dengan `rc=4`."
 
 ### Slide 7 - Serangan dengan Token API yang Bocor
 
