@@ -1,6 +1,6 @@
 # TEK1314-2026-Kel-12-Kelas-B
 
-Repositori dokumentasi, konfigurasi, dan artefak pengujian keamanan sistem IoT **COSTMOSYS (Cow Stress Monitoring System)**, yaitu pengendali sprinkler otomatis kandang sapi perah. Sistem asli memakai enam sensor suhu DS18B20 dan empat sensor kelembapan DHT22 pada dua mikrokontroler ESP32, backend Firebase Realtime Database, web dashboard, serta aktuator solenoid 220V berbasis relay.
+Repositori dokumentasi, konfigurasi, dan artefak pengujian keamanan sistem IoT **SmartCow**, yaitu pengendali sprinkler otomatis kandang sapi perah. Sistem asli memakai enam sensor suhu DS18B20 dan empat sensor kelembapan DHT22 pada dua mikrokontroler ESP32, backend Firebase Realtime Database, web dashboard, serta aktuator solenoid 220V berbasis relay.
 
 Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingkungan laboratorium virtual terisolasi pada subnet `192.168.12.0/24`, lalu diterapkan hardening bertingkat pada Target Node. Seluruh pengujian memakai data sintetis (dummy) dan tidak menyentuh perangkat kandang mitra maupun layanan Firebase produksi.
 
@@ -30,9 +30,9 @@ Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingku
 - **Integritas Pengujian:** Seluruh data uji bersifat dummy; tidak ada kredensial produksi di repositori.
 - **Fase 3:** Incident Response Report NIST SP 800-61r2, analisis forensik PCAP dan log, remediasi diterapkan pada replika dan diuji ulang, slide presentasi Minggu 15, serta video demo live ([tautan Google Drive](docs/video-demo/video_demo.md)). Kode remediasi ada di `scripts/smartcow-lab/`.
 
-![Diagram topologi akhir Fase 2 Kelompok 12: Host Administrasi, Attacker Node, Target Node, dan Monitoring Node pada subnet 192.168.12.0/24, dengan port 22 dan 80 terbuka serta 1883 dan 9000 hanya loopback](docs/design/topology-akhir-fase2.png)
+![Diagram topologi Kelompok 12: Attacker Node, Target Node, dan Monitoring Node pada switch virtual host-only 192.168.12.0/24](docs/design/topology-akhir-fase2.png)
 
-*Gambar 1. Topologi kondisi akhir Fase 2. Hanya port 22 (SSH) dan 80 (HTTP) terbuka bagi segmen lab; port 1883 (MQTT) ditutup dari jaringan oleh B4 dan port 9000 (REST API) hanya melayani loopback setelah B2. Snapshot kondisi Minggu 9, saat 1883 masih dibuka, tersedia pada [topology-minggu9.png](docs/design/topology-minggu9.png).*
+*Gambar 1. Topologi lab. Ketiga node terhubung ke switch virtual host-only VirtualBox tanpa akses internet; Monitoring Node memantau trafik subnet lewat NIC promiscuous. Snapshot Minggu 9 tersedia pada [topology-minggu9.png](docs/design/topology-minggu9.png).*
 
 ## Peta Berkas Repositori
 
@@ -40,7 +40,7 @@ Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingku
 | :--- | :--- |
 | [LOGBOOK.md](LOGBOOK.md) | Kronologi teknis mingguan, dari pembentukan tim sampai Fase 3 |
 | [docs/design/ip_plan.md](docs/design/ip_plan.md) | Skema pengalamatan IP, peran node, dan alokasi port layanan |
-| [docs/design/topology-akhir-fase2.png](docs/design/topology-akhir-fase2.png) | Diagram topologi kondisi akhir Fase 2 (22 dan 80 terbuka, 1883 dan 9000 loopback) |
+| [docs/design/topology-akhir-fase2.png](docs/design/topology-akhir-fase2.png) | Diagram topologi lab: tiga node pada subnet host-only |
 | [docs/design/topology-minggu9.png](docs/design/topology-minggu9.png) | Snapshot diagram topologi jaringan lab Minggu 9, saat 1883 masih dibuka |
 | [docs/blueteam/baseline-report.md](docs/blueteam/baseline-report.md) | Baseline report Fase 1 (Minggu 7): aset, hardening awal, dan bukti logging |
 | [docs/blueteam/hardening_checklist.md](docs/blueteam/hardening_checklist.md) | Sepuluh kontrol hardening (A1-A3, B1-B4, C1-C3) beserta bukti verifikasi |
@@ -69,7 +69,7 @@ Urutan berikut memudahkan pembaca baru menelusuri bukti dari rancangan sampai ha
 
 1. [ip_plan.md](docs/design/ip_plan.md) - Rancangan topologi, subnetting, dan fungsi setiap mesin virtual.
 2. [baseline-report.md](docs/blueteam/baseline-report.md) - Kondisi awal setelah hardening Fase 1 dan bukti logging Minggu 5.
-3. [tech_stack_declaration.md](docs/presentation-minggu9/tech_stack_declaration.md) - Arsitektur COSTMOSYS dan dasar pemilihan replika backend lab.
+3. [tech_stack_declaration.md](docs/presentation-minggu9/tech_stack_declaration.md) - Arsitektur SmartCow dan dasar pemilihan replika backend lab.
 4. [hardening_checklist.md](docs/blueteam/hardening_checklist.md) - Implementasi sepuluh kontrol Blue Team pada Target Node.
 5. [attack_plan.md](docs/redteam/attack_plan.md) dan [purple-team-log.md](docs/purple-team-log.md) - Skenario penyerangan serta evaluasi deteksi di Security Onion.
 6. [vulnerability-assessment-report.md](docs/vulnerability-assessment-report.md) - Rekap enam temuan, status mitigasi, dan kesiapan Fase 3.

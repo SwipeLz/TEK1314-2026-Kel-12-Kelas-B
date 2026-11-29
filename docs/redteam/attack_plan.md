@@ -15,7 +15,7 @@
 
 ## 1. Latar Belakang dan Tujuan Pengujian
 
-Dokumen ini memuat rancangan skenario penyerangan Red Team untuk menguji keamanan replika backend COSTMOSYS pada Fase 2. Sistem yang diuji adalah pengendali otomatis sprinkler kandang sapi perah yang bekerja berdasarkan suhu dan kelembapan untuk mengendalikan relay pompa air.
+Dokumen ini memuat rancangan skenario penyerangan Red Team untuk menguji keamanan replika backend SmartCow pada Fase 2. Sistem yang diuji adalah pengendali otomatis sprinkler kandang sapi perah yang bekerja berdasarkan suhu dan kelembapan untuk mengendalikan relay pompa air.
 
 Mengacu pada **Skenario 10 (*IoT Protocol Guardian*)**, pengujian menitikberatkan komunikasi protokol IoT. Titik uji utamanya adalah pengiriman data tanpa otorisasi (*unauthorized publish*), pemalsuan telemetri, dan serangan pengulangan (*replay attack*). Pengujian ini penting karena gangguan pada data kendali dapat membuat pompa bekerja tanpa henti atau gagal menyala saat suhu kandang tinggi.
 

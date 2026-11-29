@@ -14,7 +14,7 @@
 
 ## 1. Tujuan dan Ruang Lingkup
 
-Dokumen ini menyajikan implementasi sepuluh kontrol pengamanan (*hardening*) pada Target Node yang menjalankan replika backend COSTMOSYS, sistem pengendali sprinkler kandang sapi perah. Kontrol dikelompokkan ke tiga kategori sesuai Bagian 8 Panduan PBL: Access and Authentication (3 kontrol), Service and Attack Surface (4 kontrol), dan Data and Application (3 kontrol).
+Dokumen ini menyajikan implementasi sepuluh kontrol pengamanan (*hardening*) pada Target Node yang menjalankan replika backend SmartCow, sistem pengendali sprinkler kandang sapi perah. Kontrol dikelompokkan ke tiga kategori sesuai Bagian 8 Panduan PBL: Access and Authentication (3 kontrol), Service and Attack Surface (4 kontrol), dan Data and Application (3 kontrol).
 
 - **Target Node:** `SRV-IOT-KEL12-B`, Arch Linux Security Workstation, `192.168.12.5`.
 - **Attacker Node:** `ATTACKER-KEL12-B`, `192.168.12.100`, dipakai sebagai mesin penguji.

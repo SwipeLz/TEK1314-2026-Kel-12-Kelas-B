@@ -19,13 +19,13 @@ ditambah tanya jawab; angka ini target kelompok, bukan ketentuan resmi.
 > "Assalamu'alaikum warahmatullahi wabarakatuh. Kami Kelompok 12 Kelas B,
 > Skenario 10: IoT Protocol Guardian. Saya Thevan sebagai lead, bersama Akhdan
 > dari Red Team dan Fachri dari Blue Team. Kami menguji keamanan replika
-> COSTMOSYS, sistem pemantau stres sapi yang mengendalikan sprinkler kandang."
+> SmartCow, sistem pengendali sprinkler otomatis kandang sapi perah."
 
 ### Slide 2 - Perjalanan Fase 1 sampai Fase 3
 
 > "Di Fase 1 kami membangun lab tiga VM di jaringan host-only dan memastikan
 > Security Onion bisa mencatat alert. Di Fase 2 kami mereplikasi backend
-> COSTMOSYS, menerapkan sepuluh kontrol hardening, lalu menjalankan empat
+> SmartCow, menerapkan sepuluh kontrol hardening, lalu menjalankan empat
 > skenario serangan lewat purple team loop. Di Fase 3 kami menangani drill
 > insiden 20 Oktober: token API bocor dipakai untuk memalsukan data dan
 > menyalakan sprinkler. Insiden itu kami analisis dengan PCAP, kami tahan,

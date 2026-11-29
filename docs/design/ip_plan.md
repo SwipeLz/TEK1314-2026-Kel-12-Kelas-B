@@ -24,9 +24,9 @@
 
 ## Diagram Topologi
 
-![Diagram topologi kondisi akhir Fase 2: Host Administrasi, Attacker Node, Target Node, dan Monitoring Node pada subnet 192.168.12.0/24](topology-akhir-fase2.png)
+![Diagram topologi Kelompok 12: Attacker Node, Target Node, dan Monitoring Node pada switch virtual host-only 192.168.12.0/24](topology-akhir-fase2.png)
 
-*Gambar 1. Kondisi akhir Fase 2. Port 22 dan 80 terbuka bagi segmen lab, port 1883 ditutup dari jaringan oleh B4, dan port 9000 hanya melayani loopback setelah B2.*
+*Gambar 1. Topologi lab. Ketiga node terhubung ke switch virtual host-only; Monitoring Node memantau trafik subnet lewat NIC promiscuous. Status port tiap layanan tercantum pada tabel alokasi port di dokumen ini.*
 
 ![Snapshot topologi lab Minggu 9 saat port 1883 masih dibuka untuk subnet lab](topology-minggu9.png)
 
@@ -34,7 +34,7 @@
 
 ![Rancangan awal topologi Minggu 4 di Packet Tracer: Attacker Kali Linux, Target Metasploitable atau DVWA, Monitoring Security Onion, dan switch 2960-24TT](topology.png)
 
-*Gambar 3. Rancangan awal Minggu 4 di Cisco Packet Tracer. Alamat `.100`, `.5`, dan `.200` sudah mengikuti rencana, tetapi Target digambarkan sebagai Metasploitable atau DVWA dengan port 80, 443, dan 3306. Implementasi lab memakai Arch Linux dengan layanan COSTMOSYS pada port 22, 80, 1883, dan 9000.*
+*Gambar 3. Rancangan awal Minggu 4 di Cisco Packet Tracer. Alamat `.100`, `.5`, dan `.200` sudah mengikuti rencana, tetapi Target digambarkan sebagai Metasploitable atau DVWA dengan port 80, 443, dan 3306. Implementasi lab memakai Arch Linux dengan layanan SmartCow pada port 22, 80, 1883, dan 9000.*
 
 ## Layanan pada Target Node
 

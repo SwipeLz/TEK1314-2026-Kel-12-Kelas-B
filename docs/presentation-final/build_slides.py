@@ -169,8 +169,8 @@ def slide_title(prs):
     slide.background.fill.fore_color.rgb = BG
     rect(slide, 0, 0, 0.16, H, MINT)
     text(slide, 0.9, 0.9, 11, 0.3, "TEK1314 KEAMANAN SIBER  ·  KELOMPOK 12 KELAS B  ·  PRESENTASI AKHIR", size=12, color=MINT, bold=True)
-    text(slide, 0.9, 1.5, 11.5, 0.9, "Keamanan Replika COSTMOSYS", size=46, bold=True)
-    text(slide, 0.9, 2.45, 11.5, 0.45, "Cow Stress Monitoring System  ·  Skenario 10: IoT Protocol Guardian", size=20, color=MUTED)
+    text(slide, 0.9, 1.5, 11.5, 0.9, "Keamanan Replika SmartCow", size=46, bold=True)
+    text(slide, 0.9, 2.45, 11.5, 0.45, "Pengendali Sprinkler Kandang Sapi Perah  ·  Skenario 10: IoT Protocol Guardian", size=20, color=MUTED)
     text(slide, 0.9, 3.15, 11.5, 0.7,
          "Hardening, simulasi serangan, forensik, dan respons insiden NIST SP 800-61r2\npada lab terisolasi 192.168.12.0/24",
          size=16, color=WHITE)
@@ -191,7 +191,7 @@ def slide_journey(prs):
             "Luaran: Baseline Security Report.",
         ]),
         ("FASE 2  ·  MINGGU 8-11", "Hardening dan purple team", [
-            "Backend COSTMOSYS direplikasi dengan Python: REST API, broker MQTT, simulator sensor, Nginx.",
+            "Backend SmartCow direplikasi dengan Python: REST API, broker MQTT, simulator sensor, Nginx.",
             "10 kontrol hardening di kategori akses, layanan, dan data.",
             "RT-01 sampai RT-04 melewati lima tahap purple team loop.",
             "Luaran: Vulnerability Assessment Report.",
@@ -299,7 +299,7 @@ def build(pptx_path):
     prs = Presentation()
     prs.slide_width = Inches(W)
     prs.slide_height = Inches(H)
-    prs.core_properties.title = "Keamanan Replika COSTMOSYS - Presentasi Akhir Kelompok 12"
+    prs.core_properties.title = "Keamanan Replika SmartCow - Presentasi Akhir Kelompok 12"
     prs.core_properties.author = "Kelompok 12 Kelas B TEK1314"
     slide_title(prs)
     slide_journey(prs)

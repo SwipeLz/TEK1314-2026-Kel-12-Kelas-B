@@ -72,7 +72,7 @@
 
 ## Minggu 8 dan 9 - Checkpoint Evaluasi Fase 2
 
-Penetapan skenario tugas kelompok: **Skenario No. 10 (*IoT Protocol Guardian*)**. Proyek yang dipelajari adalah **COSTMOSYS (Cow Stress Monitoring System)**, sistem pengendali sprinkler otomatis kandang sapi perah. Rincian arsitektur ada pada `docs/presentation-minggu9/tech_stack_declaration.md`. Seluruh pengujian memakai data sintetis (dummy) demi keselamatan sistem mitra.
+Penetapan skenario tugas kelompok: **Skenario No. 10 (*IoT Protocol Guardian*)**. Proyek yang dipelajari adalah **SmartCow**, sistem pengendali sprinkler otomatis kandang sapi perah. Rincian arsitektur ada pada `docs/presentation-minggu9/tech_stack_declaration.md`. Seluruh pengujian memakai data sintetis (dummy) demi keselamatan sistem mitra.
 
 ### Perbaikan Lingkungan Jaringan Laboratorium
 
@@ -125,7 +125,7 @@ Seluruh skenario diuji nyata memakai data dummy untuk memverifikasi efektivitas 
 
 ## Minggu 11 - Finalisasi Fase 2
 
-- Replikasi antarmuka web COSTMOSYS: seluruh aset web asli (dashboard Overview, kartu suhu dan kelembapan, status SSR, tabel riwayat telemetri, log pompa, manajemen akses admin) dipindahkan ke `/usr/share/nginx/html/` dengan adapter JavaScript offline tanpa dependensi CDN.
+- Replikasi antarmuka web SmartCow: seluruh aset web asli (dashboard Overview, kartu suhu dan kelembapan, status SSR, tabel riwayat telemetri, log pompa, manajemen akses admin) dipindahkan ke `/usr/share/nginx/html/` dengan adapter JavaScript offline tanpa dependensi CDN.
 - Penyesuaian performa: efek visual berat (animasi CSS, blur, bayangan kompleks) dimatikan dan interval polling disetel 4 detik agar pemakaian CPU Target Node tetap rendah (sekitar 4%).
 - Penyelesaian siklus Purple Team lima tahap untuk RT-01 sampai RT-04:
   - RT-01: Nmap dari Attacker Node memastikan port 9000 filtered dan header web server menyembunyikan nomor versi.

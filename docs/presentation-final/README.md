@@ -12,7 +12,7 @@ Kelas B.
 
 | No | Judul |
 | :---: | --- |
-| 1 | Keamanan Replika COSTMOSYS |
+| 1 | Keamanan Replika SmartCow |
 | 2 | Perjalanan Fase 1 sampai Fase 3 |
 | 3 | Arsitektur Replika dan Lab |
 | 4 | Hasil Sebelum dan Sesudah Hardening |
