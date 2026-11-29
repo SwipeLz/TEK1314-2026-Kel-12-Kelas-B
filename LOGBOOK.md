@@ -211,10 +211,10 @@ Seluruh skenario diuji nyata memakai data dummy untuk memverifikasi efektivitas 
 
 ## Minggu 14 (Persiapan Video Demo & Gladi Bersih)
 
-- **Persiapan Video Demonstrasi (belum direkam)**:
-  - Menyusun *storyboard* dan naskah narasi (`docs/video-demo/storyboard-dan-naskah-video.md`). Durasi target 7-9 menit adalah target internal kelompok, bukan ketentuan resmi.
-  - Menetapkan alur 5 segmen: Pengantar & Status Normal, Simulasi Serangan, Deteksi SOC & Forensik PCAP, Remediasi & Uji Pemulihan, serta Evaluasi Penutup.
-  - Status: belum ada berkas video dan belum ada tautan hosting.
+- **Video Demonstrasi (sudah direkam)**:
+  - Direkam 29 November 2026 pukul 16.24-16.36 WIB langsung dari ketiga VM.
+  - Hasil akhir: 15 adegan, durasi 3 menit 45 detik, MP4 1920x1080 30 fps dengan subtitle.
+  - Susunan adegan, perintah, dan naskah: `docs/video-demo/storyboard-dan-naskah-video.md`. Tautan video: `docs/video-demo/video_demo.md`.
 - **Gladi Bersih Presentasi Akhir**:
   - Menyiapkan urutan tampil, panduan troubleshooting, dan cue sheet pembicara.
   - Latihan lisan penuh belum dilaksanakan; yang tersedia baru rencana dan naskah.
