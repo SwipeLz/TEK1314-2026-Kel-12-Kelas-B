@@ -29,7 +29,7 @@ Sesuai ketentuan keselamatan dan etika pengujian, seluruh pengujian keamanan dil
 
 ## Dasar Pemilihan dan Arsitektur Replika
 
-Bagian III Panduan PBL mewajibkan replika lingkungan uji agar tidak menimbulkan risiko operasional pada sistem mitra. Dua karakteristik produksi direplikasi secara presisi: mekanisme REST API berbasis token dan hierarki path Firebase Realtime Database (`devices/cow-sprinkler-01/...`). Penamaan rute, nama field telemetri (`t1` sampai `t6`, `h1` sampai `h4`, `avg`, `thi`, `validMask`), dan struktur data diselaraskan dengan spesifikasi produksi.
+Bagian 3 Panduan PBL mewajibkan replika lingkungan uji agar tidak menimbulkan risiko operasional pada sistem mitra. Dua karakteristik produksi direplikasi secara presisi: mekanisme REST API berbasis token dan hierarki path Firebase Realtime Database (`devices/cow-sprinkler-01/...`). Penamaan rute, nama field telemetri (`t1` sampai `t6`, `h1` sampai `h4`, `avg`, `thi`, `validMask`), dan struktur data diselaraskan dengan spesifikasi produksi.
 
 Karena jaringan laboratorium tidak memiliki akses internet untuk mengunduh Firebase Emulator, replika backend dibangun dengan modul standar Python 3.9 bawaan Arch Linux tanpa dependensi eksternal. Struktur berkas JSON lokal menyerupai cara kerja Realtime Database.
 

@@ -1,6 +1,6 @@
 # Logbook Purple Team - Kelompok 12
 
-Logbook ini mengikuti siklus lima tahap evaluasi keamanan pada Bagian X Panduan PBL. Prinsip utamanya: skenario yang berhasil menembus sistem pada Tahap 1 (sebelum pengamanan) harus dapat dicegah atau dimitigasi secara terverifikasi pada Tahap 5 (sesudah hardening).
+Logbook ini mengikuti siklus lima tahap evaluasi keamanan pada Bagian 10 Panduan PBL. Prinsip utamanya: skenario yang berhasil menembus sistem pada Tahap 1 (sebelum pengamanan) harus dapat dicegah atau dimitigasi secara terverifikasi pada Tahap 5 (sesudah hardening).
 
 Status akhir Fase 2: keempat skenario memiliki bukti tangkapan layar dan log. RT-02 diuji ulang melalui jendela demonstrasi terkontrol (kata sandi diaktifkan sementara lalu dipulihkan pada sesi yang sama). RT-04 diuji ulang dengan membandingkan broker sebelum dan sesudah anti-replay stempel waktu. Alert kustom Sguil tercatat sebagai CID 6125 dan 6127 (26 Oktober 2026) serta CID 6352 dan 6356 (uji ulang Fase 2).
 

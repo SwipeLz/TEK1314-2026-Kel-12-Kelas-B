@@ -32,7 +32,7 @@
 
 ---
 
-## Bab I: Ringkasan Eksekutif
+## Bab 1: Ringkasan Eksekutif
 
 Pada 20 Oktober 2026, token API statis pada replika backend COSTMOSYS
 (`192.168.12.5`) dipakai dari host `192.168.12.100` untuk mengirim data
@@ -50,11 +50,11 @@ tanpa kredensial ditolak `CONNACK 5`.
 
 Perbaikan struktural yang diusulkan dari insiden ini (`X-Real-IP` di aplikasi,
 pemisahan token sensor/pengelola, validasi laju, `limit_req` dan access log
-Nginx) pada saat insiden **belum diterapkan** pada replika. Status pada saat insiden adalah rekomendasi, bukan hasil; status terkini ada di Bab IV.
+Nginx) pada saat insiden **belum diterapkan** pada replika. Status pada saat insiden adalah rekomendasi, bukan hasil; status terkini ada di Bab 4.
 
 ---
 
-## Bab II: Fase Deteksi & Analisis (Detection & Analysis)
+## Bab 2: Fase Deteksi & Analisis (Detection & Analysis)
 
 ### 2.1 Vektor Serangan dan Titik Masuk (Attack Vector)
 
@@ -170,7 +170,7 @@ Lima tangkapan konsol asli dari sesi ini disimpan di
 
 ---
 
-## Bab III: Fase Penahanan & Pemulihan (Containment, Eradication, & Recovery)
+## Bab 3: Fase Penahanan & Pemulihan (Containment, Eradication, & Recovery)
 
 ### 3.1 Tindakan Penahanan (Containment)
 
@@ -187,7 +187,7 @@ Tindakan yang tercatat pada `docs/forensics/evidence/03-response-output.txt`:
 1. Tiga berkas kredensial (`.env`, `mqtt.env`, `secrets/mqtt_users.json`)
    memiliki mode `600` dengan pemilik `smartcow`.
 2. Aturan blokir disimpan agar tetap berlaku setelah reboot.
-3. Token lama tidak lagi berlaku; pengujian pada Bab III.4 membuktikannya.
+3. Token lama tidak lagi berlaku; pengujian pada Bab 3.4 membuktikannya.
 
 Catatan: klaim "tombol akses cepat admin dihapus dari `index.html` dan
 `js/firebase.js`" **dihapus dari laporan ini** karena tidak ada berkas maupun
@@ -233,7 +233,7 @@ token baru diterapkan pada verifikasi ulang dan diuji silang: token sensor ke
 
 ---
 
-## Bab IV: Aktivitas Pasca Insiden (Post-Incident Activity)
+## Bab 4: Aktivitas Pasca Insiden (Post-Incident Activity)
 
 ### 4.1 Pembelajaran Utama (Lessons Learned)
 
@@ -341,7 +341,7 @@ byte-per-byte dengan berkas mentah di `dokumentasi-screenshot/` (lokal).
 | --- | --- | --- |
 | `02-deteksi-sguil-security-onion-wib.png` | Terverifikasi (26 Okt 2026) | Sguil WIB, alert `5.6125` dan `5.6127`. Bukan alert drill 20 Oktober |
 | `03-analisis-paket-wireshark-pcap.png` | Terverifikasi sebagian | Wireshark memuat PCAP 20 Oktober; jendela Sguil di latar belakang berasal dari 26 Oktober |
-| `01`, `04`, `05`, `06`, `07` | Tidak terverifikasi | Keluaran skrip/simulasi; tidak dipakai sebagai bukti (lihat Bab IV.3) |
+| `01`, `04`, `05`, `06`, `07` | Tidak terverifikasi | Keluaran skrip/simulasi; tidak dipakai sebagai bukti (lihat Bab 4.3) |
 | `11-serangan-live-dan-mqtt-attacker.png` | Terverifikasi (verifikasi ulang) | Konsol attacker: `HTTP 401` untuk token lama dan `CONNACK 20020005` (kode 5) untuk MQTT tanpa kredensial |
 | `12-sguil-alert-live-security-onion.png` | Terverifikasi (verifikasi ulang) | Query `securityonion_db` menampilkan alert `6600`, `6603`, `6606` dari `.100` pukul 14:22-14:22:50 WIB; enam CID sampai 14:25 ada di `20-deteksi-sguil.log` |
 | `13-uji-validasi-api-target.png` | Terverifikasi (verifikasi ulang) | Konsol target: `400` untuk `t1=150` (baris kode tergeser; nilai dirujuk dari `19-validasi-api.log`), `200` untuk data normal dan kontrol bertoken, `401` tanpa token |

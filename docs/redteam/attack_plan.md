@@ -6,14 +6,14 @@
 
 ## Daftar Isi
 
-- [I. Latar Belakang dan Tujuan Pengujian](#i-latar-belakang-dan-tujuan-pengujian)
-- [II. Lingkungan Laboratorium dan Batasan Sistem](#ii-lingkungan-laboratorium-dan-batasan-sistem)
-- [III. Daftar Skenario Serangan Red Team](#iii-daftar-skenario-serangan-red-team)
-- [IV. Detail Prosedur Pengujian](#iv-detail-prosedur-pengujian)
-- [V. Alur Kerja Purple Team](#v-alur-kerja-purple-team)
-- [VI. Batasan Ruang Lingkup Pengujian](#vi-batasan-ruang-lingkup-pengujian)
+- [1. Latar Belakang dan Tujuan Pengujian](#1-latar-belakang-dan-tujuan-pengujian)
+- [2. Lingkungan Laboratorium dan Batasan Sistem](#2-lingkungan-laboratorium-dan-batasan-sistem)
+- [3. Daftar Skenario Serangan Red Team](#3-daftar-skenario-serangan-red-team)
+- [4. Detail Prosedur Pengujian](#4-detail-prosedur-pengujian)
+- [5. Alur Kerja Purple Team](#5-alur-kerja-purple-team)
+- [6. Batasan Ruang Lingkup Pengujian](#6-batasan-ruang-lingkup-pengujian)
 
-## I. Latar Belakang dan Tujuan Pengujian
+## 1. Latar Belakang dan Tujuan Pengujian
 
 Dokumen ini memuat rancangan skenario penyerangan Red Team untuk menguji keamanan replika backend COSTMOSYS pada Fase 2. Sistem yang diuji adalah pengendali otomatis sprinkler kandang sapi perah yang bekerja berdasarkan suhu dan kelembapan untuk mengendalikan relay pompa air.
 
@@ -21,7 +21,7 @@ Mengacu pada **Skenario 10 (*IoT Protocol Guardian*)**, pengujian menitikberatka
 
 Tujuan pelaksanaan: menguji apakah hardening Blue Team pada Target Node bekerja benar, sekaligus memverifikasi apakah sensor Snort pada Security Onion mencatat indikasi serangan.
 
-## II. Lingkungan Laboratorium dan Batasan Sistem
+## 2. Lingkungan Laboratorium dan Batasan Sistem
 
 Seluruh pengujian berjalan di jaringan virtual Host-Only `192.168.12.0/24`, terpisah dari internet dan sistem kandang mitra.
 
@@ -34,9 +34,9 @@ Seluruh pengujian berjalan di jaringan virtual Host-Only `192.168.12.0/24`, terp
 | **Port Akhir** | 22 dan 80 terbuka; 1883 ditutup lewat kontrol B4; 9000 hanya loopback |
 | **Karakteristik Data** | Data dummy suhu 24-30 °C dan kelembapan 70-85%, dikirim simulator lokal tiap dua detik |
 
-## III. Daftar Skenario Serangan Red Team
+## 3. Daftar Skenario Serangan Red Team
 
-Skenario mengikuti Bagian IX Panduan PBL TEK1314.
+Skenario mengikuti Bagian 9 Panduan PBL TEK1314.
 
 | Kode | Kategori | Skenario dan Alat | Target Uji | Indikator Keberhasilan Pertahanan |
 | :--- | :--- | :--- | :--- | :--- |
@@ -45,7 +45,7 @@ Skenario mengikuti Bagian IX Panduan PBL TEK1314.
 | **RT-03** | *Web & Protokol IoT* | Publish pesan kontrol relay tanpa hak akses via **mqtt_pub.py** dan injeksi telemetri di luar rentang via **cURL** | Topik `cow-sprinkler-01/control` (1883) dan endpoint REST telemetri | Publish ditolak `CONNACK 5`; nilai di luar batas ditolak `HTTP 400` |
 | **RT-04** | *Replay Attack* | Perekaman pesan telemetri/kendali yang sah, lalu pengiriman ulang byte-identik dari Attacker Node | Broker MQTT `192.168.12.5:1883` (topik tulis dan topik kontrol) | Topik kontrol ditolak ACL; anti-replay stempel waktu menolak replay; token REST lama ditolak `HTTP 401` |
 
-## IV. Detail Prosedur Pengujian
+## 4. Detail Prosedur Pengujian
 
 ### 1. RT-01: Pemindaian Port dan Banner Layanan (*Reconnaissance*)
 
@@ -122,7 +122,7 @@ Skenario mengikuti Bagian IX Panduan PBL TEK1314.
   - *Sesudah Hardening:* Publish ke topik kendali diputus broker sesuai ACL (`broker.log` mencatat penolakan publish ke topik terlarang). Request REST dengan token lama ditolak `HTTP 401 Unauthorized`. Sensor Snort membangkitkan alert SID 1000002 (`SMARTCOW-MQTT Unauthorized Control Topic Access`) dengan CID 6127 yang diverifikasi melalui query basis data. Status sprinkler tetap aman.
   - *Uji anti-replay:* pada broker sebelum perbaikan, payload 60 byte yang sama diterima dua kali (`15-replay-sebelum-diterima.png`). Setelah `SMARTCOW_MQTT_ANTIREPLAY=1` dipasang, pengiriman pertama diterima dan replay ditolak dengan entri `replay ditolak ... stempel waktu mundur atau duplikat` (`16-replay-sesudah-ditolak.png` dan `17-catatan-broker-replay.png`).
 
-## V. Alur Kerja Purple Team
+## 5. Alur Kerja Purple Team
 
 Pelaksanaan pengujian memakai siklus kerja sama antara penyerang dan pihak bertahan:
 
@@ -142,7 +142,7 @@ Pelaksanaan pengujian memakai siklus kerja sama antara penyerang dan pihak berta
 
 Seluruh tangkapan layar bukti disimpan di `docs/redteam/evidence/`. Rekapitulasi hasil dicatat bertahap pada [purple-team-log.md](../purple-team-log.md).
 
-## VI. Batasan Ruang Lingkup Pengujian
+## 6. Batasan Ruang Lingkup Pengujian
 
 1. **Keamanan sistem:** tidak ada serangan Denial of Service yang mematikan VM secara permanen, dan tidak ada malware perusak.
 2. **Keterisolasian jaringan:** pengujian dibatasi pada subnet `192.168.12.0/24`. Layanan cloud Firebase dan kandang mitra tidak diakses.

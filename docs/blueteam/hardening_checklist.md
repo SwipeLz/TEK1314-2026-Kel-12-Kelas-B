@@ -14,7 +14,7 @@
 
 ## 1. Tujuan dan Ruang Lingkup
 
-Dokumen ini menyajikan implementasi sepuluh kontrol pengamanan (*hardening*) pada Target Node yang menjalankan replika backend COSTMOSYS, sistem pengendali sprinkler kandang sapi perah. Kontrol dikelompokkan ke tiga kategori sesuai Bagian VIII Panduan PBL: Access and Authentication (3 kontrol), Service and Attack Surface (4 kontrol), dan Data and Application (3 kontrol).
+Dokumen ini menyajikan implementasi sepuluh kontrol pengamanan (*hardening*) pada Target Node yang menjalankan replika backend COSTMOSYS, sistem pengendali sprinkler kandang sapi perah. Kontrol dikelompokkan ke tiga kategori sesuai Bagian 8 Panduan PBL: Access and Authentication (3 kontrol), Service and Attack Surface (4 kontrol), dan Data and Application (3 kontrol).
 
 - **Target Node:** `SRV-IOT-KEL12-B`, Arch Linux Security Workstation, `192.168.12.5`.
 - **Attacker Node:** `ATTACKER-KEL12-B`, `192.168.12.100`, dipakai sebagai mesin penguji.
@@ -48,7 +48,7 @@ Seluruh pengujian berjalan di jaringan virtual Host-Only. Ruang lingkup tidak me
 | **C2** | Data & Application | Manajemen kredensial, izin berkas, dan rotasi token | Berkas rahasia mode 600; token di environment; token lama ditolak | Done |
 | **C3** | Data & Application | Logging aktivitas, backup, dan uji pemulihan | Log akses dan broker aktif; backup otomatis serta pemulihan terverifikasi | Done |
 
-**Rekapitulasi: 10 kontrol Done, 0 Partial, 0 Not Yet.** Komposisinya 3 kontrol kategori A, 4 kategori B, dan 3 kategori C. Jumlah tersebut memenuhi ketentuan minimal delapan kontrol dengan sedikitnya dua kontrol per kategori pada Bagian VIII Panduan PBL. Status dinilai berdasarkan bukti pengujian langsung di laboratorium dan dibatasi oleh ruang lingkup simulasi.
+**Rekapitulasi: 10 kontrol Done, 0 Partial, 0 Not Yet.** Komposisinya 3 kontrol kategori A, 4 kategori B, dan 3 kategori C. Jumlah tersebut memenuhi ketentuan minimal delapan kontrol dengan sedikitnya dua kontrol per kategori pada Bagian 8 Panduan PBL. Status dinilai berdasarkan bukti pengujian langsung di laboratorium dan dibatasi oleh ruang lingkup simulasi.
 
 ---
 
