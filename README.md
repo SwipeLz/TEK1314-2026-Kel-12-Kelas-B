@@ -28,7 +28,7 @@ Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingku
 - **Validasi Purple Team:** Siklus lima tahap berbasis sensor Snort/Sguil dan audit log lokal.
 - **Kondisi Akhir Port:** Setelah kontrol B4, hanya port 22 (SSH) dan 80 (HTTP) terbuka bagi segmen lab. Port 1883 (MQTT) ditutup dari jaringan, dan port 9000 (REST API) hanya melayani loopback.
 - **Integritas Pengujian:** Seluruh data uji bersifat dummy; tidak ada kredensial produksi di repositori.
-- **Fase 3:** Incident Response Report NIST SP 800-61r2, analisis forensik PCAP dan log, remediasi diterapkan pada replika dan diuji ulang, slide presentasi Minggu 15, serta video demo live ([tautan Google Drive](docs/video-demo/video_demo.md)). Kode remediasi ada di `scripts/smartcow-lab/`.
+- **Fase 3:** Incident Report NIST SP 800-61r2 ([PDF](docs/final/incident_report.pdf)), analisis forensik PCAP dan log, remediasi diterapkan pada replika dan diuji ulang, slide presentasi Minggu 15, serta video demo live ([tautan Google Drive](docs/final/video_demo.md)). Kode remediasi ada di `scripts/smartcow-lab/`.
 
 ![Diagram topologi Kelompok 12: Attacker Node, Target Node, dan Monitoring Node pada switch virtual host-only 192.168.12.0/24](docs/design/topology-akhir-fase2.png)
 
@@ -53,7 +53,7 @@ Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingku
 | [docs/presentation-minggu9/README.md](docs/presentation-minggu9/README.md) | PDF dan pratinjau delapan slide checkpoint Minggu 9 |
 | [docs/presentation-minggu9/tech_stack_declaration.md](docs/presentation-minggu9/tech_stack_declaration.md) | Deklarasi arsitektur teknologi asli dan pemetaannya ke lab |
 | [scripts/smartcow-lab/README.md](scripts/smartcow-lab/README.md) | Kode replika backend lab versi Fase 1–2: REST API, broker MQTT, simulator, unit systemd |
-| [docs/incident-response-report.md](docs/incident-response-report.md) | Incident Response Report Fase 3 (NIST SP 800-61r2) |
+| [docs/final/incident_report.pdf](docs/final/incident_report.pdf) | Incident Report final Fase 3 (NIST SP 800-61r2); versi teks di [incident_report.md](docs/final/incident_report.md) |
 | [docs/forensics/analisis-forensik-pcap-dan-log.md](docs/forensics/analisis-forensik-pcap-dan-log.md) | Analisis forensik PCAP dan log |
 | [docs/forensics/evidence/](docs/forensics/evidence/) | Salinan bukti forensik tersanitasi, PCAP, dan manifest hash |
 | [docs/blueteam/remediation_log.md](docs/blueteam/remediation_log.md) | Log tindakan insiden dan remediasi Fase 3 |
@@ -61,7 +61,7 @@ Untuk praktikum keamanan siber, seluruh arsitektur backend direplikasi ke lingku
 | [docs/blueteam/remediasi.md](docs/blueteam/remediasi.md) | Ringkasan remediasi diterapkan dan hasil uji ulang |
 | [docs/blueteam/evidence/remediasi/](docs/blueteam/evidence/remediasi/) | Log remediasi, skrip, dan manifest hash |
 | [docs/presentation-final/README.md](docs/presentation-final/README.md) | PDF, naskah, dan pratinjau 13 slide presentasi akhir |
-| [docs/video-demo/video_demo.md](docs/video-demo/video_demo.md) | Tautan Google Drive video demo akhir (rekaman live ketiga VM) |
+| [docs/final/video_demo.md](docs/final/video_demo.md) | Tautan Google Drive video demo akhir (rekaman live ketiga VM) |
 
 ## Alur Penelusuran Dokumen
 
@@ -74,7 +74,7 @@ Urutan berikut memudahkan pembaca baru menelusuri bukti dari rancangan sampai ha
 5. [attack_plan.md](docs/redteam/attack_plan.md) dan [purple-team-log.md](docs/purple-team-log.md) - Skenario penyerangan serta evaluasi deteksi di Security Onion.
 6. [vulnerability-assessment-report.md](docs/vulnerability-assessment-report.md) - Rekap enam temuan, status mitigasi, dan kesiapan Fase 3.
 7. [verifikasi-ulang/README.md](docs/blueteam/evidence/verifikasi-ulang/README.md) - Hasil verifikasi ulang kontrol Fase 2 beserta bukti teksnya.
-8. [incident-response-report.md](docs/incident-response-report.md), [analisis-forensik-pcap-dan-log.md](docs/forensics/analisis-forensik-pcap-dan-log.md), [remediation_log.md](docs/blueteam/remediation_log.md), dan [remediasi.md](docs/blueteam/remediasi.md) - Respons insiden, forensik, dan remediasi Fase 3 pada replika.
+8. [incident_report.pdf](docs/final/incident_report.pdf), [analisis-forensik-pcap-dan-log.md](docs/forensics/analisis-forensik-pcap-dan-log.md), [remediation_log.md](docs/blueteam/remediation_log.md), dan [remediasi.md](docs/blueteam/remediasi.md) - Respons insiden, forensik, dan remediasi Fase 3 pada replika.
 
 ## Akses Lingkungan Lab
 
@@ -90,6 +90,6 @@ Kata sandi akun sistem sengaja tidak dirotasi karena masih dipakai untuk login k
 
 ## Ruang Lingkup dan Batasan
 
-Repositori ini mengikuti struktur direktori Panduan PBL Minggu 9: `docs/design`, `docs/presentation-minggu9`, `docs/blueteam`, `docs/redteam`, dan `docs/purple-team-log.md`, ditambah dokumentasi Fase 3 pada `docs/forensics`, `docs/presentation-final`, `docs/video-demo`, dan `docs/incident-response-report.md`. Lembar catatan latihan internal kelompok tetap disimpan di luar repositori publik ini.
+Repositori ini mengikuti struktur direktori Panduan PBL Minggu 9: `docs/design`, `docs/presentation-minggu9`, `docs/blueteam`, `docs/redteam`, dan `docs/purple-team-log.md`, ditambah dokumentasi Fase 3 pada `docs/forensics`, `docs/presentation-final`, dan `docs/final` (Incident Report dan tautan video demo). Lembar catatan latihan internal kelompok tetap disimpan di luar repositori publik ini.
 
 Setiap pernyataan teknis disertai tangkapan layar atau berkas log asli. Pemeriksaan ulang menemukan dua tangkapan layar lama yang isinya justru memperlihatkan kegagalan perintah, yaitu `mqtt-acl-terverifikasi.png` pada kontrol C1 dan salinan lama `backup-dan-pemulihan-data.png` pada kontrol C3. Keduanya tidak dipakai lagi. C1 kini dibuktikan log eksekusi `docs/blueteam/evidence/verifikasi-ulang/01-c1-live-verification.log` beserta tangkapan layar penolakan publish, sedangkan C3 memakai tangkapan layar pengganti `backup-dan-pemulihan-data.png` yang memuat eksekusi nyata (unit backup `Succeeded`, `PASS archive-checksum`, `PASS manifest 4/4`) dan diperkuat log `02`, `07`, serta `13`. Status penggantian dicatat pada `hardening_checklist.md`.

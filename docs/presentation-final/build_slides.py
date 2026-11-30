@@ -321,7 +321,7 @@ def build(pptx_path):
                     "Telemetri palsu tertimpa data simulator dalam sekitar 2 detik, jadi jejaknya cepat hilang.",
                     "Pada sistem nyata: pompa menyala tanpa kendali, air terbuang, kandang terlalu lembap.",
                 ]),
-                "docs/forensics/evidence/, docs/incident-response-report.md")
+                "docs/forensics/evidence/, docs/final/incident_report.pdf")
     two_columns(prs, 8, "Deteksi dan analisis", "Deteksi dan Forensik",
                 ("Deteksi", [
                     "20 Oktober, beberapa menit setelah serangan, Blue Team memeriksa state.json: sprinkler tercatat dinyalakan oleh updatedBy: attacker (17.15.42 WIB).",

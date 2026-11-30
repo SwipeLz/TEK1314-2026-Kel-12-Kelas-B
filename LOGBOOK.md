@@ -214,8 +214,8 @@ Seluruh skenario diuji nyata memakai data dummy untuk memverifikasi efektivitas 
 
 - **Video Demonstrasi (sudah direkam)**:
   - Direkam 29 November 2026 pukul 16.24-16.36 WIB langsung dari ketiga VM.
-  - Hasil akhir: 15 adegan, durasi 3 menit 45 detik, MP4 1920x1080 30 fps dengan subtitle.
-  - Tautan video: `docs/video-demo/video_demo.md`.
+  - Hasil akhir: 15 adegan, durasi 3 menit 45 detik, MP4 1920x1080 dengan subtitle dan dubbing.
+  - Tautan video: `docs/final/video_demo.md`.
 - **Gladi Bersih Presentasi Akhir**:
   - Menyiapkan urutan tampil, panduan troubleshooting, dan cue sheet pembicara.
   - Latihan lisan penuh belum dilaksanakan; yang tersedia baru rencana dan naskah.
@@ -227,8 +227,8 @@ Seluruh skenario diuji nyata memakai data dummy untuk memverifikasi efektivitas 
 - **Yang sudah siap**:
   - Slide presentasi Minggu 15 (`docs/presentation-final/slides.pdf`, 13 slide) dibangun dari `build_slides.py`: perjalanan Fase 1-3, tabel dan tangkapan sebelum/sesudah RT-01 sampai RT-04, insiden 20 Oktober, deteksi dan forensik, remediasi, pemulihan, kendala, dan kesimpulan.
   - Lima tangkapan konsol terverifikasi pada verifikasi ulang (`tangkapan/11`-`15`) beserta hash di manifest bukti.
-  - *Incident Response Report* NIST SP 800-61r2 (`docs/incident-response-report.md`).
+  - Incident Report final NIST SP 800-61r2 (`docs/final/incident_report.pdf`).
   - Artefak bukti tersanitasi (`docs/forensics/evidence/`) dan analisis forensik.
-  - Video demo akhir, rekaman live ketiga VM: tautan di `docs/video-demo/video_demo.md`.
+  - Video demo akhir, rekaman live ketiga VM: tautan di `docs/final/video_demo.md`.
 - **Yang belum ada**:
   - Bukti pelaksanaan presentasi formal.
